@@ -1,0 +1,5355 @@
+[
+ {
+  "name": "Pullman Paris La Défense",
+  "city": "Paris",
+  "letsfg": 409.65,
+  "letsfg_room": "Classic Room, 2 Twin Beds (Defense view)",
+  "letsfg_refundable": false,
+  "letsfg_pay_at_hotel": [
+   {
+    "amount": 42.92,
+    "currency": "EUR"
+   }
+  ],
+  "bk_title": "Pullman Paris La Défense",
+  "rows": [
+   {
+    "room": "Classic Queen Room with View",
+    "price": "US$585",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast US$32\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$680",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast US$32\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$695",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$790",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$616",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$712",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "Classic Twin Room with View",
+    "price": "US$585",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast US$32\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$680",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast US$32\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$695",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$790",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$616",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$712",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "Superior Queen Room with View",
+    "price": "US$609",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast US$32\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$708",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast US$32\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$719",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$817",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$640",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$739",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "Superior Twin Room with View",
+    "price": "US$609",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast US$32\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$708",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast US$32\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$719",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$817",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$640",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$739",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "Deluxe King Room with View",
+    "price": "US$629",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast US$32\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$732",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast US$32\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$738",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$841",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$660",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$763",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "Deluxe Twin Room with View",
+    "price": "US$629",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast US$32\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$732",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast US$32\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$738",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$841",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$660",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$763",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "Family Suite with Panoramic View",
+    "price": "US$641",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast US$32\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$745",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast US$32\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$750",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$854",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$672",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$776",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "Junior King Suite With Panoramic View",
+    "price": "US$687",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast US$32\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$796",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$800",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast US$32\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$909",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$718",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$831",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "Junior Suite with King Bed and Sofa Bed",
+    "price": "US$873",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast US$32\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$982",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$1,018",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast US$32\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$1,128",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$904",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$1,050",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "Two-Bedroom Connecting Family Room with Twin and King Beds",
+    "price": "US$908",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast US$32\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$1,017",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$1,060",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast US$32\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$1,169",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$939",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$1,091",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "Presidential Suite with View",
+    "price": "US$1,431",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast US$32\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$1,540",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$1,675",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast US$32\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$1,784",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$1,462",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$1,706",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   }
+  ],
+  "url": "https://www.booking.com/hotel/fr/paris-la-defense-grande-arche.html"
+ },
+ {
+  "name": "ibis budget Marne la Vallee Pontault Combault",
+  "city": "Paris",
+  "letsfg": 121.07,
+  "letsfg_room": "Triple Room, Multiple Beds,1 Double Bed and 1 Twin Bunk Bed",
+  "letsfg_refundable": false,
+  "letsfg_pay_at_hotel": [
+   {
+    "amount": 13.0,
+    "currency": "EUR"
+   }
+  ],
+  "bk_title": "ibis budget Marne la Vallée Pontault Combault",
+  "rows": [
+   {
+    "room": "Triple Room with One Double Bed and One Bunk Bed",
+    "price": "US$146",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast US$11\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$166",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast US$11\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$192",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$211",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$162",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$181",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "Standard Room with 2 Single Beds",
+    "price": "US$146",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast US$11\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$166",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast US$11\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$192",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$211",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$162",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$181",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "Family Room",
+    "price": "US$192",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast US$11\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$212",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast US$11\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$238",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$257",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$208",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$227",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   }
+  ],
+  "url": "https://www.booking.com/hotel/fr/ibis-budget-marne-la-vallee-pontault-combault.html"
+ },
+ {
+  "name": "easyHotel Paris Nord Aubervilliers",
+  "city": "Paris",
+  "letsfg": 151.44,
+  "letsfg_room": "Twin room",
+  "letsfg_refundable": false,
+  "letsfg_pay_at_hotel": null,
+  "bk_title": "easyHotel Paris Nord Aubervilliers",
+  "rows": [
+   {
+    "room": "Twin Room",
+    "price": "US$189",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast US$15\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$227",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast US$15\nFree cancellation before January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$248",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$286",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nFree cancellation before January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$212",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$250",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nFree cancellation before January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": "Double Room",
+    "price": "US$193",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast US$15\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$232",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast US$15\nFree cancellation before January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$252",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$291",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nFree cancellation before January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$216",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$255",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nFree cancellation before January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": "Superior Double Room",
+    "price": "US$201",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast US$15\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$239",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast US$15\nFree cancellation before January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$260",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$298",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nFree cancellation before January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$224",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$262",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nFree cancellation before January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": "Double Room - Disability Access",
+    "price": "US$252",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$291",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nFree cancellation before January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$187",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast US$15\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$216",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$225",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast US$15\nFree cancellation before January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$255",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nFree cancellation before January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": "Family Quadruple Room with Bunk Bed",
+    "price": "US$305",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$343",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nFree cancellation before January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$246",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast US$15\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$284",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast US$15\nFree cancellation before January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$269",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$307",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nFree cancellation before January 19, 2027\n•\nPay nothing until January 17, 2027"
+   }
+  ],
+  "url": "https://www.booking.com/hotel/fr/easyhotel-paris-aubervilliers.html"
+ },
+ {
+  "name": "Pullman Paris Montparnasse Hotel",
+  "city": "Paris",
+  "letsfg": 387.83,
+  "letsfg_room": "DELUXE ROOM, 1 Queen-sized bed, view of Paris",
+  "letsfg_refundable": true,
+  "letsfg_pay_at_hotel": null,
+  "bk_title": "L'Espérance",
+  "rows": [
+   {
+    "room": "Double Room",
+    "price": "US$255",
+    "tax": "Includes taxes and fees",
+    "cond": "Free cancellation before January 18, 2027\nNo prepayment needed – pay at the property\n discount may be available"
+   },
+   {
+    "room": "Triple Room",
+    "price": "US$430",
+    "tax": "Includes taxes and fees",
+    "cond": "Free cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "Single Room",
+    "price": "US$204",
+    "tax": "Includes taxes and fees",
+    "cond": "Free cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "Twin Room",
+    "price": "US$270",
+    "tax": "Includes taxes and fees",
+    "cond": "Free cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   }
+  ],
+  "url": "https://www.booking.com/hotel/fr/espa-c-rance.html"
+ },
+ {
+  "name": "Premiere Classe Le Blanc Mesnil",
+  "city": "Paris",
+  "letsfg": 72.39,
+  "letsfg_room": "Double Room",
+  "letsfg_refundable": false,
+  "letsfg_pay_at_hotel": null
+ },
+ {
+  "name": "Maison Souquet, Hotel & Spa",
+  "city": "Paris",
+  "letsfg": 879.84,
+  "letsfg_room": "Double room, Deluxe",
+  "letsfg_refundable": true,
+  "letsfg_pay_at_hotel": null,
+  "bk_title": "Maison Souquet, Hotel & Spa",
+  "rows": [
+   {
+    "room": "Deluxe Double Room",
+    "price": "US$1,058",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast US$39\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$1,167",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property\n discount may be available"
+   },
+   {
+    "room": "Junior Suite",
+    "price": "US$1,812",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast US$39\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$1,922",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property\n discount may be available"
+   },
+   {
+    "room": "Two-Bedroom Suite",
+    "price": "US$4,077",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast US$39\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$4,296",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property\n discount may be available"
+   }
+  ],
+  "url": "https://www.booking.com/hotel/fr/maison-souquet.html"
+ },
+ {
+  "name": "Hotel Saint-Marc",
+  "city": "Paris",
+  "letsfg": 846.35,
+  "letsfg_room": "Superior Room, free access to Spa upon request,1 Double Bed",
+  "letsfg_refundable": false,
+  "letsfg_pay_at_hotel": [
+   {
+    "amount": 46.8,
+    "currency": "EUR"
+   }
+  ],
+  "bk_title": "Hôtel Saint-Marc",
+  "rows": [
+   {
+    "room": "Superior Room - Swimming Pool / Hammam Access upon reservation",
+    "price": "US$1,031",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast US$32\nNon-refundable\n•\nPay online\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$1,141",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast US$32\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$1,141",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast included\nNon-refundable\n•\nPay online\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$1,250",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast included\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$1,060",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast included\nNon-refundable\n•\nPay online\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$1,170",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast included\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027\n discount may be available"
+   },
+   {
+    "room": "Executive Room - Swimming Pool / Hammam Access upon reservation",
+    "price": "US$1,180",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast US$32\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$1,290",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast included\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$1,305",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast US$32\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$1,414",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast included\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$1,209",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast included\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$1,334",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast included\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": "Deluxe Double Room - Swimming Pool / Hammam Access upon reservation",
+    "price": "US$1,342",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast US$32\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$1,451",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast included\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$1,484",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast US$32\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$1,594",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast included\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$1,371",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast included\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$1,513",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast included\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": "Suite - Swimming Pool / Hammam Access upon reservation",
+    "price": "US$2,027",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast included\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$2,235",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast included\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$1,917",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast US$32\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$2,125",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast US$32\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$1,947",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast included\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$2,154",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast included\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   }
+  ],
+  "url": "https://www.booking.com/hotel/fr/saint-marc-paris.html"
+ },
+ {
+  "name": "Hotel Le Ballu",
+  "city": "Paris",
+  "letsfg": 638.92,
+  "letsfg_room": "Standard Room, 1 King Bed, City View",
+  "letsfg_refundable": false,
+  "letsfg_pay_at_hotel": [
+   {
+    "amount": 46.8,
+    "currency": "EUR"
+   }
+  ],
+  "bk_title": "Hôtel Le Ballu",
+  "rows": [
+   {
+    "room": "Standard Double Room",
+    "price": "US$945",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast US$22\nNon-refundable\n•\nPay online\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$1,044",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast US$22\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$1,054",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast included\nNon-refundable\n•\nPay online\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$1,153",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast included\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$974",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast included\nNon-refundable\n•\nPay online\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$1,073",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast included\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property\n discount may be available"
+   },
+   {
+    "room": "Superior Double Room",
+    "price": "US$1,034",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast US$22\nNon-refundable\n•\nPay online\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$1,143",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast US$22\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$1,143",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast included\nNon-refundable\n•\nPay online\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$1,252",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast included\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$1,063",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast included\nNon-refundable\n•\nPay online\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$1,172",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast included\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property\n discount may be available"
+   },
+   {
+    "room": "Deluxe Double Room",
+    "price": "US$1,123",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast US$22\nNon-refundable\n•\nPay online\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$1,233",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast included\nNon-refundable\n•\nPay online\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$1,242",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast US$22\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$1,352",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast included\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$1,152",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast included\nNon-refundable\n•\nPay online\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$1,271",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast included\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property\n discount may be available"
+   },
+   {
+    "room": "Junior Suite",
+    "price": "US$1,436",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast US$22\nNon-refundable\n•\nPay online\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$1,545",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast included\nNon-refundable\n•\nPay online\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$1,590",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast US$22\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$1,699",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast included\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$1,465",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast included\nNon-refundable\n•\nPay online\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$1,619",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast included\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property\n discount may be available"
+   },
+   {
+    "room": "Junior Suite with Terrace",
+    "price": "US$1,704",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast US$22\nNon-refundable\n•\nPay online\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$1,813",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast included\nNon-refundable\n•\nPay online\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$1,888",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast US$22\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$1,997",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast included\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$1,733",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast included\nNon-refundable\n•\nPay online\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$1,917",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast included\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property\n discount may be available"
+   },
+   {
+    "room": "Apartment",
+    "price": "US$2,394",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast included\nNon-refundable\n•\nPay online\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$2,642",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast included\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$2,285",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast US$22\nNon-refundable\n•\nPay online\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$2,533",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast US$22\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$2,314",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast included\nNon-refundable\n•\nPay online\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$2,562",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast included\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property\n discount may be available"
+   },
+   {
+    "room": "Apartment with Terrace",
+    "price": "US$2,841",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast included\nNon-refundable\n•\nPay online\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$3,138",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast included\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$2,731",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast US$22\nNon-refundable\n•\nPay online\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$3,029",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast US$22\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$2,760",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast included\nNon-refundable\n•\nPay online\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$3,058",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast included\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property\n discount may be available"
+   }
+  ],
+  "url": "https://www.booking.com/hotel/fr/le-ballu.html"
+ },
+ {
+  "name": "Domaine Reine Margot Paris Issy MGallery Collection",
+  "city": "Paris",
+  "letsfg": 463.45,
+  "letsfg_room": "Superior Twin Room, 1 Queen Bed",
+  "letsfg_refundable": true,
+  "letsfg_pay_at_hotel": [
+   {
+    "amount": 46.8,
+    "currency": "EUR"
+   }
+  ],
+  "bk_title": "Domaine de la Reine Margot Paris-Issy - MGallery Collection",
+  "rows": [
+   {
+    "room": "Double or Twin Superior Room",
+    "price": "US$577 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast US$37\nFree cancellation before 6:00 PM on January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$694 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before 6:00 PM on January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$610 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before 6:00 PM on January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": "Deluxe Room with One Double Bed or Two Single Beds and View",
+    "price": "US$818 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast US$37\nFree cancellation before 6:00 PM on January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$935 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before 6:00 PM on January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$851 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before 6:00 PM on January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": "Deluxe King Room - Balcony with Eiffel Tower View",
+    "price": "US$960 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast US$37\nFree cancellation before 6:00 PM on January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$1,077 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before 6:00 PM on January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$993 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before 6:00 PM on January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": "Junior Suite",
+    "price": "US$1,257 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast US$37\nFree cancellation before 6:00 PM on January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$1,374 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before 6:00 PM on January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$1,290 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before 6:00 PM on January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": "Junior Suite with Double Bed and Eiffel Tower View",
+    "price": "US$1,292 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast US$37\nFree cancellation before 6:00 PM on January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$1,409 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before 6:00 PM on January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$1,325 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before 6:00 PM on January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": "Suite Chapelle",
+    "price": "US$1,382 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast US$37\nFree cancellation before 6:00 PM on January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$1,499 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before 6:00 PM on January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$1,415 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before 6:00 PM on January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": "Suite Margot",
+    "price": "US$1,636 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast US$37\nFree cancellation before 6:00 PM on January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$1,753 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before 6:00 PM on January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$1,669 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before 6:00 PM on January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": "Suite Eiffel",
+    "price": "US$1,926 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before 6:00 PM on January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$1,809 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast US$37\nFree cancellation before 6:00 PM on January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$1,842 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before 6:00 PM on January 19, 2027\n•\nPay nothing until January 17, 2027"
+   }
+  ],
+  "url": "https://www.booking.com/hotel/fr/reine-margot-issy-les-moulineaux-mgallery-fall-2023.html"
+ },
+ {
+  "name": "Sofitel Paris Arc de Triomphe",
+  "city": "Paris",
+  "letsfg": 860.62,
+  "letsfg_room": "Superior Room, 1 Queen Bed",
+  "letsfg_refundable": true,
+  "letsfg_pay_at_hotel": [
+   {
+    "amount": 46.8,
+    "currency": "EUR"
+   }
+  ],
+  "bk_title": "Sofitel Paris Arc De Triomphe",
+  "rows": [
+   {
+    "room": "Superior Queen Room",
+    "price": "US$1,034 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast US$45\nFree cancellation before 6:00 PM on January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$1,169 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nFree cancellation before 6:00 PM on January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$1,076 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nFree cancellation before 6:00 PM on January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": "Luxury Room",
+    "price": "US$1,083 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast US$45\nFree cancellation before 6:00 PM on January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$1,218 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nFree cancellation before 6:00 PM on January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$1,125 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nFree cancellation before 6:00 PM on January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": "Luxury Room with 2 Single Beds",
+    "price": "US$1,083 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast US$45\nFree cancellation before 6:00 PM on January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$1,218 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nFree cancellation before 6:00 PM on January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$1,125 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nFree cancellation before 6:00 PM on January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": "Junior Suite",
+    "price": "US$1,379 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast US$45\nFree cancellation before 6:00 PM on January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$1,513 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nFree cancellation before 6:00 PM on January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$1,420 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nFree cancellation before 6:00 PM on January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": "Premium Junior King Suite",
+    "price": "US$1,625 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast US$45\nFree cancellation before 6:00 PM on January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$1,759 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nFree cancellation before 6:00 PM on January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$1,667 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nFree cancellation before 6:00 PM on January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": "Prestige King Suite with Sofa Bed",
+    "price": "US$2,117 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast US$45\nFree cancellation before 6:00 PM on January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$2,252 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nFree cancellation before 6:00 PM on January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$2,159 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nFree cancellation before 6:00 PM on January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": "Luxury Two Connecting Family Room",
+    "price": "US$2,252 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nFree cancellation before 6:00 PM on January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$2,117 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast US$45\nFree cancellation before 6:00 PM on January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$2,159 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nFree cancellation before 6:00 PM on January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": "Duplex King Apartment with Sofa Bed",
+    "price": "US$2,908 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nFree cancellation before 6:00 PM on January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$2,773 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast US$45\nFree cancellation before 6:00 PM on January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$2,815 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nFree cancellation before 6:00 PM on January 19, 2027\n•\nPay nothing until January 17, 2027"
+   }
+  ],
+  "url": "https://www.booking.com/hotel/fr/sofitel-arc-de-triomphe.html"
+ },
+ {
+  "name": "Paris j Adore Hotel & Spa",
+  "city": "Paris",
+  "letsfg": 665.64,
+  "letsfg_room": "CLASSIC ELEGANTE",
+  "letsfg_refundable": false,
+  "letsfg_pay_at_hotel": null,
+  "bk_title": "Paris j'Adore Hotel & Spa",
+  "rows": [
+   {
+    "room": "Classic Room - Elegant with Jacuzzi",
+    "price": "US$805 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast US$43\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$889 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast US$43\nFree cancellation before January 17, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$960 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$1,044 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before January 17, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$881 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$964 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before January 17, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "Executive Room – Passion Sensorial Shower",
+    "price": "US$825 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast US$43\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$911 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast US$43\nFree cancellation before January 17, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$980 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$1,066 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before January 17, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$900 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$986 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before January 17, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "Superior Room - Boudoir with Jacuzzi",
+    "price": "US$915 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast US$43\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$1,011 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast US$43\nFree cancellation before January 17, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$1,069 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$1,165 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before January 17, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$990 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$1,086 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before January 17, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "Deluxe Room - Passion with Jacuzzi",
+    "price": "US$984 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast US$43\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$1,088 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast US$43\nFree cancellation before January 17, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$1,138 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$1,242 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before January 17, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$1,059 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$1,163 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before January 17, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "Deluxe Room - Precious with Jacuzzi",
+    "price": "US$984 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Non-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$1,088 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Free cancellation before January 17, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$1,138 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$1,242 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before January 17, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$1,059 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$1,163 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before January 17, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "Prestige Room – Sublime with Jacuzzi",
+    "price": "US$1,202 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Non-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$1,330 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Free cancellation before January 17, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$1,357 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$1,485 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before January 17, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$1,278 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$1,406 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before January 17, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "Luxury Room – Midnight bath with Jacuzzi and Terrace",
+    "price": "US$1,560 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast US$43\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$1,714 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$1,727 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast US$43\nFree cancellation before January 17, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$1,882 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before January 17, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$1,635 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$1,802 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before January 17, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "Luxury Room – Extravagant with Jacuzzi and Balcony",
+    "price": "US$1,639 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Non-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$1,793 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$1,816 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Free cancellation before January 17, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$1,970 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before January 17, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$1,714 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$1,891 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before January 17, 2027\nNo prepayment needed – pay at the property"
+   }
+  ],
+  "url": "https://www.booking.com/hotel/fr/paris-j-39-adore-amp-spa.html"
+ },
+ {
+  "name": "Hotel Grand Powers",
+  "city": "Paris",
+  "letsfg": 1244.15,
+  "letsfg_room": "Superior Room,1 King Bed",
+  "letsfg_refundable": false,
+  "letsfg_pay_at_hotel": [
+   {
+    "amount": 46.8,
+    "currency": "EUR"
+   }
+  ],
+  "bk_title": "Grand Powers Hotel",
+  "rows": [
+   {
+    "room": "Superior Double Room",
+    "price": "US$1,407 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast US$44\nFlexible to reschedule if plans change\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$1,521 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast included\nFlexible to reschedule if plans change\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$1,542 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast US$44\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$1,664 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast included\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$1,450 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast included\nFlexible to reschedule if plans change\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$1,592 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast included\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": "Superior Double Room with Balcony",
+    "price": "US$1,521 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast US$44\nFlexible to reschedule if plans change\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$1,636 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast included\nFlexible to reschedule if plans change\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$1,668 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast US$44\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$1,790 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast included\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$1,565 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast included\nFlexible to reschedule if plans change\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$1,719 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast included\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": "Deluxe Room",
+    "price": "US$1,636 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast US$44\nFlexible to reschedule if plans change\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$1,751 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast included\nFlexible to reschedule if plans change\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$1,795 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast US$44\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$1,917 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast included\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$1,680 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast included\nFlexible to reschedule if plans change\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$1,845 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast included\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": "Executive Room",
+    "price": "US$1,866 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast US$44\nFlexible to reschedule if plans change\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$1,981 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast included\nFlexible to reschedule if plans change\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$2,048 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast US$44\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$2,169 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast included\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$1,909 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast included\nFlexible to reschedule if plans change\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$2,098 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast included\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": "Executive Room with Balcony",
+    "price": "US$2,096 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast included\nFlexible to reschedule if plans change\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$2,296 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast included\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$1,981 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast US$44\nFlexible to reschedule if plans change\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$2,174 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast US$44\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$2,024 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast included\nFlexible to reschedule if plans change\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$2,224 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast included\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": "Executive room with Balcony & Eiffel Tower",
+    "price": "US$2,211 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast US$44\nFlexible to reschedule if plans change\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$2,326 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast included\nFlexible to reschedule if plans change\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$2,427 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast US$44\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$2,548 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast included\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$2,254 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast included\nFlexible to reschedule if plans change\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$2,477 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast included\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": "Junior Suite",
+    "price": "US$2,670 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast included\nFlexible to reschedule if plans change\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$2,927 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast included\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$2,555 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast US$44\nFlexible to reschedule if plans change\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$2,806 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast US$44\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$2,599 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast included\nFlexible to reschedule if plans change\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$2,856 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast included\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": "Junior Suite with Balcony - Eiffel Tower View",
+    "price": "US$3,359 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast included\nFlexible to reschedule if plans change\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$3,686 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast included\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$3,244 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast US$44\nFlexible to reschedule if plans change\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$3,564 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast US$44\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$3,288 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast included\nFlexible to reschedule if plans change\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$3,614 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast included\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": "Family Suite",
+    "price": "US$3,394 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast included\nFlexible to reschedule if plans change\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$3,723 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast included\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$3,210 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast US$44\nFlexible to reschedule if plans change\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$3,526 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast US$44\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$3,322 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast included\nFlexible to reschedule if plans change\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$3,652 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast included\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": "Deluxe Connecting Rooms",
+    "price": "US$3,727 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast included\nFlexible to reschedule if plans change\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$4,090 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast included\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$3,612 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast US$44\nFlexible to reschedule if plans change\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$3,968 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast US$44\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$3,655 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast included\nFlexible to reschedule if plans change\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$4,018 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast included\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": "Eiffel Tower Suite",
+    "price": "US$4,278 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast included\nFlexible to reschedule if plans change\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$4,696 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast included\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$4,163 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast US$44\nFlexible to reschedule if plans change\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$4,575 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast US$44\nFree cancellation before January 13, 2027\n•\nPay nothing until January 11, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$4,575 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast US$44\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$4,650 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast included\nFree cancellation before January 13, 2027\n•\nPay nothing until January 11, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$4,207 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast included\nFlexible to reschedule if plans change\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$4,625 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast included\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": "Executive & Junior Suite Connecting Rooms",
+    "price": "US$5,197 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast included\nFlexible to reschedule if plans change\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$5,707 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast included\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$5,082 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast US$44\nFlexible to reschedule if plans change\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$5,585 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast US$44\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$5,126 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast included\nFlexible to reschedule if plans change\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$5,636 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast included\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   }
+  ],
+  "url": "https://www.booking.com/hotel/fr/grand-powers.html"
+ },
+ {
+  "name": "Quinzerie Hotel",
+  "city": "Paris",
+  "letsfg": 463.36,
+  "letsfg_room": "Double or Twin ECONOMY",
+  "letsfg_refundable": false,
+  "letsfg_pay_at_hotel": null,
+  "bk_title": "Quinzerie hôtel",
+  "rows": [
+   {
+    "room": "Double Room",
+    "price": "US$591",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast US$27\nNon-refundable\n•\nPay online\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$638",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast US$27\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$687",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast included\nNon-refundable\n•\nPay online\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$734",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast included\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$627",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast included\nNon-refundable\n•\nPay online\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$674",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast included\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027\n discount may be available"
+   },
+   {
+    "room": "Twin Room",
+    "price": "US$591",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast US$27\nNon-refundable\n•\nPay online\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$638",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast US$27\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$687",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast included\nNon-refundable\n•\nPay online\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$734",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast included\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$627",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast included\nNon-refundable\n•\nPay online\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$674",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast included\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027\n discount may be available"
+   },
+   {
+    "room": "Superior Double Room",
+    "price": "US$717",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast US$27\nNon-refundable\n•\nPay online\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$764",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast US$27\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$814",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast included\nNon-refundable\n•\nPay online\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$861",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast included\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$754",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast included\nNon-refundable\n•\nPay online\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$801",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast included\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027\n discount may be available"
+   },
+   {
+    "room": "Deluxe Blue Room with Eiffel Tower View",
+    "price": "US$919",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast US$27\nNon-refundable\n•\nPay online\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$966",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast US$27\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$1,015",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast included\nNon-refundable\n•\nPay online\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$1,062",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast included\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$955",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast included\nNon-refundable\n•\nPay online\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$1,002",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast included\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027\n discount may be available"
+   },
+   {
+    "room": "Deluxe Gray Room with Eiffel Tower View",
+    "price": "US$919",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast US$27\nNon-refundable\n•\nPay online\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$966",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast US$27\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$1,015",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast included\nNon-refundable\n•\nPay online\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$1,062",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast included\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$955",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast included\nNon-refundable\n•\nPay online\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$1,002",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast included\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027\n discount may be available"
+   },
+   {
+    "room": "Junior Suite with Garden View",
+    "price": "US$1,378",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast US$27\nNon-refundable\n•\nPay online\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$1,425",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast US$27\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$1,474",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast included\nNon-refundable\n•\nPay online\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$1,521",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast included\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$1,414",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast included\nNon-refundable\n•\nPay online\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$1,461",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast included\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027\n discount may be available"
+   },
+   {
+    "room": "Suite with Hot Tub",
+    "price": "US$1,466",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast US$27\nNon-refundable\n•\nPay online\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$1,513",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast US$27\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$1,562",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast included\nNon-refundable\n•\nPay online\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$1,609",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast included\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$1,502",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast included\nNon-refundable\n•\nPay online\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$1,549",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast included\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027\n discount may be available"
+   },
+   {
+    "room": "Two Connecting Double Rooms",
+    "price": "US$1,466",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast included\nNon-refundable\n•\nPay online\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$1,513",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast included\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$1,356",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast US$27\nNon-refundable\n•\nPay online\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$1,403",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast US$27\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$1,406",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast included\nNon-refundable\n•\nPay online\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$1,453",
+    "tax": "Includes taxes and fees",
+    "cond": "Excellent breakfast included\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027\n discount may be available"
+   }
+  ],
+  "url": "https://www.booking.com/hotel/fr/quinzerie.html"
+ },
+ {
+  "name": "Hyatt Paris Madeleine",
+  "city": "Paris",
+  "letsfg": 1105.0,
+  "letsfg_room": "1 Queen Bed",
+  "letsfg_refundable": false,
+  "letsfg_pay_at_hotel": null,
+  "bk_title": "Hyatt Paris Madeleine",
+  "rows": [
+   {
+    "room": "Queen Room",
+    "price": "US$1,241",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast US$44\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$1,451",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast US$44\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$1,583",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$1,491",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "Deluxe Queen Room",
+    "price": "US$1,279",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast US$44\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$1,495",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast US$44\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$1,626",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$1,535",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "Deluxe Twin Room",
+    "price": "US$1,279",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast US$44\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$1,495",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast US$44\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$1,626",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$1,535",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "Deluxe King Room",
+    "price": "US$1,334",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast US$44\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$1,561",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast US$44\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$1,692",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$1,601",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "Deluxe King Room with View",
+    "price": "US$1,372",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast US$44\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$1,605",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast US$44\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$1,736",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$1,645",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "Premium Twin Room",
+    "price": "US$1,446",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast US$44\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$1,692",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast US$44\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$1,823",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$1,732",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "Premium King Room",
+    "price": "US$1,483",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast US$44\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$1,736",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast US$44\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$1,867",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$1,776",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "Junior King Suite",
+    "price": "US$1,650",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast US$44\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$1,932",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast US$44\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$2,063",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$1,972",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "Junior Twin Suite",
+    "price": "US$1,650",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast US$44\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$1,932",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast US$44\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$2,063",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$1,972",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "Madeleine Suite",
+    "price": "US$2,170",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast US$44\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$2,544",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast US$44\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$2,676",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$2,584",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "Suite",
+    "price": "US$2,189",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast US$44\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$2,566",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast US$44\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$2,697",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$2,606",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "Family Room",
+    "price": "US$3,114",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$2,543",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast US$44\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$2,983",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast US$44\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$3,023",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "Presidential Suite",
+    "price": "US$4,235",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast US$44\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$4,973",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast US$44\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$5,104",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$5,013",
+    "tax": "Includes taxes and fees",
+    "cond": "Very good breakfast included\nFree cancellation before January 20, 2027\nNo prepayment needed – pay at the property"
+   }
+  ],
+  "url": "https://www.booking.com/hotel/fr/hyatt-paris-madeleine.html"
+ },
+ {
+  "name": "Hôtel Leopold",
+  "city": "Paris",
+  "letsfg": 320.69,
+  "letsfg_room": "Twin room - Classic",
+  "letsfg_refundable": false,
+  "letsfg_pay_at_hotel": null,
+  "bk_title": "Hôtel Léopold - Orso Hotels",
+  "rows": [
+   {
+    "room": "Classic Double Room",
+    "price": "US$411",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast US$23\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$453",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast US$23\nFree cancellation before January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$485",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast included\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$527",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast included\nFree cancellation before January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": "Superior Double Room",
+    "price": "US$496",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast US$23\nFree cancellation before January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$525",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast included\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$571",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast included\nFree cancellation before January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": "Family Room",
+    "price": "US$549",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast US$23\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$606",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast US$23\nFree cancellation before January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$661",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast included\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$717",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast included\nFree cancellation before January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$677",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast included\nFree cancellation before January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": "Junior Suite",
+    "price": "US$748",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast US$23\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$827",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast US$23\nFree cancellation before January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$897",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast included\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$976",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast included\nFree cancellation before January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": "Connecting Rooms",
+    "price": "US$923",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast US$23\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$997",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast included\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$1,022",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast US$23\nFree cancellation before January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$1,096",
+    "tax": "Includes taxes and fees",
+    "cond": "Wonderful breakfast included\nFree cancellation before January 19, 2027\n•\nPay nothing until January 17, 2027"
+   }
+  ],
+  "url": "https://www.booking.com/hotel/fr/leopold.html"
+ },
+ {
+  "name": "The Wall Street Hotel",
+  "city": "New York",
+  "letsfg": 1109.92,
+  "letsfg_room": "Pearl Street King,1 King Bed",
+  "letsfg_refundable": true,
+  "letsfg_pay_at_hotel": null,
+  "bk_title": "The Wall Street Hotel New York City",
+  "rows": [
+   {
+    "room": "King Deluxe",
+    "price": "US$1,122 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Exceptional breakfast US$50\nFree cancellation before January 17, 2027\n•\nPay nothing until January 15, 2027"
+   },
+   {
+    "room": "Grand King",
+    "price": "US$1,146 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Exceptional breakfast US$50\nFree cancellation before January 17, 2027\n•\nPay nothing until January 15, 2027"
+   },
+   {
+    "room": "Corner King",
+    "price": "US$1,230 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Exceptional breakfast US$50\nFree cancellation before January 17, 2027\n•\nPay nothing until January 15, 2027"
+   },
+   {
+    "room": "Harbor King",
+    "price": "US$1,278 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Exceptional breakfast US$50\nFree cancellation before January 17, 2027\n•\nPay nothing until January 15, 2027"
+   },
+   {
+    "room": "Nesbitt Suite",
+    "price": "US$1,532 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Exceptional breakfast US$50\nFree cancellation before January 17, 2027\n•\nPay nothing until January 15, 2027"
+   },
+   {
+    "room": "Suite",
+    "price": "US$1,570 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Exceptional breakfast US$50\nFree cancellation before January 17, 2027\n•\nPay nothing until January 15, 2027"
+   },
+   {
+    "room": "Carnegie Suite",
+    "price": "US$2,335 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Exceptional breakfast US$50\nFree cancellation before January 17, 2027\n•\nPay nothing until January 15, 2027"
+   },
+   {
+    "room": "Two Queen Deluxe",
+    "price": "US$1,154 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Exceptional breakfast US$50\nFree cancellation before January 17, 2027\n•\nPay nothing until January 15, 2027"
+   },
+   {
+    "room": "Grand Two Queen",
+    "price": "US$1,162 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Exceptional breakfast US$50\nFree cancellation before January 17, 2027\n•\nPay nothing until January 15, 2027"
+   }
+  ],
+  "url": "https://www.booking.com/hotel/us/the-wall-street.html"
+ },
+ {
+  "name": "Hotel Richland LES",
+  "city": "New York",
+  "letsfg": 185.0,
+  "letsfg_room": "Interior Queen Room",
+  "letsfg_refundable": false,
+  "letsfg_pay_at_hotel": [
+   {
+    "amount": 68.84,
+    "currency": "USD"
+   }
+  ],
+  "bk_title": "Hotel Richland LES",
+  "rows": [
+   {
+    "room": "Standard Interior Queen Bed Room (No Exterior Access)",
+    "price": "US$293",
+    "tax": "Includes taxes and fees",
+    "cond": "Flexible to reschedule if plans change\nNon-refundable\n•\nPay online\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$317",
+    "tax": "Includes taxes and fees",
+    "cond": "Free cancellation before January 17, 2027\n•\nPay nothing until January 15, 2027\n discount may be available"
+   },
+   {
+    "room": "Queen Room",
+    "price": "US$334",
+    "tax": "Includes taxes and fees",
+    "cond": "Flexible to reschedule if plans change\nNon-refundable\n•\nPay online\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$363",
+    "tax": "Includes taxes and fees",
+    "cond": "Free cancellation before January 17, 2027\n•\nPay nothing until January 15, 2027\n discount may be available"
+   },
+   {
+    "room": "Queen Room - Disability Access",
+    "price": "US$334",
+    "tax": "Includes taxes and fees",
+    "cond": "Flexible to reschedule if plans change\nNon-refundable\n•\nPay online\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$363",
+    "tax": "Includes taxes and fees",
+    "cond": "Free cancellation before January 17, 2027\n•\nPay nothing until January 15, 2027\n discount may be available"
+   },
+   {
+    "room": "Deluxe Queen Room",
+    "price": "US$355",
+    "tax": "Includes taxes and fees",
+    "cond": "Flexible to reschedule if plans change\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$386",
+    "tax": "Includes taxes and fees",
+    "cond": "Free cancellation before January 17, 2027\n•\nPay nothing until January 15, 2027"
+   },
+   {
+    "room": "Deluxe King Room",
+    "price": "US$375",
+    "tax": "Includes taxes and fees",
+    "cond": "Flexible to reschedule if plans change\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$409",
+    "tax": "Includes taxes and fees",
+    "cond": "Free cancellation before January 17, 2027\n•\nPay nothing until January 15, 2027"
+   },
+   {
+    "room": "Standard Room with One Double Bed and One Single Bed",
+    "price": "US$386",
+    "tax": "Includes taxes and fees",
+    "cond": "Flexible to reschedule if plans change\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$420",
+    "tax": "Includes taxes and fees",
+    "cond": "Free cancellation before January 17, 2027\n•\nPay nothing until January 15, 2027"
+   },
+   {
+    "room": "Double Room with Two Double Beds",
+    "price": "US$396",
+    "tax": "Includes taxes and fees",
+    "cond": "Flexible to reschedule if plans change\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$432",
+    "tax": "Includes taxes and fees",
+    "cond": "Free cancellation before January 17, 2027\n•\nPay nothing until January 15, 2027"
+   }
+  ],
+  "url": "https://www.booking.com/hotel/us/richland.html"
+ },
+ {
+  "name": "Wingate by Wyndham Bronx/Haven Park",
+  "city": "New York",
+  "letsfg": 226.53,
+  "letsfg_room": "Deluxe Room, 1 Queen Bed, Non Smoking",
+  "letsfg_refundable": true,
+  "letsfg_pay_at_hotel": [
+   {
+    "amount": 10.0,
+    "currency": "USD"
+   }
+  ],
+  "bk_title": "Wingate by Wyndham Bronx Haven Park",
+  "rows": [
+   {
+    "room": "Deluxe Queen Room - Non-Smoking",
+    "price": "US$247",
+    "tax": "Includes taxes and fees",
+    "cond": "Continental breakfast included\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$261",
+    "tax": "Includes taxes and fees",
+    "cond": "Continental breakfast included\nFree cancellation before January 19, 2027\nNo prepayment needed – pay at the property\n discount may be available"
+   },
+   {
+    "room": "Deluxe King Room - Non-Smoking",
+    "price": "US$265",
+    "tax": "Includes taxes and fees",
+    "cond": "Continental breakfast included\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$280",
+    "tax": "Includes taxes and fees",
+    "cond": "Continental breakfast included\nFree cancellation before January 19, 2027\nNo prepayment needed – pay at the property\n discount may be available"
+   },
+   {
+    "room": "Deluxe Queen Room with Roll-in Shower - Mobility and Hearing Impaired Access/Non-Smoking",
+    "price": "US$265",
+    "tax": "Includes taxes and fees",
+    "cond": "Continental breakfast included\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$280",
+    "tax": "Includes taxes and fees",
+    "cond": "Continental breakfast included\nFree cancellation before January 19, 2027\nNo prepayment needed – pay at the property\n discount may be available"
+   },
+   {
+    "room": "1 Queen and 1 Twin Bunk Bed, Deluxe Room, Non-Smoking",
+    "price": "US$274",
+    "tax": "Includes taxes and fees",
+    "cond": "Continental breakfast included\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$290",
+    "tax": "Includes taxes and fees",
+    "cond": "Continental breakfast included\nFree cancellation before January 19, 2027\nNo prepayment needed – pay at the property\n discount may be available"
+   }
+  ],
+  "url": "https://www.booking.com/hotel/us/wingate-by-wyndham-bronx.html"
+ },
+ {
+  "name": "Pestana Park Avenue",
+  "city": "New York",
+  "letsfg": 335.43,
+  "letsfg_room": "Cozy Room",
+  "letsfg_refundable": false,
+  "letsfg_pay_at_hotel": [
+   {
+    "amount": 60.0,
+    "currency": "USD"
+   }
+  ],
+  "bk_title": "Pestana Park Avenue",
+  "rows": [
+   {
+    "room": "Classic Room",
+    "price": "US$408",
+    "tax": "Includes taxes and fees",
+    "cond": "Includes high-speed internet\nFlexible to reschedule if plans change\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$443",
+    "tax": "Includes taxes and fees",
+    "cond": "Includes high-speed internet\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": "ADA – Classic Room",
+    "price": "US$408",
+    "tax": "Includes taxes and fees",
+    "cond": "Includes high-speed internet\nFlexible to reschedule if plans change\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$443",
+    "tax": "Includes taxes and fees",
+    "cond": "Includes high-speed internet\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": "Cabin",
+    "price": "US$408",
+    "tax": "Includes taxes and fees",
+    "cond": "Includes high-speed internet\nFlexible to reschedule if plans change\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$443",
+    "tax": "Includes taxes and fees",
+    "cond": "Includes high-speed internet\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": "ADA – Cabin",
+    "price": "US$408",
+    "tax": "Includes taxes and fees",
+    "cond": "Includes high-speed internet\nFlexible to reschedule if plans change\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$443",
+    "tax": "Includes taxes and fees",
+    "cond": "Includes high-speed internet\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": "Superior Room",
+    "price": "US$446",
+    "tax": "Includes taxes and fees",
+    "cond": "Includes high-speed internet\nFlexible to reschedule if plans change\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$484",
+    "tax": "Includes taxes and fees",
+    "cond": "Includes high-speed internet\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": "ADA - Superior Room",
+    "price": "US$446",
+    "tax": "Includes taxes and fees",
+    "cond": "Includes high-speed internet\nFlexible to reschedule if plans change\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$484",
+    "tax": "Includes taxes and fees",
+    "cond": "Includes high-speed internet\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": "Superior Room with City View",
+    "price": "US$487",
+    "tax": "Includes taxes and fees",
+    "cond": "Includes high-speed internet\nFlexible to reschedule if plans change\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$529",
+    "tax": "Includes taxes and fees",
+    "cond": "Includes high-speed internet\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": "Balcony Room",
+    "price": "US$596",
+    "tax": "Includes taxes and fees",
+    "cond": "Includes high-speed internet\nFlexible to reschedule if plans change\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$650",
+    "tax": "Includes taxes and fees",
+    "cond": "Includes high-speed internet\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   }
+  ],
+  "url": "https://www.booking.com/hotel/us/pestana-park-avenue.html"
+ },
+ {
+  "name": "La Quinta Inn & Suites by Wyndham New York City Central Park",
+  "city": "New York",
+  "letsfg": 161.67,
+  "letsfg_room": "Room, 1 Double Bed, Non Smoking",
+  "letsfg_refundable": true,
+  "letsfg_pay_at_hotel": [
+   {
+    "amount": 87.0,
+    "currency": "USD"
+   }
+  ],
+  "bk_title": "La Quinta by Wyndham New York City Central Park",
+  "rows": [
+   {
+    "room": "Double Room",
+    "price": "US$221 ",
+    "tax": "Includes taxes and fees",
+    "cond": "American breakfast included\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$248",
+    "tax": "Includes taxes and fees",
+    "cond": "American breakfast included\nFree cancellation before January 19, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "Queen Room - Non-Smoking",
+    "price": "US$237 ",
+    "tax": "Includes taxes and fees",
+    "cond": "American breakfast included\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$268",
+    "tax": "Includes taxes and fees",
+    "cond": "American breakfast included\nFree cancellation before January 19, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "Executive King Room - Non-Smoking",
+    "price": "US$245 ",
+    "tax": "Includes taxes and fees",
+    "cond": "American breakfast included\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$277",
+    "tax": "Includes taxes and fees",
+    "cond": "American breakfast included\nFree cancellation before January 19, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "One Twin and One Full Bedroom",
+    "price": "US$253 ",
+    "tax": "Includes taxes and fees",
+    "cond": "American breakfast included\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$287",
+    "tax": "Includes taxes and fees",
+    "cond": "American breakfast included\nFree cancellation before January 19, 2027\nNo prepayment needed – pay at the property"
+   }
+  ],
+  "url": "https://www.booking.com/hotel/us/la-quinta-new-york-city-central-park.html"
+ },
+ {
+  "name": "Four Seasons Hotel New York Downtown",
+  "city": "New York",
+  "letsfg": 1847.89,
+  "letsfg_room": "BROOKLYN, KING BED, CITY VIEW, ACCESSIBLE",
+  "letsfg_refundable": false,
+  "letsfg_pay_at_hotel": null,
+  "bk_title": "Four Seasons Hotel New York Downtown",
+  "rows": [
+   {
+    "room": "Brooklyn Room with King Bed",
+    "price": "US$1,854",
+    "tax": "Includes taxes and fees",
+    "cond": "Non-refundable\n•\nPay the property before arrival"
+   },
+   {
+    "room": "Accessible Brooklyn Room with King Bed",
+    "price": "US$1,854",
+    "tax": "Includes taxes and fees",
+    "cond": "Non-refundable\n•\nPay the property before arrival"
+   },
+   {
+    "room": "Manhattan Room with king bed",
+    "price": "US$1,946",
+    "tax": "Includes taxes and fees",
+    "cond": "Non-refundable\n•\nPay the property before arrival"
+   },
+   {
+    "room": null,
+    "price": "US$2,291",
+    "tax": "Includes taxes and fees",
+    "cond": "Free cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "Accessible Manhattan Room with King Bed",
+    "price": "US$1,946",
+    "tax": "Includes taxes and fees",
+    "cond": "Non-refundable\n•\nPay the property before arrival"
+   },
+   {
+    "room": null,
+    "price": "US$2,291",
+    "tax": "Includes taxes and fees",
+    "cond": "Free cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "Manhattan Room with Double Beds",
+    "price": "US$1,946",
+    "tax": "Includes taxes and fees",
+    "cond": "Non-refundable\n•\nPay the property before arrival"
+   },
+   {
+    "room": null,
+    "price": "US$2,291",
+    "tax": "Includes taxes and fees",
+    "cond": "Free cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "SoHo Premier King",
+    "price": "US$2,073",
+    "tax": "Includes taxes and fees",
+    "cond": "Non-refundable\n•\nPay the property before arrival"
+   },
+   {
+    "room": null,
+    "price": "US$2,520",
+    "tax": "Includes taxes and fees",
+    "cond": "Free cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "Accessible SoHo Premier King",
+    "price": "US$2,073",
+    "tax": "Includes taxes and fees",
+    "cond": "Non-refundable\n•\nPay the property before arrival"
+   },
+   {
+    "room": null,
+    "price": "US$2,520",
+    "tax": "Includes taxes and fees",
+    "cond": "Free cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "SoHo Premier Double",
+    "price": "US$2,130",
+    "tax": "Includes taxes and fees",
+    "cond": "Non-refundable\n•\nPay the property before arrival"
+   },
+   {
+    "room": null,
+    "price": "US$2,600",
+    "tax": "Includes taxes and fees",
+    "cond": "Free cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "Hudson Corner King",
+    "price": "US$2,199",
+    "tax": "Includes taxes and fees",
+    "cond": "Non-refundable\n•\nPay the property before arrival"
+   },
+   {
+    "room": null,
+    "price": "US$2,750",
+    "tax": "Includes taxes and fees",
+    "cond": "Free cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "Hudson Corner Double",
+    "price": "US$2,268",
+    "tax": "Includes taxes and fees",
+    "cond": "Non-refundable\n•\nPay the property before arrival"
+   },
+   {
+    "room": null,
+    "price": "US$2,830",
+    "tax": "Includes taxes and fees",
+    "cond": "Free cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "Liberty Suite",
+    "price": "US$4,940",
+    "tax": "Includes taxes and fees",
+    "cond": "Non-refundable\n•\nPay the property before arrival"
+   },
+   {
+    "room": null,
+    "price": "US$5,485",
+    "tax": "Includes taxes and fees",
+    "cond": "Free cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "Accessible Liberty Suite",
+    "price": "US$4,940",
+    "tax": "Includes taxes and fees",
+    "cond": "Non-refundable\n•\nPay the property before arrival"
+   },
+   {
+    "room": null,
+    "price": "US$5,485",
+    "tax": "Includes taxes and fees",
+    "cond": "Free cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "Oculus Suite",
+    "price": "US$8,325",
+    "tax": "Includes taxes and fees",
+    "cond": "Non-refundable\n•\nPay the property before arrival"
+   },
+   {
+    "room": null,
+    "price": "US$9,248",
+    "tax": "Includes taxes and fees",
+    "cond": "Free cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "Gotham Suite",
+    "price": "US$8,531",
+    "tax": "Includes taxes and fees",
+    "cond": "Non-refundable\n•\nPay the property before arrival"
+   },
+   {
+    "room": null,
+    "price": "US$9,478",
+    "tax": "Includes taxes and fees",
+    "cond": "Free cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "Gotham Suite with Terrace",
+    "price": "US$8,841",
+    "tax": "Includes taxes and fees",
+    "cond": "Non-refundable\n•\nPay the property before arrival"
+   },
+   {
+    "room": null,
+    "price": "US$9,822",
+    "tax": "Includes taxes and fees",
+    "cond": "Free cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "Greenwhich Two Bedroom Suite",
+    "price": "US$15,908",
+    "tax": "Includes taxes and fees",
+    "cond": "Non-refundable\n•\nPay the property before arrival"
+   },
+   {
+    "room": "Trinity Two Bedroom Suite",
+    "price": "US$16,941",
+    "tax": "Includes taxes and fees",
+    "cond": "Non-refundable\n•\nPay the property before arrival"
+   },
+   {
+    "room": "Tribeca Suite",
+    "price": "US$21,076",
+    "tax": "Includes taxes and fees",
+    "cond": "Non-refundable\n•\nPay the property before arrival"
+   },
+   {
+    "room": "Metropolis Suite",
+    "price": "US$22,108",
+    "tax": "Includes taxes and fees",
+    "cond": "Non-refundable\n•\nPay the property before arrival"
+   }
+  ],
+  "url": "https://www.booking.com/hotel/us/four-seasons-new-york-downtown.html"
+ },
+ {
+  "name": "Conrad New York Downtown",
+  "city": "New York",
+  "letsfg": 1225.1,
+  "letsfg_room": "DELUXE SUITE 1 KING BED MOB ACCESS RI SHOWER",
+  "letsfg_refundable": false,
+  "letsfg_pay_at_hotel": null,
+  "bk_title": "Conrad New York Downtown",
+  "rows": [
+   {
+    "room": "Deluxe Suite with Two Double Beds",
+    "price": "US$1,414",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast US$28\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$1,661",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast US$28\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$1,845",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$1,753",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "Deluxe King Suite with Sofa Bed",
+    "price": "US$1,472",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast US$28\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$1,730",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast US$28\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$1,914",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$1,822",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "Deluxe Suite with Two Double Beds and Sofa Bed",
+    "price": "US$1,492",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast US$28\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$1,753",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast US$28\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$1,937",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$1,845",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "Deluxe Suite with Two Double Beds and Roll-in Shower - Mobility Access",
+    "price": "US$1,492",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast US$28\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$1,753",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast US$28\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$1,937",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$1,845",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "King Suite with River View",
+    "price": "US$1,609",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast US$28\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$1,891",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast US$28\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$2,074",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$1,982",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "King Suite with Sofa Bed and River View",
+    "price": "US$1,638",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast US$28\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$1,925",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast US$28\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$2,109",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$2,017",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "Executive King Suite",
+    "price": "US$1,836",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast US$28\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$2,159",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast US$28\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$2,343",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$2,251",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "Deluxe Suite with Two Double Beds and Roll-in Shower - Mobility Access",
+    "price": "US$1,845",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$1,753",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "King Suite with River View - Hearing Access",
+    "price": "US$2,074",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$1,982",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "King Suite with River View and Mobility Accessible Shower",
+    "price": "US$2,109",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$2,017",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "Executive King Suite with Roll-in Shower - Mobility Access",
+    "price": "US$2,343",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$2,251",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "Luxury Corner King Suite with Sofa Bed",
+    "price": "US$2,618",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast US$28\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$2,802",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$2,710",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "Luxury King Suite with Sofa Bed and Roll-in Shower - Mobility Access",
+    "price": "US$2,802",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$2,710",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "Two Bedroom Suite - Non-Smoking",
+    "price": "US$3,598",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast US$28\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$4,232",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast US$28\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$4,415",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$4,323",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   }
+  ],
+  "url": "https://www.booking.com/hotel/us/e-suites-new-york-new-york-new-york.html"
+ },
+ {
+  "name": "The NoMad Hotel",
+  "city": "New York",
+  "letsfg": 1365.23,
+  "letsfg_room": "Classic,1 King Bed",
+  "letsfg_refundable": true,
+  "letsfg_pay_at_hotel": [
+   {
+    "amount": 97.98,
+    "currency": "USD"
+   }
+  ],
+  "bk_title": "Hotel AKA NoMad",
+  "rows": [
+   {
+    "room": "NoMad Queen",
+    "price": "US$737",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$30 (optional)\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$850",
+    "tax": "Includes taxes and fees",
+    "cond": "Continental breakfast included\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property\n discount may be available"
+   },
+   {
+    "room": "Double Room",
+    "price": "US$737",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$30 (optional)\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$850",
+    "tax": "Includes taxes and fees",
+    "cond": "Continental breakfast included\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property\n discount may be available"
+   },
+   {
+    "room": "NoMad King",
+    "price": "US$765",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$30 (optional)\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$878",
+    "tax": "Includes taxes and fees",
+    "cond": "Continental breakfast included\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property\n discount may be available"
+   },
+   {
+    "room": "Premium NoMad King",
+    "price": "US$793",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$30 (optional)\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$966",
+    "tax": "Includes taxes and fees",
+    "cond": "Continental breakfast included\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property\n discount may be available"
+   },
+   {
+    "room": "Premium NoMad Corner King",
+    "price": "US$831",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$30 (optional)\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$1,008",
+    "tax": "Includes taxes and fees",
+    "cond": "Continental breakfast included\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property\n discount may be available"
+   },
+   {
+    "room": "NoMad Queen With Balcony",
+    "price": "US$868",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$30 (optional)\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$1,049",
+    "tax": "Includes taxes and fees",
+    "cond": "Continental breakfast included\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property\n discount may be available"
+   },
+   {
+    "room": "Premium NoMad King with Balcony",
+    "price": "US$1,019",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$30 (optional)\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$1,215",
+    "tax": "Includes taxes and fees",
+    "cond": "Continental breakfast included\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property\n discount may be available"
+   },
+   {
+    "room": "Premium Empire State Queen with Terrace",
+    "price": "US$1,019",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$30 (optional)\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$1,215",
+    "tax": "Includes taxes and fees",
+    "cond": "Continental breakfast included\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property\n discount may be available"
+   },
+   {
+    "room": "Nomad Suite",
+    "price": "US$1,155",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$30 (optional)\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$1,456",
+    "tax": "Includes taxes and fees",
+    "cond": "Continental breakfast included\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property\n discount may be available"
+   },
+   {
+    "room": "Suite",
+    "price": "US$1,155",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$30 (optional)\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$1,456",
+    "tax": "Includes taxes and fees",
+    "cond": "Continental breakfast included\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property\n discount may be available"
+   },
+   {
+    "room": "Premium NoMad Suite",
+    "price": "US$1,249",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$30 (optional)\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$1,568",
+    "tax": "Includes taxes and fees",
+    "cond": "Continental breakfast included\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property\n discount may be available"
+   },
+   {
+    "room": "Suite",
+    "price": "US$2,689",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$30 (optional)\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$3,296",
+    "tax": "Includes taxes and fees",
+    "cond": "Continental breakfast included\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property\n discount may be available"
+   },
+   {
+    "room": "Suite",
+    "price": "US$3,065",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$30 (optional)\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$3,748",
+    "tax": "Includes taxes and fees",
+    "cond": "Continental breakfast included\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property\n discount may be available"
+   },
+   {
+    "room": "Suite",
+    "price": "US$3,818",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$30 (optional)\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$4,651",
+    "tax": "Includes taxes and fees",
+    "cond": "Continental breakfast included\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property\n discount may be available"
+   },
+   {
+    "room": "NoMad Double",
+    "price": "US$821",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$30 (optional)\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property\n discount may be available"
+   },
+   {
+    "room": "Double Room",
+    "price": "US$821",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$30 (optional)\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property\n discount may be available"
+   },
+   {
+    "room": null,
+    "price": "US$934",
+    "tax": "Includes taxes and fees",
+    "cond": "Continental breakfast included\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property\n discount may be available"
+   }
+  ],
+  "url": "https://www.booking.com/hotel/us/aka-nomad.html"
+ },
+ {
+  "name": "The Langham, New York, Fifth Avenue",
+  "city": "New York",
+  "letsfg": 1350.56,
+  "letsfg_room": "Superior King,1 King Bed",
+  "letsfg_refundable": false,
+  "letsfg_pay_at_hotel": null,
+  "bk_title": "The Langham, New York, Fifth Avenue",
+  "rows": [
+   {
+    "room": "Superior Room with King Bed",
+    "price": "US$1,441",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast US$50\nFlexible to reschedule if plans change\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$1,756",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast US$50\nFree cancellation before January 19, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$2,077",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nIncludes 90.00 USD food/drink credit\nFree cancellation before January 19, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "Superior City View with King Bed",
+    "price": "US$1,508",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast US$50\nFlexible to reschedule if plans change\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$1,836",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast US$50\nFree cancellation before January 19, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$2,157",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nIncludes 90.00 USD food/drink credit\nFree cancellation before January 19, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "Deluxe Room with King Bed",
+    "price": "US$1,682",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast US$50\nFlexible to reschedule if plans change\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$2,050",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast US$50\nFree cancellation before January 19, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$2,371",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nIncludes 90.00 USD food/drink credit\nFree cancellation before January 19, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "Deluxe City View King with Kitchen",
+    "price": "US$1,749",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast US$50\nFlexible to reschedule if plans change\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$2,130",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast US$50\nFree cancellation before January 19, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$2,451",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nIncludes 90.00 USD food/drink credit\nFree cancellation before January 19, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "Club Executive King with Kitchen",
+    "price": "US$2,487",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast US$50\nFlexible to reschedule if plans change\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$3,183",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nFree cancellation before January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$2,129",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast US$50\nFlexible to reschedule if plans change\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$2,724",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nFree cancellation before January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": "Club Executive King",
+    "price": "US$2,487",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast US$50\nFlexible to reschedule if plans change\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$3,183",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nFree cancellation before January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$2,129",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast US$50\nFlexible to reschedule if plans change\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$2,724",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nFree cancellation before January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": "Club Junior Empire State View Suite",
+    "price": "US$3,195",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast US$50\nFlexible to reschedule if plans change\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$4,092",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nFree cancellation before January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$2,837",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast US$50\nFlexible to reschedule if plans change\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$3,633",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nFree cancellation before January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": "Club One-Bedroom Empire State View Suite",
+    "price": "US$4,034",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast US$50\nFlexible to reschedule if plans change\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$5,165",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nFree cancellation before January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$3,676",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast US$50\nFlexible to reschedule if plans change\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$4,706",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nFree cancellation before January 19, 2027\n•\nPay nothing until January 17, 2027"
+   },
+   {
+    "room": "Family Double Double Room with Kitchen",
+    "price": "US$1,974",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast US$50\nFlexible to reschedule if plans change\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$2,405",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast US$50\nFree cancellation before January 19, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$2,727",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nIncludes 90.00 USD food/drink credit\nFree cancellation before January 19, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "Junior Suite",
+    "price": "US$2,129",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast US$50\nFlexible to reschedule if plans change\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$2,724",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast US$50\nFree cancellation before January 19, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$3,046",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nIncludes 90.00 USD food/drink credit\nFree cancellation before January 19, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "Family Room with Two Queen Beds",
+    "price": "US$2,068",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast US$50\nFlexible to reschedule if plans change\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$2,520",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast US$50\nFree cancellation before January 19, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$2,841",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast included\nIncludes 90.00 USD food/drink credit\nFree cancellation before January 19, 2027\nNo prepayment needed – pay at the property"
+   }
+  ],
+  "url": "https://www.booking.com/hotel/us/langham-new-york-fifth-avenue.html"
+ },
+ {
+  "name": "Nine Orchard",
+  "city": "New York",
+  "letsfg": 1467.6,
+  "letsfg_room": "Nook,1 Queen Bed",
+  "letsfg_refundable": true,
+  "letsfg_pay_at_hotel": null,
+  "bk_title": "Nine Orchard",
+  "rows": [
+   {
+    "room": "Double Room",
+    "price": "US$1,441",
+    "tax": "Includes taxes and fees",
+    "cond": "Includes stay for pets\nFree cancellation before January 18, 2027\n•\nPay the property before arrival"
+   },
+   {
+    "room": "Studio Queen",
+    "price": "US$1,671",
+    "tax": "Includes taxes and fees",
+    "cond": "Includes stay for pets\nFree cancellation before January 18, 2027\n•\nPay the property before arrival"
+   },
+   {
+    "room": "Accessible Studio Queen",
+    "price": "US$1,671",
+    "tax": "Includes taxes and fees",
+    "cond": "Includes stay for pets\nFree cancellation before January 18, 2027\n•\nPay the property before arrival"
+   },
+   {
+    "room": "Classic Queen",
+    "price": "US$1,786",
+    "tax": "Includes taxes and fees",
+    "cond": "Includes stay for pets\nFree cancellation before January 18, 2027\n•\nPay the property before arrival"
+   },
+   {
+    "room": "Studio King",
+    "price": "US$2,015",
+    "tax": "Includes taxes and fees",
+    "cond": "Includes stay for pets\nFree cancellation before January 18, 2027\n•\nPay the property before arrival"
+   },
+   {
+    "room": "Classic King",
+    "price": "US$2,130",
+    "tax": "Includes taxes and fees",
+    "cond": "Includes stay for pets\nFree cancellation before January 18, 2027\n•\nPay the property before arrival"
+   },
+   {
+    "room": "Corner King",
+    "price": "US$2,245",
+    "tax": "Includes taxes and fees",
+    "cond": "Includes stay for pets\nFree cancellation before January 18, 2027\n•\nPay the property before arrival"
+   },
+   {
+    "room": "Supreme View King",
+    "price": "US$2,474",
+    "tax": "Includes taxes and fees",
+    "cond": "Includes stay for pets\nFree cancellation before January 18, 2027\n•\nPay the property before arrival"
+   },
+   {
+    "room": "Terrace King",
+    "price": "US$4,769",
+    "tax": "Includes taxes and fees",
+    "cond": "Includes stay for pets\nFree cancellation before January 13, 2027\n•\nPay the property before arrival"
+   },
+   {
+    "room": "Orchard Loft",
+    "price": "US$4,884",
+    "tax": "Includes taxes and fees",
+    "cond": "Includes stay for pets\nFree cancellation before January 13, 2027\n•\nPay the property before arrival"
+   },
+   {
+    "room": "Dual Queen",
+    "price": "US$2,589",
+    "tax": "Includes taxes and fees",
+    "cond": "Includes stay for pets\nFree cancellation before January 18, 2027\n•\nPay the property before arrival"
+   }
+  ],
+  "url": "https://www.booking.com/hotel/us/nine-orchard.html"
+ },
+ {
+  "name": "Pendry Manhattan West",
+  "city": "New York",
+  "letsfg": 1756.42,
+  "letsfg_room": "Deluxe Room, 1 King Bed (City King)",
+  "letsfg_refundable": false,
+  "letsfg_pay_at_hotel": null,
+  "bk_title": "Pendry Manhattan West",
+  "rows": [
+   {
+    "room": "Deluxe City King",
+    "price": "US$1,740",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$60 (optional)\nFlexible to reschedule if plans change\nNon-refundable\n•\nPay the property before arrival"
+   },
+   {
+    "room": null,
+    "price": "US$2,130",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$60 (optional)\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$2,222",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast included in the price\nIncludes 60.00 USD food/drink credit\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "ADA Deluxe City King",
+    "price": "US$1,740",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$60 (optional)\nFlexible to reschedule if plans change\nNon-refundable\n•\nPay the property before arrival"
+   },
+   {
+    "room": null,
+    "price": "US$2,130",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$60 (optional)\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$2,222",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast included in the price\nIncludes 60.00 USD food/drink credit\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$2,245",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$60 (optional)\nIncludes 75.00 USD food/drink credit\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "Skyline King",
+    "price": "US$1,877",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$60 (optional)\nFlexible to reschedule if plans change\nNon-refundable\n•\nPay the property before arrival"
+   },
+   {
+    "room": null,
+    "price": "US$2,302",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$60 (optional)\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$2,394",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast included in the price\nIncludes 60.00 USD food/drink credit\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$2,417",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$60 (optional)\nIncludes 75.00 USD food/drink credit\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "Alcove Studio",
+    "price": "US$2,554",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$60 (optional)\nFlexible to reschedule if plans change\nNon-refundable\n•\nPay the property before arrival"
+   },
+   {
+    "room": null,
+    "price": "US$3,111",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$60 (optional)\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$3,203",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast included in the price\nIncludes 60.00 USD food/drink credit\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$3,226",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$60 (optional)\nIncludes 75.00 USD food/drink credit\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "Skyline Alcove Studio",
+    "price": "US$2,698",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$60 (optional)\nFlexible to reschedule if plans change\nNon-refundable\n•\nPay the property before arrival"
+   },
+   {
+    "room": null,
+    "price": "US$3,283",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$60 (optional)\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$3,375",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast included in the price\nIncludes 60.00 USD food/drink credit\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$3,398",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$60 (optional)\nIncludes 75.00 USD food/drink credit\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "Corner Studio Suite",
+    "price": "US$4,115",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$60 (optional)\nFlexible to reschedule if plans change\nNon-refundable\n•\nPay the property before arrival"
+   },
+   {
+    "room": null,
+    "price": "US$5,056",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$60 (optional)\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$5,148",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast included in the price\nIncludes 60.00 USD food/drink credit\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$5,171",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$60 (optional)\nIncludes 75.00 USD food/drink credit\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "ADA Corner Studio Suite",
+    "price": "US$4,115",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$60 (optional)\nFlexible to reschedule if plans change\nNon-refundable\n•\nPay the property before arrival"
+   },
+   {
+    "room": null,
+    "price": "US$5,056",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$60 (optional)\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$5,148",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast included in the price\nIncludes 60.00 USD food/drink credit\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$5,171",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$60 (optional)\nIncludes 75.00 USD food/drink credit\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "Skyline Corner Studio Suite",
+    "price": "US$4,304",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$60 (optional)\nFlexible to reschedule if plans change\nNon-refundable\n•\nPay the property before arrival"
+   },
+   {
+    "room": null,
+    "price": "US$5,286",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$60 (optional)\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$5,377",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast included in the price\nIncludes 60.00 USD food/drink credit\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$5,400",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$60 (optional)\nIncludes 75.00 USD food/drink credit\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "Corner One-Bedroom King Suite",
+    "price": "US$4,888",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$60 (optional)\nFlexible to reschedule if plans change\nNon-refundable\n•\nPay the property before arrival"
+   },
+   {
+    "room": null,
+    "price": "US$5,611",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$60 (optional)\nIncludes 300.00 USD food/drink credit\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$5,978",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$60 (optional)\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$6,070",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast included in the price\nIncludes 60.00 USD food/drink credit\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "Corner One-Bedroom Suite, ADA",
+    "price": "US$4,888",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$60 (optional)\nFlexible to reschedule if plans change\nNon-refundable\n•\nPay the property before arrival"
+   },
+   {
+    "room": null,
+    "price": "US$5,611",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$60 (optional)\nIncludes 300.00 USD food/drink credit\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$5,978",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$60 (optional)\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$6,070",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast included in the price\nIncludes 60.00 USD food/drink credit\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "Skyline Corner One Bedroom Suite",
+    "price": "US$5,645",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$60 (optional)\nFlexible to reschedule if plans change\nNon-refundable\n•\nPay the property before arrival"
+   },
+   {
+    "room": null,
+    "price": "US$6,437",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$60 (optional)\nIncludes 300.00 USD food/drink credit\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$6,896",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$60 (optional)\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$6,988",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast included in the price\nIncludes 60.00 USD food/drink credit\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "City Double Double",
+    "price": "US$2,348",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$60 (optional)\nFlexible to reschedule if plans change\nNon-refundable\n•\nPay the property before arrival"
+   },
+   {
+    "room": null,
+    "price": "US$2,847",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$60 (optional)\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$2,939",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast included in the price\nIncludes 60.00 USD food/drink credit\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$2,962",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$60 (optional)\nIncludes 75.00 USD food/drink credit\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "Double Double ADA City",
+    "price": "US$2,348",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$60 (optional)\nFlexible to reschedule if plans change\nNon-refundable\n•\nPay the property before arrival"
+   },
+   {
+    "room": null,
+    "price": "US$2,847",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$60 (optional)\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$2,939",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast included in the price\nIncludes 60.00 USD food/drink credit\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$2,962",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$60 (optional)\nIncludes 75.00 USD food/drink credit\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "Skyline Double Double",
+    "price": "US$2,583",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$60 (optional)\nFlexible to reschedule if plans change\nNon-refundable\n•\nPay the property before arrival"
+   },
+   {
+    "room": null,
+    "price": "US$3,134",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$60 (optional)\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$3,226",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast included in the price\nIncludes 60.00 USD food/drink credit\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": null,
+    "price": "US$3,249",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$60 (optional)\nIncludes 75.00 USD food/drink credit\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   }
+  ],
+  "url": "https://www.booking.com/hotel/us/pendry-manhattan-west.html"
+ },
+ {
+  "name": "Park Hyatt New York",
+  "city": "New York",
+  "letsfg": 1977.92,
+  "letsfg_room": "1 King Bed With Ada Shower",
+  "letsfg_refundable": false,
+  "letsfg_pay_at_hotel": null,
+  "bk_title": "Park Hyatt New York",
+  "rows": [
+   {
+    "room": "King Room with Accessible Shower - Disability Access",
+    "price": "US$2,327",
+    "tax": "Includes taxes and fees",
+    "cond": "Non-refundable\n•\nPay online"
+   },
+   {
+    "room": "King Room",
+    "price": "US$2,327",
+    "tax": "Includes taxes and fees",
+    "cond": "Non-refundable\n•\nPay online"
+   },
+   {
+    "room": "One-Bedroom Suite",
+    "price": "US$3,346",
+    "tax": "Includes taxes and fees",
+    "cond": "Non-refundable\n•\nPay online"
+   },
+   {
+    "room": "King Room with City View",
+    "price": "US$2,599",
+    "tax": "Includes taxes and fees",
+    "cond": "Non-refundable\n•\nPay online"
+   },
+   {
+    "room": "King Studio with Accessible Shower - Disability Access",
+    "price": "US$3,044",
+    "tax": "Includes taxes and fees",
+    "cond": "Non-refundable\n•\nPay online"
+   },
+   {
+    "room": "King Studio Suite",
+    "price": "US$3,044",
+    "tax": "Includes taxes and fees",
+    "cond": "Non-refundable\n•\nPay online"
+   },
+   {
+    "room": "One-Bedroom Suite",
+    "price": "US$4,353",
+    "tax": "Includes taxes and fees",
+    "cond": "Non-refundable\n•\nPay online"
+   },
+   {
+    "room": "Double Room with Two Double Beds and City View",
+    "price": "US$2,599",
+    "tax": "Includes taxes and fees",
+    "cond": "Non-refundable\n•\nPay online"
+   },
+   {
+    "room": "Studio Suite with Two Double Beds",
+    "price": "US$3,044",
+    "tax": "Includes taxes and fees",
+    "cond": "Non-refundable\n•\nPay online"
+   },
+   {
+    "room": "One-Bedroom Suite with City View",
+    "price": "US$4,146",
+    "tax": "Includes taxes and fees",
+    "cond": "Non-refundable\n•\nPay online"
+   },
+   {
+    "room": "One-Bedroom Suite with Terrace",
+    "price": "US$5,523",
+    "tax": "Includes taxes and fees",
+    "cond": "Non-refundable\n•\nPay online"
+   },
+   {
+    "room": "One-Bedroom Residential Suite",
+    "price": "US$5,523",
+    "tax": "Includes taxes and fees",
+    "cond": "Non-refundable\n•\nPay online"
+   }
+  ],
+  "url": "https://www.booking.com/hotel/us/park-hyatt-new-york.html"
+ },
+ {
+  "name": "Refinery Hotel",
+  "city": "New York",
+  "letsfg": 661.64,
+  "letsfg_room": "Studio Queen",
+  "letsfg_refundable": true,
+  "letsfg_pay_at_hotel": [
+   {
+    "amount": 103.28,
+    "currency": "USD"
+   }
+  ],
+  "bk_title": "Refinery Hotel - New York",
+  "rows": [
+   {
+    "room": "Studio Queen Room",
+    "price": "US$888",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast US$24\nIncludes high-speed internet\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "Studio King Room",
+    "price": "US$980",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast US$24\nIncludes high-speed internet\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "Executive Suite",
+    "price": "US$1,405",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast US$24\nIncludes high-speed internet\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property\n discount may be available"
+   },
+   {
+    "room": "Studio Two Queen Beds",
+    "price": "US$1,072",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast US$24\nIncludes high-speed internet\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   },
+   {
+    "room": "Deluxe Two Queen Beds",
+    "price": "US$1,164",
+    "tax": "Includes taxes and fees",
+    "cond": "Good breakfast US$24\nIncludes high-speed internet\nFree cancellation before January 18, 2027\nNo prepayment needed – pay at the property"
+   }
+  ],
+  "url": "https://www.booking.com/hotel/us/the-refinery.html"
+ },
+ {
+  "name": "The Fifth Avenue Hotel",
+  "city": "New York",
+  "letsfg": 1215.97,
+  "letsfg_room": "Double room Queen bed",
+  "letsfg_refundable": true,
+  "letsfg_pay_at_hotel": null,
+  "bk_title": "The Fifth Avenue Hotel",
+  "rows": [
+   {
+    "room": "NoMad Queen- Tower",
+    "price": "US$1,558",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$75 (optional)\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$1,832",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$75 (optional)\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$1,832",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$75 (optional)\nIncludes high-speed internet\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$2,038",
+    "tax": "Includes taxes and fees",
+    "cond": "Continental breakfast included\nIncludes high-speed internet\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": "NoMad Queen Accessible- Tower",
+    "price": "US$1,558",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$75 (optional)\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$1,832",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$75 (optional)\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$1,832",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$75 (optional)\nIncludes high-speed internet\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$2,038",
+    "tax": "Includes taxes and fees",
+    "cond": "Continental breakfast included\nIncludes high-speed internet\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": "City King- Tower",
+    "price": "US$1,753",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$75 (optional)\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$2,061",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$75 (optional)\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$2,061",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$75 (optional)\nIncludes high-speed internet\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$2,268",
+    "tax": "Includes taxes and fees",
+    "cond": "Continental breakfast included\nIncludes high-speed internet\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": "City King Accessible- Tower",
+    "price": "US$1,753",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$75 (optional)\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$2,061",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$75 (optional)\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$2,061",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$75 (optional)\nIncludes high-speed internet\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$2,268",
+    "tax": "Includes taxes and fees",
+    "cond": "Continental breakfast included\nIncludes high-speed internet\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": "NoMad King or Twin- Tower",
+    "price": "US$1,850",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$75 (optional)\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$2,176",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$75 (optional)\nIncludes high-speed internet\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$2,176",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$75 (optional)\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$2,382",
+    "tax": "Includes taxes and fees",
+    "cond": "Continental breakfast included\nIncludes high-speed internet\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": "Grand King- Tower",
+    "price": "US$1,948",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$75 (optional)\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$2,291",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$75 (optional)\nIncludes high-speed internet\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$2,291",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$75 (optional)\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$2,497",
+    "tax": "Includes taxes and fees",
+    "cond": "Continental breakfast included\nIncludes high-speed internet\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": "Corner King- Tower",
+    "price": "US$2,046",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$75 (optional)\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$2,405",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$75 (optional)\nIncludes high-speed internet\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$2,405",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$75 (optional)\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$2,612",
+    "tax": "Includes taxes and fees",
+    "cond": "Continental breakfast included\nIncludes high-speed internet\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": "Topiary Suite- Mansion",
+    "price": "US$9,931",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$75 (optional)\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$12,411",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$75 (optional)\nIncludes high-speed internet\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": "Studio Suite- Tower",
+    "price": "US$3,314",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$75 (optional)\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$3,897",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$75 (optional)\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$3,897",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$75 (optional)\nIncludes high-speed internet\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$4,104",
+    "tax": "Includes taxes and fees",
+    "cond": "Continental breakfast included\nIncludes high-speed internet\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": "Studio Suite Terrace- Tower",
+    "price": "US$3,211 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$75 (optional)\nIncludes high-speed internet\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$3,211",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$75 (optional)\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$4,012",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$75 (optional)\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": "Parlour Suite- Tower",
+    "price": "US$3,394 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$75 (optional)\nIncludes high-speed internet\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$3,394",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$75 (optional)\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$4,448",
+    "tax": "Includes taxes and fees",
+    "cond": "Continental breakfast included\nIncludes high-speed internet\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": "Mansion Suite Double- Mansion",
+    "price": "US$3,615",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$75 (optional)\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$4,517",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$75 (optional)\nIncludes high-speed internet\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$4,517",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$75 (optional)\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": "Mansion Suite Double Accessible- Mansion",
+    "price": "US$3,615",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$75 (optional)\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$4,517",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$75 (optional)\nIncludes high-speed internet\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$4,723",
+    "tax": "Includes taxes and fees",
+    "cond": "Continental breakfast included\nIncludes high-speed internet\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": "Mansion Suite- Mansion",
+    "price": "US$3,670",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$75 (optional)\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$4,586",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$75 (optional)\nIncludes high-speed internet\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$4,586",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$75 (optional)\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$4,792",
+    "tax": "Includes taxes and fees",
+    "cond": "Continental breakfast included\nIncludes high-speed internet\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": "Mansion Suite Accessible- Mansion",
+    "price": "US$3,670",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$75 (optional)\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$4,586",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$75 (optional)\nIncludes high-speed internet\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$4,792",
+    "tax": "Includes taxes and fees",
+    "cond": "Continental breakfast included\nIncludes high-speed internet\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": "Studio - Disability Access- Tower",
+    "price": "US$3,897",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$75 (optional)\nIncludes high-speed internet\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": "The Connector- Tower",
+    "price": "US$5,274",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$75 (optional)\nIncludes high-speed internet\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": "Fifth Avenue Suite- Mansion",
+    "price": "US$5,506 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$75 (optional)\nIncludes high-speed internet\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$5,849",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$75 (optional)\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": null,
+    "price": "US$6,881",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$75 (optional)\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": "Fifth Avenue Suite Accessible- Mansion",
+    "price": "US$5,506 ",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$75 (optional)\nIncludes high-speed internet\nFree cancellation before January 18, 2027\n•\nPay nothing until January 16, 2027"
+   },
+   {
+    "room": null,
+    "price": "US$5,506",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$75 (optional)\nNon-refundable\n•\nPay online"
+   },
+   {
+    "room": "One Bedroom Terrace Suite- Mansion",
+    "price": "US$6,552",
+    "tax": "Includes taxes and fees",
+    "cond": "Breakfast US$75 (optional)\nNon-refundable\n•\nPay online"
+   }
+  ],
+  "url": "https://www.booking.com/hotel/us/the-fifth-avenue-new-york.html"
+ }
+]
