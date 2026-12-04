@@ -252,6 +252,10 @@ the best flight is open source: [`sdk/js/src/ranking.ts`](sdk/js/src/ranking.ts)
 <a href="https://evomi.com/?utm_source=letsfg&utm_medium=banner">
   <img src="assets/sponsor-evomi.png" alt="Evomi - Residential Proxies $0.49/GB" width="220">
 </a>
+&nbsp;&nbsp;
+<a href="https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=letsfg_github_sponsor">
+  <img src="assets/sponsor-byteful.png" alt="Byteful - Fastest proxies on the market. Use code LETSFG10 for 10% off" width="220">
+</a>
 
 <br><br>
 
