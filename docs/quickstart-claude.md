@@ -89,10 +89,10 @@ The same remote URL also accepts a Developer API key (`X-API-Key` header) from t
 | Say this | What happens |
 |----------|-------------|
 | "Find flights from London to Barcelona next Friday" | `search_flights` → offers with prices; `get_flight_results` collects the late-landing split tickets |
-| "What's the cheapest way to get from NYC to Tokyo?" | `resolve_location` → `search_flights` |
-| "Book the Ryanair one for Ada Lovelace" | `book_flight` (hold on the card, agent buys the ticket) → `get_flight_booking` until `completed` with a PNR |
+| "What's the cheapest way to get from NYC to Tokyo?" | `find_airports` → `search_flights` |
+| "Book the Ryanair one for Ada Lovelace" | `book_flight` (Approve e-mail, then the fare is held on the card and an agent buys the ticket) → `get_flight_booking` until `completed` with a PNR |
 | "Search hotels in Barcelona for Apr 1-5" | `resolve_hotel_city` → `search_hotels` → rooms + prices. Searching needs no card; booking asks for one. |
-| "Am I connected?" | `get_agent_profile` → payment status and usage |
+| "Am I connected?" | `get_traveller_profile` → saved travellers and payment status |
 
 ## Troubleshooting
 

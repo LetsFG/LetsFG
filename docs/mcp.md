@@ -1,92 +1,186 @@
-# Remote MCP connector
+# MCP: connect an app or agent
 
-LetsFG's hosted MCP server searches and books flights and hotels. It searches every airline in the world plus the major booking sites.
+Everything LetsFG does is on one MCP server: flight search, hotel search and booking both.
 
 | | |
 |---|---|
 | **Endpoint** | `https://letsfg.co/mcp` |
-| **Transport** | Streamable HTTP (JSON-RPC 2.0 over `POST`) |
-| **Auth** | OAuth 2.1, authorization code with PKCE |
-| **Cost to connect** | Nothing. No sign-up form and no card. |
+| **Transport** | Streamable HTTP: JSON-RPC 2.0 over `POST` |
+| **Auth** | OAuth 2.1, authorization code with PKCE (`S256`), open Dynamic Client Registration |
+| **Cost** | Connecting and searching are free. No sign-up form, no card to connect. |
 
-## Authentication
+There are two ways in:
 
-The user approves the connection once, in a browser: `letsfg.co/connect` opens and they tap **Approve**. No account, no plan, no card.
+- **You use a chat app** (Claude, ChatGPT, Cursor...): add the server and approve it once. See [Use it in a chat app](#use-it-in-a-chat-app).
+- **You are building an app or an agent**: your users connect their LetsFG account to your app with OAuth, and your app calls the MCP tools with that user's token. Start at [Build your own client](#build-your-own-client).
 
-| | |
+One token per user covers flights and hotels. You don't need anything else: no API key, no second token, no other endpoint.
+
+## Use it in a chat app
+
+- **claude.ai / Claude Desktop:** LetsFG is in Claude's connector directory. Add it at [claude.ai/directory/letsfg](https://claude.ai/directory/letsfg).
+- **Claude Code:** `claude mcp add --transport http letsfg https://letsfg.co/mcp`
+- **ChatGPT:** at chatgpt.com in a browser: Plugins → Add → Add custom MCP server, URL `https://letsfg.co/mcp`, authentication OAuth.
+- **Cursor, Windsurf and any other client with remote MCP + OAuth:** add `https://letsfg.co/mcp`. See [Cursor](quickstart-cursor.md) and [Windsurf](quickstart-windsurf.md).
+
+Approving the connection opens `letsfg.co/connect`. The person signs in with their e-mail and taps **Approve**.
+
+## Build your own client
+
+### 1. Register your app (once)
+
+```bash
+curl -X POST https://letsfg.co/developers/api/oauth/register \
+  -H "Content-Type: application/json" \
+  -d '{
+    "client_name": "My Travel App",
+    "redirect_uris": ["https://myapp.example.com/letsfg/callback"],
+    "grant_types": ["authorization_code", "refresh_token"],
+    "response_types": ["code"],
+    "token_endpoint_auth_method": "none"
+  }'
+# → {"client_id": "lfg_client_...", ...}
+```
+
+Keep the `client_id`. A server-side app can ask for `"token_endpoint_auth_method": "client_secret_basic"` instead and gets a `client_secret`.
+
+### 2. Send the user to approve
+
+Make a PKCE verifier and its `S256` challenge, then open:
+
+```
+https://letsfg.co/connect?response_type=code
+  &client_id=lfg_client_...
+  &redirect_uri=https://myapp.example.com/letsfg/callback
+  &scope=flights:search flights:book hotels:search hotels:book profile:read
+  &state=<random>
+  &code_challenge=<S256 challenge>
+  &code_challenge_method=S256
+```
+
+The user signs in and approves. LetsFG redirects to your `redirect_uri` with `?code=...&state=...`.
+
+### 3. Get the tokens
+
+```bash
+curl -X POST https://letsfg.co/developers/api/oauth/token \
+  -d grant_type=authorization_code \
+  -d code=<code> \
+  -d redirect_uri=https://myapp.example.com/letsfg/callback \
+  -d client_id=lfg_client_... \
+  -d code_verifier=<verifier>
+# → {"access_token": "lfg_at_...", "refresh_token": "...", "expires_in": 3600, ...}
+```
+
+- The **access token** lasts 1 hour.
+- The **refresh token** does not expire, but it rotates: every refresh returns a new one. Store it and always use the newest.
+
+```bash
+curl -X POST https://letsfg.co/developers/api/oauth/token \
+  -d grant_type=refresh_token \
+  -d refresh_token=<refresh token> \
+  -d client_id=lfg_client_...
+```
+
+### 4. Call the tools
+
+Every call is a JSON-RPC `POST` to `https://letsfg.co/mcp` with the user's access token:
+
+```bash
+curl -X POST https://letsfg.co/mcp \
+  -H "Authorization: Bearer lfg_at_..." \
+  -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call",
+       "params":{"name":"search_flights",
+                 "arguments":{"origin":"LON","destination":"BCN","date_from":"2027-03-15"}}}'
+```
+
+- `initialize` and `tools/list` work as in any MCP server. `tools/list` gives every tool with its full input schema.
+- The answer is in `result.content[0].text`. Some tools also return `result.structuredContent`.
+- A request with a missing or expired token gets `401` with `WWW-Authenticate: Bearer resource_metadata="https://letsfg.co/.well-known/oauth-protected-resource/mcp"`. Refresh the token and send the request again.
+
+Discovery documents, if your OAuth library wants them:
+
+- Protected resource (RFC 9728): `https://letsfg.co/.well-known/oauth-protected-resource/mcp`
+- Authorization server (RFC 8414): `https://letsfg.co/developers/api/.well-known/oauth-authorization-server`
+
+## Flights
+
+1. `search_flights` with `origin`, `destination` (IATA airport or city codes; `find_airports` turns a name into codes) and `date_from`. Add `return_from` for a round trip, and `adults`/`children` for more people. It returns a `search_id`.
+2. `get_flight_results` with the `search_id`. Call it again while the search is still running. Each offer has an `offer_id` and its full price.
+3. `book_flight` with `search_id`, `offer_id` and `passengers`: every traveller's full name, date of birth, gender, nationality, e-mail, phone, address and passport. A traveller already saved on the account can be booked by name alone. Offers expire after about 15 minutes, so book from a fresh search.
+4. `get_flight_booking` with the `booking_ref`, every 20 to 30 seconds, until `completed` (the airline's booking reference is in the answer) or `failed`.
+
+Also there: `search_flights_flexible_dates`, `search_multi_city_flights`, `get_flight_details` (each leg, aircraft, on-time record), `stop_flight_booking`, `answer_booking_question` (a question the booking is waiting on, such as a changed price).
+
+## Hotels
+
+1. `search_hotels` with `location` (a city, an area or a landmark), `checkin` and `checkout`. Add `adults`, `children` and filters (stars, price, amenities, free cancellation...). `resolve_hotel_city` helps when a place name could mean two cities.
+2. `get_hotel_results` with the `search_id`. A hotel search takes about a minute; call again until it is done. Each rate carries a `booking_handle`.
+3. `get_hotel_details` (optional) for one hotel's rooms, rates and cancellation terms.
+4. `book_hotel` with the chosen rate's `booking_handle`, **unchanged**, plus `guests`, `email` and `phone`.
+5. `get_hotel_booking` with the `booking_job_id` until `status` is `succeeded` or `failed`.
+
+`cancel_hotel_booking` cancels a refundable stay before its free-cancellation date. What a cancellation gives back is on each rate and on the approval page.
+
+## How a booking is paid and approved
+
+`book_flight` and `book_hotel` never take money by themselves.
+
+1. The call answers `confirmation_required`, and LetsFG e-mails the traveller an **Approve** button.
+2. The traveller presses it and pays on `letsfg.co`. The first time, they add a card there (Revolut checkout; the card details never reach you or LetsFG). If the account has no card yet, the answer may also carry an `add_card_url` or `pay_url` to show them.
+3. The price is **held** on the card, not taken. LetsFG books with the airline or hotel and takes the money only once the booking is confirmed. If the booking fails, the hold is released.
+
+Other answers you can get from a booking call:
+
+| Answer | Meaning |
 |---|---|
-| **Flow** | Authorization code with PKCE. `S256` is required. |
-| **Client registration** | Dynamic Client Registration (RFC 7591) is open, so no client ID has to be issued in advance. Public clients (`token_endpoint_auth_method: none`) and `client_secret_basic` are both accepted. |
-| **Protected resource metadata** (RFC 9728) | `https://letsfg.co/developers/api/.well-known/oauth-protected-resource` |
-| **Authorization server metadata** (RFC 8414) | `https://letsfg.co/developers/api/.well-known/oauth-authorization-server` |
-| **Authorize** | `https://letsfg.co/connect` |
-| **Token** | `https://letsfg.co/developers/api/oauth/token` |
-| **Register** | `https://letsfg.co/developers/api/oauth/register` |
-| **Scopes** | `flights:search` `flights:book` `hotels:search` `hotels:book` `profile:read` |
-| **Access token** | Lasts 1 hour. Refresh it with the refresh token. |
-| **Refresh token** | Doesn't expire. It rotates on every use, so store the new one. Reusing a refresh token after it has been rotated revokes the whole grant. |
+| `setup_required` / `missing_fields` | A traveller detail is missing. `still_needed` says which. Send them and call again. |
+| `invalid_fields` | A detail is wrong. Each one has a `reason`. |
+| `payment_method_required` | No card on the account. Show the traveller `add_card_url`. |
+| `booking_started` | This trip was already approved a moment ago. It is not started twice. |
 
-A request without a token gets `401` with `WWW-Authenticate: Bearer resource_metadata="…"` pointing at the protected resource metadata. That's where a client starts discovery.
+Booking states (`get_flight_booking` / `get_hotel_booking`):
 
-## Tools
-
-### Flights
-
-| Tool | What it does |
+| State | Meaning |
 |---|---|
-| `resolve_location` | Turns a city or airport name into IATA codes. |
-| `search_flights` | Starts a flight search and returns a `search_id`. Nothing is held or paid. |
-| `get_flight_results` | Returns the offers the search has found, ranked, with their offer ids. |
-| `present_flight_options` | Shows the traveller up to three picked offers: recommended, most convenient and cheapest. |
-| `get_flight_details` | Full details of one offer: each leg, flight numbers, aircraft, on-time record and whether the price is typical. |
-| `book_flight` | Books an offer: holds the fare on the saved card, then a LetsFG booking agent buys the ticket. Returns a `booking_ref`. |
-| `get_flight_booking` | Status of a booking: in progress, completed with the airline PNR, or failed. Also returns any question the booking is waiting on. |
-| `answer_booking_question` | Sends the traveller's answer (a seat, an extra bag, a changed price) to a paused booking. |
+| `awaiting_approval` | The traveller has not pressed Approve yet. Nothing is held. |
+| `approval_expired`, `not_started` | Nothing was booked. |
+| `booking_in_progress` | Flights: booking now (4 to 11 minutes). A hotel books within a few minutes of approval. |
+| `completed` / `succeeded` | Booked. The confirmation is in the answer. |
+| `failed` | Not booked, and the hold is released. The reason is in the answer. |
+| `needs_attention` / `attention` | A person at LetsFG is checking it. Don't book the same trip again. |
 
-### Hotels
+Whole trips: a flight and a hotel are always two separate bookings. Once one is booked, the other for overlapping dates can be booked 24 hours later (EU package-travel law). The answer says when.
 
-| Tool | What it does |
+## All tools
+
+| Area | Tools |
 |---|---|
-| `resolve_hotel_city` | Picks the right city when a place name is ambiguous. |
-| `search_hotels` | Starts a search for bookable hotel rates in a city and returns a `search_id`. |
-| `get_hotel_results` | Returns the hotels once the search finishes, which takes about a minute. |
-| `present_hotel_options` | Shows the traveller up to three picked hotels. |
-| `get_hotel_details` | Full details of one hotel: rooms, rates, cancellation terms, amenities and location. |
-| `book_hotel` | Books a room on the saved card and returns a `booking_job_id`. |
-| `get_hotel_booking` | Status of a hotel booking, with the confirmation once it succeeds. |
-| `cancel_hotel_booking` | Cancels a refundable booking before its free-cancellation deadline; 98% is refunded (2% cancellation fee). |
+| Flights | `find_airports`, `search_flights`, `search_flights_flexible_dates`, `search_multi_city_flights`, `get_flight_results`, `present_flight_options`, `get_flight_details`, `find_deals` |
+| Flight booking | `book_flight`, `get_flight_booking`, `answer_booking_question`, `stop_flight_booking` |
+| Hotels | `resolve_hotel_city`, `search_hotels`, `get_hotel_results`, `present_hotel_options`, `get_hotel_details` |
+| Hotel booking | `book_hotel`, `get_hotel_booking`, `cancel_hotel_booking` |
+| Prices | `watch_price`, `check_price`, `book_from_link`, `open_shared_trip` |
+| Account | `get_traveller_profile`, `edit_my_details`, `change_payment_method`, `get_search_allowance`, `add_preference`, `remove_preference`, `get_preferences` |
 
-### Account and preferences
-
-| Tool | What it does |
-|---|---|
-| `get_agent_profile` | Shows the account: payment status, usage and the travellers on file. |
-| `edit_my_details` | Shows or changes saved traveller details (name, date of birth, passport) and contact details. |
-| `change_payment_method` | Replaces or removes the saved card through a link e-mailed to the account holder. |
-| `add_preference` | Saves a lasting travel preference, such as "aisle seat" or "no red-eyes". |
-| `remove_preference` | Removes a saved preference. |
-| `get_preferences` | Lists saved preferences. |
-
-`tools/list` also includes `booking_setup` and `get_hotel_search_status`. They're marked `_meta.ui.visibility: ["app"]` because they drive the MCP Apps cards on hosts that draw them. A model never needs to call them.
+`tools/list` is the source of truth: it has each tool's full description and schema. A few tools there are marked `_meta.ui.visibility: ["app"]`. They drive the cards in Claude and ChatGPT, and you never need to call them.
 
 ## Limits
 
-- **Flight searches:** 10 per 10 minutes, 30 per hour and 100 per day per user. They're counted per connected account, and per card once a card is added. Only starting a search counts. Reading results, details and booking status doesn't.
-- **Over the limit:** searching pauses for 10 minutes. Repeat overruns pause it for longer, up to 24 hours.
+Searching is free. Each account has search credits that refill over the day; `get_search_allowance` shows what is left and when the next search is possible. Reading results, details and booking status never counts. Past the limit, a search answers with when it can run again.
 
-## Booking and payment
+## Apps with their own users (revenue share)
 
-- **Flights:** the card is asked for only at the first booking. `book_flight` returns an `add_card_url` where the traveller adds a card through Revolut, in a 0.00 setup with nothing charged. The same connection then books.
-- **Hotels:** searching needs no card. `book_hotel` asks for the card the same way `book_flight` does.
-- **Approval:** before any money is held, LetsFG e-mails the traveller an **Approve** button. Nothing is held until they press it.
-- **The money:** the fare is held on the card, not taken. A LetsFG booking agent buys the ticket from the seller, and the hold is captured only once the airline issues a PNR. If the booking fails, the hold is released.
-- **Timing:** bookings run in the background. Poll `get_flight_booking` until it reports `completed` or `failed`.
-- **Traveller details:** each traveller's full name, date of birth, contact details and passport are required. Details are saved on the account, so they're asked for once.
+If your app brings its own users to LetsFG, you earn a share of what they book. It works through the same OAuth connection, with nothing extra in your calls:
 
-## Try it
+1. Register your app (step 1 above) with your real `redirect_uris`.
+2. E-mail **contact@letsfg.co** with your app's name, your `client_id` and your redirect URI host.
 
-- **claude.ai / Claude Desktop:** LetsFG is in Claude's official connector directory. Open [claude.ai/directory/letsfg](https://claude.ai/directory/letsfg) and add it. No URL to paste.
-- **Claude Code:** `claude mcp add --transport http letsfg https://letsfg.co/mcp`
-- **ChatGPT:** add it at chatgpt.com in a browser (the ChatGPT phone app has no way to add one): Plugins → Add → Add custom MCP server, URL `https://letsfg.co/mcp`, authentication OAuth, tick I understand, Create as a plugin. Once added, it works in the ChatGPT phone app too.
+From then on, every booking made with your users' tokens is credited to your app, flights and hotels alike.
 
-See [Claude](quickstart-claude.md), [Cursor](quickstart-cursor.md) and [Windsurf](quickstart-windsurf.md) for client-specific steps.
+## Don't
+
+- Don't call letsfg.co's website endpoints (`/api/search`, `/api/hotels/...`) from your app. They are for the website, change without notice, and bookings made around the MCP are not credited to you.
+- Don't ask the traveller for card details. Cards are only ever added on letsfg.co.
+- The [Developer API](api-guide.md) (API keys, look-to-book billing) is a separate product for high-volume companies. You don't need it to build on LetsFG.

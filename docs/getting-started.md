@@ -21,13 +21,12 @@
 
 | Mode | Best for | Setup | Search cost | Booking |
 |------|----------|-------|-------------|---------|
-| MCP / SDK (token from the connect flow) | Agents, assistants, zero-cost search and booking | Connect the MCP at `letsfg.co/mcp` (one tap, no card); the card is added at the first booking | Free | `book_flight` / `POST /api/agent-book` — fare held on the card, captured against a real PNR |
+| MCP / SDK (token from the connect flow) | Agents, assistants, zero-cost search and booking | Connect the MCP at `letsfg.co/mcp` (one tap, no card); the card is added at the first booking | Free | `book_flight` / `book_hotel` over the MCP — the traveller approves by e-mail, the fare is held on the card and captured against a real PNR |
 | Public Developer API | Managed cloud search, products, teams, hotels | Register, then connect a Revolut method (nothing charged) | Look-to-book: 200 free after every booking, then $5.00 per 500 | `POST /flights/book` — fare held on the connected method, captured against a real PNR. No booking fee, no transaction fee |
 | Hotels | Booking a room, not a flight | Either credential + a connected card | 1,000 searches free after every hotel booking | Price held on the connected method, captured once the hotel confirms |
 
-**Hotels work on the same credential.** They accept either the PFS token from the connect flow or a
-Developer API key. Searching needs no card; booking asks for one, as a flight booking does. See
-[Hotels](hotels.md).
+**Hotels work on the same connection.** Over the MCP: `search_hotels`, `get_hotel_results`, `book_hotel`.
+Searching needs no card; booking asks for one, as a flight booking does. See [MCP](mcp.md#hotels).
 
 ## Option A: Free search and booking with the token from the connect flow
 
@@ -68,34 +67,11 @@ Search is free: 10 per 10 minutes, 30 per hour, 100 per day per account (per car
 
 Booking works exactly like the website checkout, on the connected card. The price shown is **held** (not taken), a LetsFG booking agent buys the ticket from the seller, and the hold is captured only once a real airline PNR exists. If the booking fails, the hold is released and nothing is charged. Every offer a search returns is bookable this way — there is no unlock step and no separate LetsFG fee.
 
-Over the MCP: `book_flight` starts it and returns a `booking_ref` within seconds; poll `get_flight_booking` every 20–30 s. A booking takes 4–11 minutes.
+Over the MCP: `book_flight` answers `confirmation_required` and LetsFG e-mails the traveller an **Approve** button. Nothing is held until they press it. Then poll `get_flight_booking` every 20–30 s until `completed` (PNR) or `failed`. A booking takes 4–11 minutes.
 
-Over HTTP, the same two calls:
+Building an app or an agent? Use the MCP for booking, flights and hotels both: [MCP: connect an app or agent](mcp.md) has the OAuth flow and every call.
 
-```bash
-# Step 1 — start (one traveller per call; real details, the e-ticket goes to contact_email)
-curl -X POST https://letsfg.co/api/agent-book \
-  -H "Authorization: Bearer eyJ..." \
-  -H "Content-Type: application/json" \
-  -d '{"search_id":"ws_abc123","offer_id":"ws_off_...",
-       "contact_email":"traveller@example.com",
-       "passenger":{"given_name":"Ada","family_name":"Lovelace","born_on":"1990-04-01",
-                    "gender":"f","nationality":"GB","phone_number":"+15551234567",
-                    "phone_country":"US","address_line1":"1 Analytical Way",
-                    "address_city":"London","address_postal":"N1 9GU","address_country":"GB"}}'
-# → {"booking_ref":"eyJ...","state":"booking_in_progress"}
-
-# Step 2 — poll every 20-30 s
-curl -X POST https://letsfg.co/api/agent-book/status \
-  -H "Authorization: Bearer eyJ..." \
-  -H "Content-Type: application/json" \
-  -d '{"booking_ref":"eyJ..."}'
-# → {"state":"completed","pnr":"ABC123","charged_amount":93,"currency":"EUR"}
-```
-
-`state` walks `booking_in_progress` → `completed` (PNR, captured amount) | `failed` (hold released, nothing charged, `failure_reason`) | `needs_attention` (a human at LetsFG is checking it — do not book again). A missing passenger field answers `missing_details` with `missing_fields` and charges nothing. Never start a second booking for the same trip while one is in progress.
-
-Full contract: [Building AI Agents](agent-guide.md) and <https://letsfg.co/for-agents>.
+Full contract: [MCP: connect an app or agent](mcp.md).
 
 ---
 

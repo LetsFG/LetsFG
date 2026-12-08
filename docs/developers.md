@@ -1,4 +1,4 @@
-# Developers: SDK, CLI, PFS and the Developer API
+# Developers: MCP, SDK, CLI and the Developer API
 
 Everything technical that used to live in the [README](../README.md). If you just want to book a trip from
 Claude, [add LetsFG to Claude](https://claude.ai/directory/letsfg) instead.
@@ -6,31 +6,17 @@ Claude, [add LetsFG to Claude](https://claude.ai/directory/letsfg) instead.
 **Book with the traveller's real details.** Airlines send the e-ticket to the e-mail you give and check the
 name against the passport. Placeholder data makes the booking fail.
 
-## Three ways to use LetsFG
+## Two ways to use LetsFG
 
-| | **Path 1 — MCP / CLI / SDK** | **Path 2 — PFS** (Programmatic Flight Search via letsfg.co) | **Path 3 — Developer API** |
-|---|---|---|---|
-| **Best for** | AI agents (Claude, ChatGPT, Cursor, Windsurf), personal use — easiest way in | Scripts/agents calling the API directly with a Bearer token | High-volume commercial integrations that want prepaid billing. **Most agents should not use this** |
-| **Speed** | 8–10 s to first results | 8–10 s to first results | 2–5 s (discover) · 8–10 s to first results (full search) |
-| **Search cost** | Free (connect once: one tap, no card) | Free (connect once: one tap, no card) | Look-to-book: 200 free after every booking, then $0.01 |
-| **Booking** | `book_flight` — fare held on your card, agent buys the ticket, real PNR | `POST /api/agent-book` — same flow | `POST /flights/book` — same flow |
-| **Setup** | Add `https://letsfg.co/mcp` as an MCP server and approve (one tap, no card) | Same token, sent as `Authorization: Bearer` — see below | [letsfg.co/developers](https://letsfg.co/developers) |
-| **Runs where** | Our servers (ranking local in the SDK) | Our servers | Our servers |
+| | **MCP** (`https://letsfg.co/mcp`) | **Developer API** |
+|---|---|---|
+| **Best for** | AI agents, chat apps, and apps with their own users. **Almost everyone.** | High-volume companies that want prepaid billing and API keys |
+| **Auth** | OAuth per user (dynamic client registration, PKCE). One token covers flights and hotels | `X-API-Key` |
+| **Search cost** | Free | Look-to-book: 200 free after every booking, then $0.01 |
+| **Booking** | `book_flight` / `book_hotel`: the traveller approves by e-mail, the price is held on their card and captured on a real booking | `POST /flights/book` |
+| **Guide** | **[MCP: connect an app or agent](mcp.md)** | [letsfg.co/developers/api/docs](https://letsfg.co/developers/api/docs) |
 
-- **MCP / CLI / SDK (Path 1):** add `https://letsfg.co/mcp` as an MCP server in Claude, ChatGPT, Cursor or Windsurf and approve the connection. The consent step opens **letsfg.co/connect**: one tap, no card. The card is asked for at the first booking (any card, or Revolut Pay / Google Pay) in a 0.00 Revolut setup: nothing is charged, no Revolut account is needed, and card details go to Revolut, never to LetsFG. The token you get back searches for free, and once the card is added the same token books. The Python and JS SDKs read that token from `LETSFG_BEARER_TOKEN` or `~/.letsfg/config.json` and apply the open-source ranking algorithm locally. (`letsfg auth` runs this same connect flow from the terminal: it registers itself as an OAuth client, opens letsfg.co/connect in a browser for a person to approve, and stores the token.)
-
-- **PFS — Programmatic Flight Search (Path 2):** For scripts and agents that call the API directly. letsfg.co is human-only by default (Cloudflare Turnstile + bot protection), so the token from the connect flow is the only programmatic way in. Send it on every request:
-  1. Search: `POST https://letsfg.co/api/search` with `Authorization: Bearer <token>` → `{ search_id }`
-  2. Poll: `GET https://letsfg.co/api/results/<search_id>` (never counts against the rate limit)
-  3. Book: `POST https://letsfg.co/api/agent-book` → `{ booking_ref }` within seconds
-  4. Wait: `POST https://letsfg.co/api/agent-book/status` with `{ booking_ref }` every 20–30 s until `completed` (PNR), `failed` (hold released, nothing charged) or `needs_attention`
-
-  `POST /api/agent-access/request` still answers `402` with `add_card_url` and these steps as JSON, so an agent that starts from the endpoint lands in the same place. The MPP lane (a wallet, no card) is unchanged: answer the `WWW-Authenticate: Payment` challenge ($0.01 once) and verify with `Authorization: Payment`. The Stripe `setup_url` / SetupIntent lanes were retired on 2026-09-02 and every token they issued was revoked; reconnect at letsfg.co/connect. Full guide and response schema: [letsfg.co/for-agents](https://letsfg.co/for-agents).
-
-- **Developer API (Path 3):** Server-side search and booking at [letsfg.co/developers](https://letsfg.co/developers). Look-to-book search (200 free after every booking, then $0.01), real booking through `POST /flights/book` on a connected Revolut method, full NL query parsing, a `/discover` endpoint that checks 20 destinations in one call (2–5 s), hotels, and a free sandbox at `/sandbox/flights/*` that simulates booking end to end (states, questions, failures, real timings). Full docs: [letsfg.co/developers/api/docs](https://letsfg.co/developers/api/docs).
-
-> **Free server-side search:** Use Path 1 or PFS — connect once at letsfg.co/connect (one tap, no card) and searches run free on our servers. No Playwright, no local install beyond the SDK.<br>
-> **Booking from your own product:** Use the Developer API (Path 3) — look-to-book search and `POST /flights/book`. Hotels work on both the token from the connect flow and a Developer API key.
+The CLI and the Python / JS SDKs use the same OAuth connection (`letsfg auth`) for search, with the open-source ranking run locally.
 
 ---
 
@@ -40,10 +26,9 @@ name against the passport. Placeholder data makes the booking fail.
 |----------------|--------|----------------|----------------|-------------|
 | **MCP Server** | ✅ Free (connect once at letsfg.co/connect, no card) | Price held, captured on a real PNR | Price held, captured once the hotel confirms | Our servers |
 | **CLI / Python SDK / npm** | ✅ Free (same token) | Same | Same | Our servers |
-| **PFS** (raw API via letsfg.co) | ✅ Free (same token, or $0.01 once via MPP) | Same | Price held, captured once the hotel confirms | Our servers |
 | **Developer API** | 200 free per booking, then $0.01 | Price held, captured on a real PNR | Price held, captured once the hotel confirms | Our servers |
 
-**MCP / CLI / SDK / PFS = real booking, the price shown is the total you pay.** Connect once (one tap, no card) and searching is free. The card is asked for at the first booking, in a 0.00 Revolut setup (nothing is charged). No credits, no unlock step. Booking works exactly like the website checkout: `book_flight` / `POST /api/agent-book` **holds** the price shown on your card, a LetsFG booking agent buys the ticket from the seller, and the hold is captured only once a real airline PNR exists. If the booking fails the hold is released and nothing is charged. The price shown is the total you pay.
+**MCP / CLI / SDK = real booking, the price shown is the total you pay.** Connect once (one tap, no card) and searching is free. The card is asked for at the first booking, in a 0.00 Revolut setup (nothing is charged). No credits, no unlock step. Booking works exactly like the website checkout: `book_flight` e-mails the traveller an Approve button, then **holds** the price shown on their card, a LetsFG booking agent buys the ticket from the seller, and the hold is captured only once a real airline PNR exists. If the booking fails the hold is released and nothing is charged. The price shown is the total you pay.
 
 **Hotels = the price on the offer, held then captured, on every path.** Booking holds the full price on your card, LetsFG books and pays the hotel, and the hold is captured only once the hotel confirms; a failed booking releases it. There is no deposit and no pay link. Every rate type is sold, and each offer says whether it is refundable and until when. See [Hotels](#-hotels--new-and-live) below.
 
@@ -60,12 +45,12 @@ name against the passport. Placeholder data makes the booking fail.
 |---|---|---|
 | Price | Varies by site and search | **Stable across repeat searches. $133 cheaper across 5 routes, verified 2026-08-05.** |
 | Coverage | One site's sources | **Every airline in the world — OTAs, budget carriers, full-service** |
-| Speed | 30 s+ (page loads, ads, redirects) | **CLI/PFS: 8–10 s to first results · API discover: 2–5 s** |
+| Speed | 30 s+ (page loads, ads, redirects) | **MCP/CLI: 8–10 s to first results · API discover: 2–5 s** |
 | Repeat search raises price? | Yes | **Never** |
-| Works in AI agents? | No API | **MCP · CLI · PFS (connect once, free) · Developer API (prepaid)** |
+| Works in AI agents? | No API | **MCP · CLI · SDK (connect once, free) · Developer API (prepaid)** |
 | Booking | Redirects to OTA checkout | **Real airline PNR, e-ticket to inbox** |
 | Cabin class filter | No | **Economy, premium, business, first** |
-| Cost to you | Varies by site | **CLI/PFS: the price shown is the total you pay. Developer API: 200 free searches after every booking, then $0.01/search.** |
+| Cost to you | Varies by site | **MCP/CLI: the price shown is the total you pay. Developer API: 200 free searches after every booking, then $0.01/search.** |
 
 ---
 
@@ -91,7 +76,7 @@ Claude: LetsFG is in Claude's official connector directory. Open **[claude.ai/di
 
 ChatGPT: add it at chatgpt.com in a browser (the ChatGPT phone app has no way to add one): Plugins > Add > Add custom MCP server, URL `https://letsfg.co/mcp`, authentication OAuth, tick I understand, Create as a plugin. Once added, it works in the ChatGPT phone app too.
 
-Then, in the chat: *"find me the cheapest flight from London to Barcelona on June 15 and book it"*. `search_flights` returns offers; `book_flight` holds the fare on your card and starts a LetsFG booking agent; `get_flight_booking` reports the PNR when it lands (4–11 minutes).
+Then, in the chat: *"find me the cheapest flight from London to Barcelona on June 15 and book it"*. `search_flights` returns offers; `book_flight` e-mails you an Approve button, and once you press it the fare is held on your card and a LetsFG booking agent buys the ticket; `get_flight_booking` reports the PNR when it lands (4–11 minutes).
 
 ### 🖥️ CLI / SDK — same token, ranking runs locally
 
@@ -104,38 +89,9 @@ letsfg search LHR JFK 2026-06-15 --cabin C   # cabin class: M economy, W premium
 
 The SDKs read the token from `LETSFG_BEARER_TOKEN` or `~/.letsfg/config.json`. `letsfg auth` performs that connect flow itself: it registers as an OAuth client, opens https://letsfg.co/connect for a person to approve, and writes the token to `~/.letsfg/config.json`. Add `--no-browser` to print the URL instead of opening one. Where letsfg.co offers its code hand-off, the CLI picks the approval up from letsfg.co (it works from a sandbox or another machine); otherwise it listens on 127.0.0.1. If it stopped waiting before you approved, run `letsfg auth --finish '<the address your browser landed on>'` within 10 minutes of approving.
 
-### 🔌 PFS — Programmatic Flight Search (free, server-side)
+### 🧩 Building an app or an agent?
 
-Run LetsFG's full search on our servers from any script. **Access requires the token from the connect flow:** letsfg.co is human-only (Cloudflare Turnstile), so that token is the only programmatic way in. Connecting is one tap and needs no card; the card is asked for at the first booking.
-
-```bash
-# 1. Search with the token
-curl -X POST https://letsfg.co/api/search \
-  -H "Authorization: Bearer <token>" \
-  -H "Content-Type: application/json" \
-  -d '{"origin":"LHR","destination":"BCN","date_from":"2026-06-15"}'
-# → {"search_id":"ws_abc123","status":"searching"}
-
-# 2. Poll until done (keep going while split_ticket_pending is true)
-curl https://letsfg.co/api/results/ws_abc123 -H "Authorization: Bearer <token>"
-
-# 3. Book — the fare is HELD on the card, a LetsFG agent buys the ticket
-curl -X POST https://letsfg.co/api/agent-book \
-  -H "Authorization: Bearer <token>" -H "Content-Type: application/json" \
-  -d '{"search_id":"ws_abc123","offer_id":"wo_abc123","contact_email":"ada@example.com",
-       "passenger":{"given_name":"Ada","family_name":"Lovelace","born_on":"1990-04-01","gender":"f",
-                    "nationality":"GB","phone_number":"+447700900000","phone_country":"GB",
-                    "address_line1":"1 Analytical Way","address_city":"London","address_postal":"N1 9GU","address_country":"GB"}}'
-# → {"booking_ref":"eyJ..."} within seconds
-
-# 4. Wait for the PNR (every 20–30 s; a booking takes 4–11 minutes)
-curl -X POST https://letsfg.co/api/agent-book/status \
-  -H "Authorization: Bearer <token>" -H "Content-Type: application/json" \
-  -d '{"booking_ref":"eyJ..."}'
-# → {"state":"completed","pnr":"ABC123","charged_amount":93,"currency":"EUR"}
-```
-
-`failed` means the hold was released and nothing was charged; `needs_attention` means a human at LetsFG is checking it, do not book again. A missing passenger detail returns `missing_fields` and charges nothing. Without a card the endpoint answers `payment_method_required` with `add_card_url`. Full guide and response schema: [letsfg.co/for-agents](https://letsfg.co/for-agents).
+Use the MCP, for flights and hotels both: your users connect with OAuth, and your app calls the tools with their token. **[MCP: connect an app or agent](mcp.md)** has the OAuth flow, every call, and how bookings are approved and paid. Apps with their own users earn a share of what they book.
 
 ### ⚡ Developer API — server-side search, booking and hotels
 
@@ -156,17 +112,16 @@ curl -X POST https://letsfg.co/developers/api/v1/flights/search \
 Pricing: 200 searches free after every booking, then blocks of 500 for $5.00 ($0.01 each). Minimum top-up $5. Test for free in the sandbox first, booking included. Full docs: [letsfg.co/developers/api/docs](https://letsfg.co/developers/api/docs).
 
 <details>
-<summary><strong>Full search → book flow (MCP / PFS agent path, no unlock step)</strong></summary>
+<summary><strong>Full search → book flow (MCP)</strong></summary>
 
 ```
 search_flights  LON → BCN, 2026-04-01, return 2026-04-08
 get_flight_results  (while more offers are still landing)
-book_flight     search_id + offer_id + one traveller's real details + contact_email
-                → booking_ref in seconds; price HELD on the connected card
+book_flight     search_id + offer_id + passengers (real details)
+                → confirmation_required + booking_ref; the traveller gets an Approve e-mail
+get_flight_booking  awaiting_approval until they press it; then the price is HELD on their card
 get_flight_booking  every 20–30 s → completed (PNR, charged_amount) | failed (hold released) | needs_attention
 ```
-
-Over raw HTTP the same four steps are `POST /api/search`, `GET /api/results/<id>`, `POST /api/agent-book`, `POST /api/agent-book/status`.
 
 `letsfg unlock` was **retired on 2026-09-08** and its route answers `410 Gone`.
 There is no unlock step on either lane: booking holds the fare and captures only
@@ -568,16 +523,6 @@ Set `LETSFG_WAIT_FOR_SPLIT=0` if you would rather have the fast answer.
 Most searches never fire the probe, so both flags are usually already false on
 the first poll and this costs nothing.
 
-### PFS — raw API (same as CLI, without the wrapper)
-
-```
-Connected at letsfg.co/connect -> Bearer token -> POST /api/search -> poll GET /api/results/<id> -> POST /api/agent-book -> poll POST /api/agent-book/status
-```
-
-1. **Get a Bearer token** — connect through the MCP OAuth flow; the consent step is letsfg.co/connect (one tap, no card; the card or Revolut Pay is asked for at the first booking, 0.00, nothing charged). `POST /api/agent-access/request` answers `402` with `add_card_url` and the steps. The MPP wallet lane ($0.01 once) verifies at `POST /api/agent-access/verify` with `Authorization: Payment`.
-2. **Search** — `POST https://letsfg.co/api/search` with `Authorization: Bearer <token>`. Returns `{ search_id }`. Poll `GET /api/results/<search_id>` immediately, then every 2 s, until `status` leaves `searching`. Then keep polling while `split_ticket_pending` or `gf_enrich_pending` is true — the split-ticket offer merges in after the status turns terminal.
-3. **Book** — `POST /api/agent-book` → `booking_ref`; poll `POST /api/agent-book/status` until `completed` (PNR) or `failed` (hold released, nothing charged).
-
 ### Developer API — server-side search and booking
 
 ```
@@ -606,9 +551,9 @@ Search a city code and LetsFG automatically searches all airports in that city. 
 
 ## Architecture
 
-**CLI / SDK / MCP / PFS**
+**CLI / SDK**
 ```
-CLI / SDK / MCP / AI Agent
+CLI / SDK
         │  Connected at letsfg.co/connect (one tap) -> Bearer token
         ▼
 POST letsfg.co/api/search  (bot-protected, token required)

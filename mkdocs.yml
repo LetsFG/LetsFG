@@ -33,6 +33,7 @@ theme:
 nav:
   - Overview: index.md
   - Start Here:
+    - "MCP: connect an app or agent": mcp.md
     - Getting Started: getting-started.md
     - Developers (all paths): developers.md
   - Public Developer API:
@@ -44,7 +45,6 @@ nav:
     - Errors & Limits: api-errors.md
     - OpenAPI & Swagger: openapi.md
   - MCP & IDE Agents:
-    - Remote MCP connector: mcp.md
     - Packages & SDKs: packages.md
     - Claude: quickstart-claude.md
     - Cursor: quickstart-cursor.md

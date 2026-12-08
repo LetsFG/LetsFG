@@ -22,7 +22,7 @@ Guidelines for building autonomous AI agents that search, evaluate, and book fli
 All search runs server-side at letsfg.co. Connect once through the hosted MCP (approving it at <https://letsfg.co/connect> takes one tap and needs no card) and every call carries your token — or use a prepaid Developer API key.
 
 ```python
-# PFS search — free Bearer token, server-side, 8-10 s to first results
+# SDK search with the token from `letsfg auth` — server-side, 8-10 s to first results
 from letsfg import LetsFG
 bt = LetsFG()  # uses LETSFG_BEARER_TOKEN from environment
 result = bt.search("LHR", "JFK", "2026-06-01")
@@ -32,34 +32,20 @@ bt = LetsFG(api_key="letsfg_...")
 result = bt.search("LHR", "JFK", "2026-06-01")
 ```
 
-**When to use PFS (the token from the connect flow):** This is the agent path — search and booking. Connect LetsFG as an MCP server at `https://letsfg.co/mcp`; approving it opens <https://letsfg.co/connect>: one tap, no card. The card is asked for at the first booking, in a 0.00 Revolut setup (any card, or Revolut Pay / Google Pay — no Revolut account needed). Nothing is charged until a booking is made. 8–10 s to first results per search. The SDK and CLI read the same token from `LETSFG_BEARER_TOKEN`.
+**When to use the MCP (the token from the connect flow):** This is the agent and app path — search and booking, flights and hotels. Guide: [MCP: connect an app or agent](mcp.md). Connect LetsFG as an MCP server at `https://letsfg.co/mcp`; approving it opens <https://letsfg.co/connect>: one tap, no card. The card is asked for at the first booking, in a 0.00 Revolut setup (any card, or Revolut Pay / Google Pay — no Revolut account needed). Nothing is charged until a booking is made. 8–10 s to first results per search. The SDK and CLI read the same token from `LETSFG_BEARER_TOKEN`.
 
 **When to use Developer API:** Managed cloud search, billing controls, volume usage, and booking through `POST /flights/book`. Register at [letsfg.co/developers](https://letsfg.co/developers), then connect a Revolut method — nothing is charged to connect. Flight search is look-to-book: 200 searches free after every booking, then blocks of 500 for $5.00. No booking fee and no transaction fee on top of the price you saw.
 
 ### Hotels
 
-```python
-lfg = LetsFG(api_key="letsfg_...")          # Bearer tokens do NOT work for hotels
-city  = lfg.hotel_destinations("Warsaw")[0]
-stays = lfg.search_hotels(city_id=city["Id"], city_name=city["Name"],
-                          check_in="2026-11-10", check_out="2026-11-12", adults=2)
-booking = lfg.book_hotel_and_wait(...)     # async: returns a job, polls to completion
-print(booking["confirmation"], booking["total_price"], booking["currency"])
-```
-
-Every rate type is sold, refundable and non-refundable. Booking works exactly like a flight: the
-full price is held on the connected Revolut method, LetsFG pays the supplier, and the hold is
-captured only once the hotel confirms — a failed booking releases it. Each offer carries
-`refundable` and `free_cancellation_until`; show them before booking a non-refundable rate. A
-payment method is required for hotel **search** as well as booking. Full detail:
-[Hotels](hotels.md).
+Hotels are on the same MCP connection and the same token: `search_hotels` → `get_hotel_results` (about a minute) → `book_hotel` with the chosen rate's `booking_handle`, unchanged → `get_hotel_booking`. Searching needs no card. Booking works like a flight: the guest approves by e-mail, the full price is held on their card, and it is captured only once the hotel confirms; a failed booking releases it. Each rate says whether it is refundable and until when; show that before booking a non-refundable rate. See [MCP: hotels](mcp.md#hotels).
 
 ## Architecture
 
 ```
-User request → Agent parses intent → Resolve locations → Search (local free or public prepaid)
+User request → Agent parses intent → Resolve locations → Search (MCP, free)
     → Filter & rank offers → Present to user → Book
-        (PFS: book directly — fare held on the card, captured only against a real PNR;
+        (MCP: book_flight / book_hotel — the traveller approves by e-mail, the price is held on the card;
          Developer API: POST /flights/book, then poll)
 ```
 
@@ -67,9 +53,9 @@ User request → Agent parses intent → Resolve locations → Search (local fre
 
 1. **Always resolve locations first.** City names are ambiguous — "London" could be LHR, LGW, STN, LCY, or LTN. Use `resolve_location()` to get IATA codes, then let the user confirm if multiple options exist.
 
-2. **Search is free on PFS.** Search multiple dates and variants freely with a Bearer token. On the Developer API you get 200 free searches after every booking you make, so ordinary search-then-book traffic costs nothing — only a long run of searching without booking eats into a paid block.
+2. **Search is free on the MCP.** Search multiple dates and variants freely, within the account's search credits. On the Developer API you get 200 free searches after every booking you make, so ordinary search-then-book traffic costs nothing — only a long run of searching without booking eats into a paid block.
 
-3. **Book promptly.** On PFS, offers expire ~15 minutes after search — book while it's still fresh, or search again. On the Developer API a search stays bookable for 6 hours, but fares move, so a stale offer is more likely to come back as a `price_change` question.
+3. **Book promptly.** On the MCP, offers expire ~15 minutes after search — book while it's still fresh, or search again. On the Developer API a search stays bookable for 6 hours, but fares move, so a stale offer is more likely to come back as a `price_change` question.
 
 4. **Handle price changes gracefully.** Search prices are real-time snapshots. On BOTH lanes the fare is only *held* on the card; the hold is captured once a real PNR exists and released if the booking fails, so a moved price never turns into a surprise charge. If the fare moves at checkout you get a `price_change` question to accept or decline — PFS reports it through `get_flight_booking`, the Developer API through `GET /flights/bookings/{id}` and `POST /flights/bookings/{id}/answer`. There is no unlock step on either lane any more.
 
@@ -77,7 +63,7 @@ User request → Agent parses intent → Resolve locations → Search (local fre
 
 6. **Use REAL passenger details.** Airlines send e-tickets to the contact email. Names must match the passenger's passport or government ID. Never use placeholder data.
 
-7. **Search is async, and `completed` is not the end.** The engine returns in 8–10 s to first results. Poll `GET /api/results/<search_id>` immediately and then every 2 s — do not sleep before the first poll, or you put a floor under a search that is already faster than it.
+7. **Search is async, and `completed` is not the end.** The engine returns in 8–10 s to first results. Poll `get_flight_results` immediately and then every 2 s — do not sleep before the first poll, or you put a floor under a search that is already faster than it.
 
    A search reports `status: "completed"` **before its offer set stops growing**. The split-ticket probe runs two extra connector fan-outs and merges its result in afterwards, so the cheapest itinerary on the search is often one that does not exist yet at the moment the status turns terminal. The response carries `split_ticket_pending` (and `gf_enrich_pending` for the Google Flights enrich) while that is still inbound.
 
@@ -139,133 +125,17 @@ The API has rate limits to ensure fair usage and protect airline endpoints.
 
 | Endpoint | Rate Limit | Timeout |
 |----------|-----------|--------|
-| Search (MCP / Bearer token) | **10 per 10 min**, 30 per hour, 100 per day — per account, and per card once one is added | 180s (airline APIs can be slow) |
+| Search (MCP) | Search credits per account that refill over the day (`get_search_allowance`) | 180s (airline APIs can be slow) |
 | Search (API) | 60 req/min per agent | 30s |
 | Resolve location | 120 req/min per agent | 5s |
 | Book | 10 req/min per agent | 30s |
 
-> **MCP search rate limit:** Searches through the hosted MCP and the Bearer-token lane are limited per account (and per card once one is added) to **10 per 10 minutes, 30 per hour and 100 per day** (raised from 3 / 10 / 25 on 2026-09-02, see [#208](https://github.com/LetsFG/LetsFG/issues/208)). Going over returns a 429 with `retry_after_seconds`; repeated offences escalate the block (10 min → 30 min → 6 h → 24 h), so honour the value rather than retrying early. Polling `/api/results/<id>` never counts.
+> **MCP search limit:** searching is free, within search credits per account that refill over the day. `get_search_allowance` shows what is left. Past the limit a search answers with when it can run again; honour it rather than retrying early. Reading results never counts.
 
-### Programmatic access requires the token from the connect flow
+### Calling LetsFG from your own code
 
-The letsfg.co website is for human users and is protected by Cloudflare Turnstile — plain HTTP requests or headless scripts cannot search it. Any agent or script that calls LetsFG directly must hold a **Bearer token** from the connect flow.
+Agents and apps call LetsFG over the MCP at `https://letsfg.co/mcp`, with an OAuth token per user: flights, hotels and booking. **[MCP: connect an app or agent](mcp.md)** has the OAuth flow, the JSON-RPC calls and the booking states. The letsfg.co website itself is for people (Cloudflare Turnstile); don't script it.
 
-**Nothing is charged to get one, and connecting needs no card.** The card is asked for at the first booking, in a 0.00 Revolut setup — any card, or Revolut Pay / Google Pay, no Revolut account needed — and the details go to Revolut, never to LetsFG. You pay the ticket price only when you book, and even then the money is held, not taken, until the airline confirms.
-
-**The one way in — connect at letsfg.co/connect:**
-
-1. Add LetsFG as an MCP server: `https://letsfg.co/mcp` (Claude, ChatGPT, Cursor, Windsurf, Claude Code — anything that speaks remote MCP with OAuth). In Claude: add it from Claude's connector directory, [claude.ai/directory/letsfg](https://claude.ai/directory/letsfg), no URL to paste. In ChatGPT: at chatgpt.com in a browser (the ChatGPT phone app has no way to add one), Plugins → Add → Add custom MCP server, authentication OAuth; once added it works in the phone app too.
-2. Approve the connection. The consent step opens <https://letsfg.co/connect>: one tap, no card.
-3. Over the MCP the OAuth token is carried for you. Over raw HTTP send the same token on every request as `Authorization: Bearer <token>`.
-
-`POST https://letsfg.co/api/agent-access/request` still answers `402` with these steps as JSON (`add_card_url`, `how`), so an agent that starts from the endpoint lands in the same place.
-
-> **Retired 2026-09-02:** the Stripe enrolment lanes (`setup_url`, `setup_intent_id`, `payment_method_id`, `card_token`) and every token they issued. Such a token now answers `401 TOKEN_REVOKED`; `POST /api/agent-access/verify` answers `410` for a Stripe credential. Connect the card again at <https://letsfg.co/connect>. The CLI's `letsfg auth` and the SDKs' `payment_auth()` implemented that lane. `letsfg auth` now drives the connect flow itself: it registers as an OAuth client (dynamic registration), opens <https://letsfg.co/connect> for the card, and stores the access and refresh tokens in `~/.letsfg/config.json`. The SDKs also read `LETSFG_BEARER_TOKEN`.
-
-**One card = one account.** A payment method identifies exactly one account; connecting a card that is already in use lands on the existing account. Quotas and rate limits are bucketed per account (per card once one is added), not per token.
-
-Once authenticated, use `POST /api/search` (natural language or structured) instead of `GET /en?q=...`.
-
-```bash
-# 1. Search with the token (NL query)
-curl -X POST https://letsfg.co/api/search \
-  -H "Authorization: Bearer eyJ..." \
-  -H "Content-Type: application/json" \
-  -d '{"query":"London to Barcelona June 15 2026"}'
-# → {"search_id":"ws_abc123","status":"searching","parsed":{...}}
-
-# 2. Poll for results
-curl https://letsfg.co/api/results/ws_abc123 \
-  -H "Authorization: Bearer eyJ..."
-```
-
-#### What an offer in `/api/results` looks like
-
-Synthetic example, a round trip with one connection each way, searched for 2 adults + 1 child (`parsed.passengers` = 3):
-
-```json
-{
-  "id": "wo_0123456789ab",
-  "price": 812.40,
-  "currency": "EUR",
-  "airline": "Example Air", "airline_code": "XA",
-  "origin": "WAW", "destination": "JFK",
-  "departure_time": "2026-11-07T07:10:00", "arrival_time": "2026-11-07T14:05:00",
-  "duration_minutes": 775, "stops": 1, "flight_number": "XA101",
-  "segments": [
-    {"airline": "Example Air", "airline_code": "XA", "flight_number": "XA101",
-     "origin": "WAW", "destination": "FRA",
-     "departure_time": "2026-11-07T07:10:00", "arrival_time": "2026-11-07T09:05:00",
-     "duration_minutes": 115},
-    {"airline": "Example Air", "airline_code": "XA", "flight_number": "XA400",
-     "origin": "FRA", "destination": "JFK",
-     "departure_time": "2026-11-07T10:40:00", "arrival_time": "2026-11-07T14:05:00",
-     "duration_minutes": 565}
-  ],
-  "inbound": {
-    "origin": "JFK", "destination": "WAW",
-    "departure_time": "2026-11-14T17:30:00", "arrival_time": "2026-11-15T10:20:00",
-    "duration_minutes": 650, "stops": 1,
-    "airline": "Example Air", "airline_code": "XA", "flight_number": "XA401",
-    "segments": [
-      {"flight_number": "XA401", "origin": "JFK", "destination": "FRA",
-       "departure_time": "2026-11-14T17:30:00", "arrival_time": "2026-11-15T07:05:00", "duration_minutes": 455},
-      {"flight_number": "XA104", "origin": "FRA", "destination": "WAW",
-       "departure_time": "2026-11-15T08:45:00", "arrival_time": "2026-11-15T10:20:00", "duration_minutes": 95}
-    ]
-  },
-  "trip_breakdown": [
-    {"leg": "outbound", "origin": "WAW", "destination": "JFK", "departure_time": "2026-11-07T07:10:00", "arrival_time": "2026-11-07T14:05:00", "duration_minutes": 775, "airline": "Example Air", "airline_code": "XA"},
-    {"leg": "inbound", "origin": "JFK", "destination": "WAW", "departure_time": "2026-11-14T17:30:00", "arrival_time": "2026-11-15T10:20:00", "duration_minutes": 650, "airline": "Example Air", "airline_code": "XA"}
-  ]
-}
-```
-
-- **Every hop is in `segments[]`.** Top-level fields and `segments[]` are the outbound; `inbound` (round trips only) has the same summary fields and its own `segments[]` for the return. A nonstop may omit `segments`; the top-level fields are then its one flight.
-- **Times are airport-local**, written without a UTC offset. Don't convert them, and don't subtract two of them for a duration: use `duration_minutes`. An offset or `Z` on one timestamp is not a promise about the next.
-- **`trip_breakdown[]` is a summary, not the hops**: one entry per direction (`leg: "outbound"` / `"inbound"`), or one per ticket when the trip is sold as several (`"outbound"`, `"outbound-2"`, `"inbound"`, … with `ticket` and `direction`). The return is labelled `"inbound"`, never `"return"`.
-- **`price` is per seat, for the whole itinerary**: both directions of a round trip, every ticket of a multi-ticket trip. No field labels the basis; it is always per seat. For the party it is `price` × the seats: `parsed.passengers` when present (it is sent for more than one seat), else `adults + children`, else 1. A lap infant takes no seat. The amount actually held is `held.amount` in `held.currency` in the `/api/agent-book` answer; when the card's currency differs, `quoted` carries the figure in the offer's currency.
-- **The party is counts only**: `adults` (12+), `children` (2–11), `infants` (under 2, on a lap) on `POST /api/search`. A flight search takes no child ages; each traveller's `born_on` at booking decides their type. Hotel search is different and takes `child_ages`.
-
-Full walkthrough: https://letsfg.co/for-agents
-
-### Booking
-
-Booking works exactly like the website checkout, on the card connected to the account: the price shown is **held** on the card (not taken), a LetsFG booking agent buys the ticket from the seller, and the hold is captured only once a real airline PNR exists. If the booking fails, the hold is released and nothing is charged. This works for every offer a search returns, not only a subset. There is no unlock step, and nothing is added to the price you saw.
-
-```bash
-# Step 1 — start the booking (returns within seconds)
-curl -X POST https://letsfg.co/api/agent-book \
-  -H "Authorization: Bearer eyJ..." \
-  -H "Content-Type: application/json" \
-  -d '{"search_id":"ws_abc123","offer_id":"ws_off_...",
-       "contact_email":"traveller@example.com",
-       "passenger":{"given_name":"Ada","family_name":"Lovelace",
-                    "born_on":"1990-04-01","gender":"f","nationality":"GB",
-                    "phone_number":"+15551234567","phone_country":"US",
-                    "address_line1":"1 Analytical Way","address_city":"London",
-                    "address_postal":"N1 9GU","address_country":"GB"}}'
-# → {"booking_ref":"eyJ...","state":"booking_in_progress"}
-
-# Step 2 — poll until it lands (every 20-30 s; a booking takes 4-11 minutes)
-curl -X POST https://letsfg.co/api/agent-book/status \
-  -H "Authorization: Bearer eyJ..." \
-  -H "Content-Type: application/json" \
-  -d '{"booking_ref":"eyJ..."}'
-# → {"state":"completed","pnr":"ABC123","charged_amount":93,"currency":"EUR"}
-```
-
-States: `booking_in_progress` (the agent is at the seller's checkout — keep waiting) → `completed` (booked; PNR and captured amount in the answer) | `failed` (not booked; hold released, nothing charged; `failure_reason` says why) | `needs_attention` (a human at LetsFG is checking it — do **not** book again; the traveller will be emailed). `updated_at_ms` says when it last moved. Only `completed` with a PNR means booked. Never start a second booking for the same trip while one is in progress — that would place a second hold.
-
-Other answers, all with `"charged": 0`:
-
-- `{"error":"missing_details","missing_fields":["born_on","address_city"]}` — ask the person and call again.
-- `{"error":"payment_method_required","add_card_url":"https://letsfg.co/connect?card=…"}` — no card yet: send the person to `add_card_url`, then call again.
-- `{"error":"payment_declined","add_card_url":"https://letsfg.co/connect"}` — the card refused the hold.
-
-Use the traveller's **real** details — the seller's checkout asks for every one of them and the e-ticket goes to `contact_email`. Required: name as on the passport, date of birth, gender, nationality, phone with its country, residence address; passport number/country/expiry are optional but help with sellers that ask. A party is **one call**: the lead in `passenger`, everyone else in `additional_passengers` (same fields; each `born_on` decides adult, child under 12, or lap infant under 2). The hold is the offer's per-seat `price` × the seats; `held.amount` in the answer is the figure. Never book a group as one call per person — each call is a separate booking and a separate hold. Offers expire ~15 minutes after the search — if one is gone, search again.
-
-Over the MCP these two steps are the tools `book_flight` and `get_flight_booking`.
 
 Handle rate limits and timeouts in production:
 

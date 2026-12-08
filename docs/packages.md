@@ -165,7 +165,7 @@ claude mcp add --transport http letsfg https://letsfg.co/mcp
 | `search_hotels` | Search real, bookable rates, every rate type. Each offer says `refundable` / `free_cancellation_until`. Takes up to a few minutes | API key |
 | `book_hotel` | Book one rate. The **full price is held** on the connected Revolut method and captured only once the hotel confirms; a failed booking releases the hold. `guests` needs one name per person in the room, children included (adults first). Returns a `booking_job_id`, not a booking | API key + card |
 | `get_hotel_booking` | Poll the booking job until `succeeded`, `failed` or `attention` (a person is confirming it; the hold is kept — do not book again). **Never call `book_hotel` again while a job is running** | API key |
-| `cancel_hotel_booking` | Cancel a refundable booking before `free_cancellation_until` — 98% refunded (2% cancellation fee) | API key |
+| `cancel_hotel_booking` | Cancel a refundable booking before `free_cancellation_until` (the refund is shown on the rate) | API key |
 
 **Account and setup**
 

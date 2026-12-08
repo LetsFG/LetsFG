@@ -20,10 +20,10 @@ description: "LetsFG — Agent-native flight and hotel search and booking API. E
 > paid, prepaid-balance product for high-volume commercial integrations and
 > create a billing account you almost certainly do not want.
 >
-> To search and book flights, connect LetsFG as an MCP server at
+> To search and book flights and hotels, connect LetsFG as an MCP server at
 > `https://letsfg.co/mcp` and approve it — the consent at
 > <https://letsfg.co/connect> is one tap and needs no card. Then search and book.
-> See <https://letsfg.co/for-agents>.
+> Building an app or an agent: [docs/mcp.md](docs/mcp.md) has the OAuth flow and every call.
 
 > Machine-readable skill manifest for AI agents and documentation indexers.
 ## Identity
@@ -41,7 +41,7 @@ description: "LetsFG — Agent-native flight and hotel search and booking API. E
 
 | Mode | Best for | Speed | Cost |
 |------|----------|-------|------|
-| **MCP / SDK / CLI** (PFS token) | **Almost every agent.** Search + booking | 8–10 s to first results | Free auth, free search, booking at the price on the offer |
+| **MCP / SDK / CLI** (OAuth token) | **Almost every agent.** Search + booking | 8–10 s to first results | Free auth, free search, booking at the price on the offer |
 | **Developer API** (`https://letsfg.co/developers`) | Business / commercial / high-volume (hotels work on either credential) | 2–5 s (discover) · 8–10 s to first results (full search) | Look-to-book: 200 searches free after every booking, then $0.01. Booking via `POST /flights/book`, no booking fee, no transaction fee |
 
 ## Skills
@@ -51,8 +51,8 @@ Search every airline in the world AND the major booking sites (Google Flights, S
 - **Cost:** FREE (10 per 10 min, 30/hour, 100/day)
 - **Input:** origin (IATA), destination (IATA), date_from, optional: date_to, return_from, return_to, adults, children, infants, cabin_class (M/W/C/F), max_stopovers, currency, sort, limit
 - **Output:** List of flight offers with price, airlines, times, segments, conditions, passenger_ids
-- **Note:** On PFS (Bearer token), call `book_flight` directly — no unlock step — then poll `get_flight_booking`. The Developer API has no unlock step either: book with `POST /flights/book` and poll `GET /flights/bookings/{id}`.
-- **Rate limit (PFS):** 10 searches per 10 min, 30 per hour, 100 per day, per account (per card once one is added). Polling results never counts.
+- **Note:** On the MCP, call `book_flight` directly — no unlock step — then poll `get_flight_booking`. The Developer API has no unlock step either: book with `POST /flights/book` and poll `GET /flights/bookings/{id}`.
+- **Search limit (MCP):** search credits per account that refill over the day (`get_search_allowance`). Polling results never counts.
 
 ### resolve_hotel_city
 Resolve a place name to the supplier city id that hotel search needs.
@@ -65,7 +65,7 @@ Resolve a place name to the supplier city id that hotel search needs.
 Search real, bookable hotel inventory.
 - **Cost:** FREE. Searching needs no card; an account with no card on file gets a daily number of
   hotel searches. Booking needs a payment method on file and returns HTTP 402 without one.
-- **Auth:** Either a Developer API key (`X-API-Key`) or the PFS token from the connect flow. The same card authorises flights and hotels.
+- **Auth:** Either a Developer API key (`X-API-Key`) or the OAuth token from the connect flow (MCP). The same card authorises flights and hotels.
 - **Endpoint:** `POST /api/v1/hotels/search`
 - **Input:** city_id, city_name, check_in, check_out, adults, children, child_ages, nationality, currency (USD by default), limit
 - **Output:** hotels[] each with offers[] carrying `price` (the all-in total the guest pays, in
@@ -97,28 +97,21 @@ Resolve city names to IATA airport/city codes.
 
 ### unlock_flight_offer
 **RETIRED 2026-09-08 — the route answers `410 Gone`.**
-- There is no unlock step on either lane. Booking holds the fare and captures only against a real PNR, which is what unlock existed to protect against. Call `/api/agent-book` (PFS) or `POST /flights/book` (Developer API) instead.
+- There is no unlock step on either lane. Booking holds the fare and captures only against a real PNR, which is what unlock existed to protect against. Call `book_flight` (MCP) or `POST /flights/book` (Developer API) instead.
 - **Endpoint:** `POST /api/v1/bookings/unlock` — answers `410 Gone`, and the SDKs' `unlock()` fails the same way.
 
 ### book_flight
 Book an offer.
-- **PFS (Bearer token):** `POST /api/agent-book`. No unlock step — search, then book directly.
-  Works for every offer in the results, whichever seller it came from. Exactly what the website
-  checkout does: the price shown is **held** on the connected card (not taken), a
-  LetsFG booking agent buys the ticket from the seller, and the hold is captured only once a real
-  airline PNR exists. If the booking fails the hold is released and nothing is charged.
-  - **Input:** `search_id` + `offer_id` exactly as search returned them (offers expire ~15 min),
-    `contact_email`, and ONE `passenger` per call: given_name, family_name, born_on, gender (m/f),
-    nationality (ISO-2), phone_number + phone_country, address_line1, address_city,
-    address_postal, address_country; passport_number/country/expiry optional.
-  - **Output (seconds):** `{"state": "booking_in_progress", "booking_ref": "eyJ...",
-    "held": {"amount": 93, "currency": "EUR", "card": "visa ending 5709"}, "charged": 0}`.
-    The booking itself takes 4–11 minutes — poll `get_flight_booking`.
-  - **Nothing charged on:** `{"error": "missing_details", "missing_fields": [...]}` (ask, call again),
-    `payment_method_required` and `payment_declined` (both carry `add_card_url`: https://letsfg.co/connect).
-  - Never call it twice for the same trip while one is in progress — that places a second hold.
-  - **CLI:** `letsfg book ws_off_xxx --search-id ws_xxx --passenger '{...}' --email you@example.com`
-  - **Python:** `bt.book(offer_id=..., passengers=[{...}], contact_email=..., search_id=...)`
+- **MCP (`https://letsfg.co/mcp`):** `book_flight` with `search_id`, `offer_id` and `passengers`
+  (real details: full name, date of birth, gender, nationality, e-mail, phone, address, passport; a
+  traveller saved on the account can be booked by name). It answers `confirmation_required` and e-mails
+  the traveller an **Approve** button; nothing is held until they press it. Then the price shown is
+  **held** on their card (not taken), a LetsFG booking agent buys the ticket, and the hold is captured
+  only once a real airline PNR exists. If the booking fails the hold is released.
+  - Other answers: `setup_required` / `missing_fields` (with `still_needed`), `invalid_fields`,
+    `payment_method_required` (with `add_card_url`). Nothing is charged on any of them.
+  - Never call it twice for the same trip while one is in progress.
+  - Guide: [docs/mcp.md](docs/mcp.md).
 - **Developer API:** `POST /api/v1/flights/book`. The same flow with no unlock step: the fare is held
   on the connected Revolut method, a LetsFG booking agent buys the ticket, and the hold is captured
   only against a real airline PNR. No booking fee, no transaction fee.
@@ -128,7 +121,7 @@ Book an offer.
 - **CRITICAL (both paths):** Use real passenger names (must match passport/ID) and real email (airline sends e-ticket there).
 
 ### get_flight_booking
-Where a booking started by `book_flight` has got to (PFS). `POST /api/agent-book/status {"booking_ref": "eyJ..."}`.
+Where a booking started by `book_flight` has got to, by its `booking_ref`. `awaiting_approval` until the traveller presses Approve in the e-mail.
 - **Cost:** FREE. Poll every 20–30 s.
 - **States:** `booking_in_progress` (the agent is at the seller's checkout — keep waiting) →
   `completed` (`pnr`, `charged_amount`, `currency` — booked) | `failed` (`failure_reason`; the hold was
@@ -191,7 +184,7 @@ Register a new AI agent.
 
 ### connect_payment
 **Developer API only.** `POST /api/v1/agents/connect-payment` returns a one-time `connect_url`; a
-person opens it in a browser and saves a card or Revolut Pay. Agents on the PFS lane do not call
+person opens it in a browser and saves a card or Revolut Pay. Agents on the MCP do not call
 this — connecting at <https://letsfg.co/connect> needs no card, and the card is asked
 for at their first booking.
 - **Cost:** FREE — nothing is charged to connect
@@ -206,7 +199,7 @@ Get current agent's profile, usage stats, and payment status.
 
 ## Authentication
 
-**PFS (recommended — almost every agent):** a Bearer token from the connect flow.
+**MCP (recommended — almost every agent):** a Bearer token from the connect flow.
 Connecting needs no card and nothing is charged. The card is asked for at the
 first booking, in a 0.00 Revolut setup at <https://letsfg.co/connect> (any card, or Revolut Pay / Google Pay; no Revolut
 account needed; card details never touch LetsFG). Search, flight booking and
@@ -246,12 +239,11 @@ Then connect a payment method with `POST /api/v1/agents/connect-payment` and ope
 
 ## Complete Workflow
 
-### Flight Booking — PFS (3 API calls)
+### Flight and hotel booking — MCP (`https://letsfg.co/mcp`)
 
 ```
-1. POST /api/search                    → Search flights (FREE), returns search_id; poll GET /api/results/{search_id}
-2. POST /api/agent-book                → Book directly — no unlock step. Holds the fare on the connected card, returns booking_ref in seconds
-3. POST /api/agent-book/status         → Poll every 20–30 s (4–11 min) → completed (PNR) | failed (hold released) | needs_attention
+Flights: search_flights → get_flight_results → book_flight → (traveller approves by e-mail) → get_flight_booking
+Hotels:  search_hotels  → get_hotel_results  → book_hotel  → (guest approves by e-mail)     → get_hotel_booking
 ```
 
 ### Flight Booking — Developer API (5 API calls)
@@ -264,10 +256,10 @@ Then connect a payment method with `POST /api/v1/agents/connect-payment` and ope
 5. GET  /api/v1/flights/bookings/{id}    → Poll until terminal → completed (PNR) | failed (hold released) | needs_attention
 ```
 
-### Hotel Booking (PFS Bearer token or Developer API key — the same card authorises both)
+### Hotel Booking (MCP or Developer API key — the same card authorises both)
 
 ```
-1. Card on file (to book; search needs none) → PFS: asked for at the first booking; Developer API: POST /api/v1/agents/connect-payment
+1. Card on file (to book; search needs none) → MCP: asked for at the first booking; Developer API: POST /api/v1/agents/connect-payment
 2. POST /api/v1/hotels/destinations        → Place name → city_id
 3. POST /api/v1/hotels/search              → Bookable rates (card required; 1,000 free after every hotel booking)
 4. POST /api/v1/hotels/book                → Holds the price; returns booking_job_id — NOT a booking
@@ -388,15 +380,15 @@ The local server also accepts `LETSFG_API_KEY` instead, for the Developer API.
 |------|-------------|------|
 | `search_flights` | Search every airline in the world via server-side engine | FREE |
 | `resolve_location` | City name → IATA code | FREE |
-| `book_flight` | Start a booking. PFS: direct, no unlock step — holds the fare on the connected card, returns `booking_ref`. Developer API key: the same call, no unlock step | Price shown on the offer, no separate LetsFG fee (PFS) |
-| `get_flight_booking` | Poll a PFS booking every 20–30 s: `booking_in_progress` → `completed` (PNR) / `failed` (hold released) / `needs_attention` | FREE |
+| `book_flight` | Start a booking. MCP: the traveller approves by e-mail, then the fare is held on their card; returns `booking_ref`. Developer API key: the same call, no unlock step | Price shown on the offer, no separate LetsFG fee (PFS) |
+| `get_flight_booking` | Poll a booking every 20–30 s: `awaiting_approval` → `booking_in_progress` → `completed` (PNR) / `failed` (hold released) / `needs_attention` | FREE |
 | `unlock_flight_offer` | **RETIRED 2026-09-08** — answers `410 Gone`. Call `book_flight` directly | — |
-| `connect_payment` | **[Developer API only]** Mint a one-time link to connect a card to the paid account (nothing charged). PFS agents connect at letsfg.co/connect instead | FREE |
+| `connect_payment` | **[Developer API only]** Mint a one-time link to connect a card to the paid account (nothing charged). MCP agents connect at letsfg.co/connect instead | FREE |
 | `resolve_hotel_city` | Place name → supplier city id for `search_hotels` | FREE |
 | `search_hotels` | Bookable hotel rates, refundable and non-refundable | FREE (1,000 per hotel booking) |
 | `book_hotel` | Start a hotel booking: the price is held, captured once the hotel confirms. Returns `booking_job_id` | The price on the offer |
 | `get_hotel_booking` | Poll until `succeeded` / `failed` / `attention` | FREE |
-| `cancel_hotel_booking` | Cancel a refundable booking before `free_cancellation_until` (98% refunded, 2% fee) | FREE |
+| `cancel_hotel_booking` | Cancel a refundable booking before `free_cancellation_until` (the refund is shown on the rate) | FREE |
 | `get_agent_profile` | View usage stats | FREE |
 
 ## Search Flags Reference
@@ -501,11 +493,11 @@ def search_with_retry(bt, origin, dest, date, max_retries=3):
 | Register agent | **Free** |
 | Connect a payment method | **Free** — nothing is charged to connect |
 | View profile | **Free** |
-| Book flight (PFS, no unlock needed) | **The price shown on the offer** — held on the connected card, captured only on a real PNR; no separate LetsFG fee |
+| Book flight (MCP, no unlock needed) | **The price shown on the offer** — held on the connected card, captured only on a real PNR; no separate LetsFG fee |
 | Book flight (Developer API) | **The price shown on the offer** — held, captured only on a real PNR; no booking fee, no transaction fee |
 | Hotel search | Free up to 1,000 searches after every hotel booking, then 1,000 for $5.00 |
 | Hotel booking | **The price shown on the offer** — held on the connected card, captured only once the hotel confirms. No reservation fee |
-| Hotel cancellation | 98% refunded on a refundable rate before `free_cancellation_until` (2% fee); otherwise refused |
+| Hotel cancellation | A refundable rate can be cancelled before `free_cancellation_until`; the refund is shown on the rate. Otherwise refused |
 
 ## Key Facts
 
@@ -516,6 +508,6 @@ def search_with_retry(bt, origin, dest, date, max_retries=3):
 - Real airline PNR codes and hotel confirmations
 - E-tickets sent directly to passenger email
 - Search is free (10 per 10 min, 30/hour, 100/day)
-- PFS (Bearer token): book directly, no unlock step — the fare is held on the connected card, a LetsFG booking agent buys the ticket, captured only once a real PNR exists; failed booking = hold released, nothing charged
+- MCP: book directly, no unlock step — once the traveller approves by e-mail, the fare is held on the connected card, a LetsFG booking agent buys the ticket, captured only once a real PNR exists; failed booking = hold released, nothing charged
 - Developer API: `POST /flights/book` — the same hold-then-capture flow, then poll `GET /flights/bookings/{id}`. Search there is look-to-book (200 free after every booking) and there is no booking or transaction fee
 - API designed for machines, not browsers

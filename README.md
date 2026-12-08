@@ -217,8 +217,11 @@ direct flights, last-minute trips, city breaks.</sub>
 
 ## For developers
 
-**Building an agent?** Use the MCP server at `https://letsfg.co/mcp`, the same one Claude uses: OAuth with
-dynamic client registration, flight and hotel search, booking. [MCP docs](docs/mcp.md).
+**Building an agent or an app?** Use the MCP server at `https://letsfg.co/mcp`, the same one Claude uses. Your
+users connect their LetsFG account with OAuth (dynamic client registration, PKCE), and one token per user covers
+flight search, hotel search and booking. Apps with their own users earn a share of what they book.
+**[Integration guide](docs/mcp.md)**: OAuth step by step, the tool calls for flights and hotels, how bookings are
+approved and paid.
 
 **Building a high-volume product?** Use the Developer API: REST search, booking and hotels, with a free sandbox
 that simulates booking end to end. [Developer API docs](https://letsfg.co/developers/api/docs).
