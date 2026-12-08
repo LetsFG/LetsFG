@@ -7,10 +7,10 @@
 
 ## Two ways to use LetsFG
 
-| | **CLI / SDK** (PFS Bearer token) | **Developer API** |
+| | **CLI / SDK** (signed in with `letsfg auth`) | **Developer API** |
 |---|---|---|
 | **Search cost** | Free (token from [letsfg.co/connect](https://letsfg.co/connect), one tap, no card) | Prepaid credits |
-| **Booking** | `POST /api/agent-book` — fare held on your card, a LetsFG agent buys the ticket, captured only on a real PNR. Every offer. | `POST /flights/book` — the same hold-then-capture flow, no unlock step, no booking or transaction fee |
+| **Booking** | `book()` — fare held on your card, a LetsFG agent buys the ticket, captured only on a real PNR. Every offer. | `POST /flights/book` — the same hold-then-capture flow, no unlock step, no booking or transaction fee |
 | **Speed** | 8–10 s to first results; longer on a split | 2–5 s (discover) · 8–10 s to first results (full) |
 | **Setup** | `pip install letsfg`, then connect at [letsfg.co/mcp](https://letsfg.co/mcp) | [letsfg.co/developers](https://letsfg.co/developers) |
 
@@ -45,9 +45,8 @@ The consent step opens [letsfg.co/connect](https://letsfg.co/connect): one tap,
 no card. The card is asked for at the first booking (any card, or Revolut Pay /
 Google Pay), in a 0.00 Revolut setup. Nothing is charged, no Revolut account is
 needed, and the card details go to Revolut, never to LetsFG. The token you get
-back searches at once and books once the card is added. Quotas are per account,
-and per card once one is added (10 searches per 10 min, 30 per hour, 100 per
-day — polling never counts).
+back searches at once and books once the card is added. Search is free, within
+search credits per account that refill through the day (polling never counts).
 
 The SDK reads the token from `LETSFG_BEARER_TOKEN` or `~/.letsfg/config.json`.
 
@@ -166,14 +165,10 @@ result = bt.book(
 booking_ref = result["booking_ref"]
 
 # Poll until it lands (every 20-30 s): completed | failed | needs_attention
-import time, requests
-from letsfg.connectors.auth import get_bearer_token
+import asyncio, time
+from letsfg.local import booking_status
 while True:
-    status = requests.post(
-        "https://letsfg.co/api/agent-book/status",
-        json={"booking_ref": booking_ref},
-        headers={"Authorization": f"Bearer {get_bearer_token()}"},
-    ).json()
+    status = asyncio.run(booking_status(booking_ref))
     if status["state"] != "booking_in_progress":
         break
     time.sleep(25)
@@ -182,7 +177,7 @@ print(status)  # {"state": "completed", "pnr": "ABC123", "charged_amount": 93, "
 
 ### How booking works
 
-`book()` posts to `POST /api/agent-book` and does exactly what the website
+Signed in with `letsfg auth`, `book()` does exactly what the website
 checkout does: the price shown is **held** on the connected card
 (not taken), a LetsFG booking agent buys the ticket from the seller, and the
 hold is captured only once a real airline PNR exists. If the booking fails the
@@ -190,8 +185,8 @@ hold is released and nothing is charged. Every offer can be booked this way —
 no unlock step, no booking-link fallback, no separate LetsFG fee.
 
 The call returns within seconds with a `booking_ref`; the booking itself takes
-4–11 minutes. Poll `POST /api/agent-book/status` with `{"booking_ref": ...}`
-every 20–30 s (the SDK has no helper for this yet):
+4–11 minutes. Check it with `letsfg.local.booking_status(booking_ref)` (CLI: `letsfg booking <booking_ref>`)
+every 20–30 s:
 
 | `state` | Meaning |
 |---|---|
@@ -209,7 +204,7 @@ same trip while one is in progress — that would place a second hold.
 ## Multi-Passenger Search
 
 Searching with multiple passengers works on both paths. Booking more than one
-passenger in a single call is **Developer API only** — the free PFS `book()`
+passenger in a single call is **Developer API only** — `book()` signed in with `letsfg auth`
 books one passenger per call.
 
 ```python
@@ -311,7 +306,7 @@ except LetsFGError as e:
         locations = bt.resolve_location("London")
         flights = bt.search(locations[0]["iata_code"], "JFK", "2026-04-15")
 
-# Handle booking (PFS path — no unlock step)
+# Handle booking (signed in with `letsfg auth` — no unlock step)
 try:
     result = bt.book(
         offer_id=flights.cheapest.id, passengers=[...],
@@ -322,7 +317,7 @@ try:
     elif result.get("error") == "payment_method_required":
         print(f"No card connected — {result['add_card_url']}")
     else:
-        print(f"Started: {result['booking_ref']} — poll /api/agent-book/status")
+        print(f"Started: {result['booking_ref']} — poll `booking_status(booking_ref)` (CLI: `letsfg booking <booking_ref>`)")
 except BearerTokenError:
     print("Token missing or revoked — reconnect at https://letsfg.co/connect")
 ```
@@ -347,7 +342,7 @@ except LetsFGError as e:
 | Exception | HTTP Code | Cause |
 |-----------|-----------|-------|
 | `AuthenticationError` | 401 | Missing or invalid API key (Developer API) |
-| `BearerTokenError` | 401 | Missing, expired or revoked Bearer token — reconnect through the MCP (PFS) |
+| `BearerTokenError` | 401 | Missing, expired or revoked Bearer token — run `letsfg auth` again |
 | `PaymentRequiredError` | 402 | No payment method (call `connect_payment()`, Developer API) |
 | `OfferExpiredError` | 410 | Offer no longer available (Developer API) |
 | `LetsFGError` | any | Base class for all API errors |
@@ -391,8 +386,8 @@ def search_with_retry(origin, dest, date, max_retries=3):
 
 ## Search Wide, Book Once
 
-Searching is free (10 per 10 min, 30 per hour, 100 per day per account, and per card once one is added). On
-PFS, booking goes through `POST /api/agent-book` — the fare is held on your
+Searching is free, within search credits per account that refill over the day. Booking
+holds the fare is held on your
 card and captured only on a real PNR. No booking fee, no transaction fee on top of the price you saw.
 Compare before booking:
 
@@ -467,7 +462,7 @@ letsfg locations "Berlin"
 | `auth` | Connect at letsfg.co/connect (one tap, no card) and store the token — self-registers, PKCE + loopback redirect, opens a browser. `--no-browser` prints the URL | FREE |
 | `search` | Search flights between any two airports, prints `search_id` | FREE |
 | `locations` | Resolve city name to IATA codes | FREE |
-| `book` | Start a booking for an offer from your search (`--search-id` required). Fare held on your card, captured on a real PNR; poll `/api/agent-book/status` | No booking fee, no transaction fee |
+| `book` | Start a booking for an offer from your search (`--search-id` required). Fare held on your card, captured on a real PNR; poll `booking_status(booking_ref)` (CLI: `letsfg booking <booking_ref>`) | No booking fee, no transaction fee |
 | `me` | Show agent profile and usage stats | FREE |
 | `unlock` | **RETIRED 2026-09-08** — prints the replacement and exits non-zero. There is no unlock step | — |
 | `register` | **[Developer API only]** Register new Developer API key | FREE |
@@ -479,14 +474,14 @@ Every command supports `--json` for machine-readable output.
 
 | Variable | Description |
 |----------|-------------|
-| `LETSFG_BEARER_TOKEN` | PFS Bearer token (from the connect flow). Takes priority over `~/.letsfg/config.json`. |
+| `LETSFG_BEARER_TOKEN` | Token from `letsfg auth` (the connect flow). Takes priority over `~/.letsfg/config.json`. |
 | `LETSFG_API_KEY` | Developer API key (look-to-book search + booking) |
 | `LETSFG_BASE_URL` | API URL override (default: `https://letsfg.co`) |
 
 ## How It Works
 
 1. **Search** — Free. The server-side engine queries hundreds of airlines and returns real-time offers.
-2. **Book** — Call `POST /api/agent-book` with your Bearer token. The price shown is held on your connected card, a LetsFG booking agent buys the ticket from the seller, and the hold is captured only once a real airline PNR exists (4–11 minutes; poll `POST /api/agent-book/status`). A failed booking releases the hold. Ticket price only, no LetsFG fee, no unlock step.
+2. **Book** — `book()` / `letsfg book`. The price shown is held on your connected card, a LetsFG booking agent buys the ticket from the seller, and the hold is captured only once a real airline PNR exists (4–11 minutes; check it with `letsfg booking <booking_ref>`). A failed booking releases the hold. Ticket price only, no LetsFG fee, no unlock step.
 
 The Developer API is a separate product with the same booking model. Search there is
 **look-to-book**: 200 searches free after every booking you make, then blocks of 500 for $5.00
@@ -582,8 +577,8 @@ the booking's `terms`.
 
 ### What search costs
 
-Search is metered separately from booking, on **either** auth path (free PFS
-Bearer token or Developer API key — both count against the same agent):
+Search is metered separately from booking, on **either** auth path (`letsfg auth`
+or a Developer API key — both count against the same agent):
 **the first 1,000 `search_hotels` calls since your last hotel booking are
 free.** Past that, searches are billed in blocks of 1,000 for **$5**
 (~$0.005/search) from your prepaid balance — refused with a 402 if the

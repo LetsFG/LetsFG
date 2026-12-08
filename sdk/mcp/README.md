@@ -46,7 +46,7 @@ is asked for at the first booking (any card, or Revolut Pay / Google Pay), in a
 card details go to Revolut, never to LetsFG. The token searches, books once the
 card is added, and is carried on every tool call for you.
 
-**This package — the stdio server, runs on your machine:**
+**This package — the stdio server, runs on your machine.** Only for a client that cannot add a remote MCP server. Its tools are not the same as the hosted MCP's. Building an app or an agent: use the hosted MCP, guide in [docs/mcp.md](../../docs/mcp.md).
 
 ```bash
 npx letsfg-mcp
@@ -226,7 +226,7 @@ To avoid unexpected updates (2026.5.77 or later: earlier versions cannot book ho
 
 ### Booking Flow
 
-**PFS (token from the connect flow at letsfg.co/connect):**
+**Token from the connect flow (letsfg.co/connect):**
 
 ```
 connect (once)  →  search_flights  →  book_flight  →  get_flight_booking (poll)
@@ -241,7 +241,7 @@ No unlock step, no booking-link fallback, no separate LetsFG fee. Never call
 `book_flight` twice for the same trip while one is in progress — that would
 place a second hold.
 
-> The stdio server books through the same `/api/agent-book` hold + poll flow as the
+> The stdio server books with the same hold + poll flow as the
 > hosted MCP: `book_flight` returns a `booking_ref`, then `get_flight_booking`
 > reports the outcome. It takes **one passenger per call** and refuses more rather
 > than silently booking only the first. (Until 2026-09-02 this package had no
@@ -360,7 +360,7 @@ All search and booking run server-side at letsfg.co. No local browsers or scrape
 ## Sandbox / Test Mode
 
 Search costs nothing, so develop against real results. `book_flight` places a
-real hold on a real card; there is no test card on the PFS lane. The paid
+real hold on a real card; there is no test card on this lane. The paid
 Developer API has a keyless sandbox where booking works end to end with no money
 (same responses, states, questions and timings as production) — see
 [Booking in the sandbox](https://letsfg.co/developers/docs/api-sandbox#booking-in-the-sandbox).
@@ -408,7 +408,7 @@ side, not in your config.
 
 ### How do I get free search without a Developer API key?
 
-Connect LetsFG as an MCP server at `https://letsfg.co/mcp` and approve it; the consent step opens letsfg.co/connect: one tap, no card. The card is asked for at the first booking, in a 0.00 Revolut setup; nothing is charged to connect. The token you get works for `POST /api/search` and, once the card is added, `POST /api/agent-book`. Tokens from the old `letsfg auth` (Stripe) flow were revoked on 2026-09-02 — reconnect.
+Connect LetsFG as an MCP server at `https://letsfg.co/mcp` and approve it; the consent step opens letsfg.co/connect: one tap, no card. The card is asked for at the first booking, in a 0.00 Revolut setup; nothing is charged to connect. The token you get searches, and once the card is added it books.
 
 ### Can my agent actually book, or just search?
 
@@ -521,8 +521,8 @@ the booking's `terms`.
 
 ### What search costs
 
-Search is metered separately from booking, on **either** auth path (free PFS
-Bearer token or Developer API key — both count against the same agent):
+Search is metered separately from booking, on **either** auth path (`letsfg auth`
+or a Developer API key — both count against the same agent):
 **the first 1,000 `search_hotels` calls since your last hotel booking are
 free.** Past that, searches are billed in blocks of 1,000 for **$5**
 (~$0.005/search) from your prepaid balance — refused with a 402 if the

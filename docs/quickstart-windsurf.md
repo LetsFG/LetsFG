@@ -41,7 +41,7 @@ The card is asked for at your first booking: `book_flight` returns a link where 
 
 > Find flights from Paris to Barcelona for Easter.
 
-Search is free: 10 per 10 minutes, 30 per hour, 100 per day per account (per card once one is added).
+Search is free, within search credits per account that refill through the day (`get_search_allowance` shows what is left).
 
 ---
 

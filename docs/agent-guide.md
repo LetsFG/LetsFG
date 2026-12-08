@@ -57,7 +57,7 @@ User request → Agent parses intent → Resolve locations → Search (MCP, free
 
 3. **Book promptly.** On the MCP, offers expire ~15 minutes after search — book while it's still fresh, or search again. On the Developer API a search stays bookable for 6 hours, but fares move, so a stale offer is more likely to come back as a `price_change` question.
 
-4. **Handle price changes gracefully.** Search prices are real-time snapshots. On BOTH lanes the fare is only *held* on the card; the hold is captured once a real PNR exists and released if the booking fails, so a moved price never turns into a surprise charge. If the fare moves at checkout you get a `price_change` question to accept or decline — PFS reports it through `get_flight_booking`, the Developer API through `GET /flights/bookings/{id}` and `POST /flights/bookings/{id}/answer`. There is no unlock step on either lane any more.
+4. **Handle price changes gracefully.** Search prices are real-time snapshots. On BOTH lanes the fare is only *held* on the card; the hold is captured once a real PNR exists and released if the booking fails, so a moved price never turns into a surprise charge. If the fare moves at checkout you get a `price_change` question to accept or decline — the MCP reports it through `get_flight_booking`, the Developer API through `GET /flights/bookings/{id}` and `POST /flights/bookings/{id}/answer`. There is no unlock step on either lane any more.
 
 5. **Map passenger IDs correctly.** Search returns `passenger_ids` (e.g., `["pas_0", "pas_1"]`). When booking with multiple passengers, each passenger dict must include the correct `id` from this list. The first adult gets `pas_0`, second gets `pas_1`, etc.
 
@@ -74,10 +74,9 @@ User request → Agent parses intent → Resolve locations → Search (MCP, free
 ```python
 from letsfg import LetsFG, LetsFGError
 
-# Retry on expired offers. bt.book() dispatches to the PFS path
-# (POST /api/agent-book, starts the booking and returns a booking_ref) if a
-# Bearer token is set, otherwise to the Developer API (POST /flights/book,
-# returns a booking_id to poll) — same call either way, no unlock step.
+# Retry on expired offers. Signed in with `letsfg auth`, bt.book() starts the
+# booking and returns a booking_ref; with a Developer API key it returns a
+# booking_id to poll with bt.get_booking(). Same call either way, no unlock step.
 def resilient_book(bt, origin, dest, date, passenger, email, max_retries=2):
     for attempt in range(max_retries + 1):
         flights = bt.search(origin, dest, date)
@@ -98,9 +97,9 @@ def resilient_book(bt, origin, dest, date, passenger, email, max_retries=2):
                 continue
             raise
 
-# On the PFS path, result is the STARTED booking: {"booking_ref": "...",
+# Signed in with `letsfg auth`, result is the STARTED booking: {"booking_ref": "...",
 # "state": "booking_in_progress"}. The ticket takes 4-11 minutes. Poll
-# POST /api/agent-book/status {"booking_ref": ...} every 20-30 s until state is
+# letsfg.local.booking_status(booking_ref) every 20-30 s until state is
 # "completed" (pnr + charged_amount), "failed" (hold released, nothing charged)
 # or "needs_attention" (a human at LetsFG is on it - do NOT book again).
 # Never start a second booking for the same trip while one is in progress.

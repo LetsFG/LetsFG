@@ -18,7 +18,7 @@ Real, bookable hotel inventory through LetsFG. Booking works like a flight: the 
 
 ## Read this before your first call
 
-**The same card authorises flights and hotels.** The PFS Bearer token (from
+**The same card authorises flights and hotels.** The token from `letsfg auth` (from
 connecting the MCP server — consent is one tap and asks for no card; the card is added at
 <https://letsfg.co/connect> when it is first needed) is
 accepted by the hotel endpoints, and so is a **Developer API key** (`X-API-Key`). Use whichever

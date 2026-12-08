@@ -1,6 +1,6 @@
 # Developers: MCP, SDK, CLI and the Developer API
 
-Everything technical that used to live in the [README](../README.md). If you just want to book a trip from
+Everything technical that used to live in the [README](https://github.com/LetsFG/LetsFG#readme). If you just want to book a trip from
 Claude, [add LetsFG to Claude](https://claude.ai/directory/letsfg) instead.
 
 **Book with the traveller's real details.** Airlines send the e-ticket to the e-mail you give and check the
@@ -30,7 +30,7 @@ The CLI and the Python / JS SDKs use the same OAuth connection (`letsfg auth`) f
 
 **MCP / CLI / SDK = real booking, the price shown is the total you pay.** Connect once (one tap, no card) and searching is free. The card is asked for at the first booking, in a 0.00 Revolut setup (nothing is charged). No credits, no unlock step. Booking works exactly like the website checkout: `book_flight` e-mails the traveller an Approve button, then **holds** the price shown on their card, a LetsFG booking agent buys the ticket from the seller, and the hold is captured only once a real airline PNR exists. If the booking fails the hold is released and nothing is charged. The price shown is the total you pay.
 
-**Hotels = the price on the offer, held then captured, on every path.** Booking holds the full price on your card, LetsFG books and pays the hotel, and the hold is captured only once the hotel confirms; a failed booking releases it. There is no deposit and no pay link. Every rate type is sold, and each offer says whether it is refundable and until when. See [Hotels](#-hotels--new-and-live) below.
+**Hotels = the price on the offer, held then captured, on every path.** Booking holds the full price on your card, LetsFG books and pays the hotel, and the hold is captured only once the hotel confirms; a failed booking releases it. There is no deposit and no pay link. Every rate type is sold, and each offer says whether it is refundable and until when. See [Hotels](#hotels-new-and-live) below.
 
 **Developer API = business use, look-to-book.** [letsfg.co/developers](https://letsfg.co/developers) books flights itself — `POST /flights/book` holds the fare on your connected Revolut method and a LetsFG booking agent buys the ticket, exactly like the other paths. Search is **not** priced per call: you get **200 free searches after every booking you make**, and booking resets the counter. Past that, blocks of 500 for $5.00 ($0.01 each). The amount the search returned is the amount charged. Minimum top-up: $5.
 
@@ -426,7 +426,7 @@ Then add **LetsFG Flights** to a bar section in the Omarchy bar settings. The
 panel reads your LetsFG token from `~/.letsfg/config.json` (what `letsfg auth`
 writes) and renews it itself, or connects from the panel via
 letsfg.co/connect — one tap, no card. See
-[OMARCHY-PLUGIN.md](../OMARCHY-PLUGIN.md).
+[OMARCHY-PLUGIN.md](https://github.com/LetsFG/LetsFG/blob/main/OMARCHY-PLUGIN.md).
 
 **Remove**
 
@@ -442,7 +442,7 @@ and can revoke, it never asks for card details, and it never starts a search on
 its own — no background poll, no price watch, no refresh timer. Every host it
 can contact, every file it reads or writes, and the anonymous installation id
 it sends so we can tell whether anyone is using it, are documented in full in
-**[OMARCHY-PLUGIN.md](../OMARCHY-PLUGIN.md)**.
+**[OMARCHY-PLUGIN.md](https://github.com/LetsFG/LetsFG/blob/main/OMARCHY-PLUGIN.md)**.
 
 Requires the Omarchy Quattro shell. MIT, like the rest of this repo. Not
 affiliated with, sponsored by, or endorsed by Omarchy or 37signals.
@@ -459,7 +459,7 @@ affiliated with, sponsored by, or endorsed by Omarchy or 37signals.
 | **JS/TS SDK** | `npm install -g letsfg` | SDK + CLI + open-source ranking engine |
 | **Agent Skill** | `npx skills add LetsFG/LetsFG` | Install flight search skill for any AI agent ([skills.sh](https://skills.sh)) |
 | **Smithery** | [smithery.ai/servers/letsfg](https://smithery.ai/servers/letsfg) | One-click MCP install |
-| **Omarchy plugin** | `omarchy plugin add https://github.com/LetsFG/LetsFG.git --enable` | Flight search in the Omarchy bar ([details](../OMARCHY-PLUGIN.md)) |
+| **Omarchy plugin** | `omarchy plugin add https://github.com/LetsFG/LetsFG.git --enable` | Flight search in the Omarchy bar ([details](https://github.com/LetsFG/LetsFG/blob/main/OMARCHY-PLUGIN.md)) |
 
 ---
 
@@ -490,12 +490,12 @@ Connect the MCP (once, one tap at letsfg.co/connect) → token → Search (free)
 ```
 
 1. **Auth** — add `https://letsfg.co/mcp` as an MCP server and approve it. The OAuth consent step opens letsfg.co/connect: one tap, no card. The card is asked for at the first booking, in a 0.00 Revolut setup. Nothing is charged to connect. The SDKs read that token from `LETSFG_BEARER_TOKEN` or `~/.letsfg/config.json`.
-2. **Search** — `letsfg search LHR BCN 2026-06-15` calls `POST https://letsfg.co/api/search`, polls until done (8–10 s to first results), and applies the open-source ranking algorithm locally.
-3. **Book** — `POST /api/agent-book` holds the price shown on the card and starts a LetsFG booking agent; `POST /api/agent-book/status` reports `completed` with the PNR (4–11 minutes), or `failed` with the hold released. 
+2. **Search** — `letsfg search LHR BCN 2026-06-15` runs the search on our servers, polls until done (8–10 s to first results), and applies the open-source ranking algorithm locally.
+3. **Book** — `letsfg book` holds the price shown on the card and starts a LetsFG booking agent; `letsfg booking <booking_ref>` reports `completed` with the PNR (4–11 minutes), or `failed` with the hold released.
 
 ### Polling: `completed` is not the end
 
-A search returns in 8–10 s to first results. Poll `GET /api/results/<search_id>`
+A search returns in 8–10 s to first results. Poll the results
 **immediately** and then every 2 s — a loop that sleeps first puts a
 floor under a search that is already faster than the sleep.
 
@@ -551,24 +551,18 @@ Search a city code and LetsFG automatically searches all airports in that city. 
 
 ## Architecture
 
-**CLI / SDK**
+**MCP / CLI / SDK**
 ```
-CLI / SDK
-        │  Connected at letsfg.co/connect (one tap) -> Bearer token
-        ▼
-POST letsfg.co/api/search  (bot-protected, token required)
+Chat app / agent / your app              CLI / SDK
+        │  OAuth token per user                 │  `letsfg auth` (same LetsFG account)
+        ▼                                       │
+https://letsfg.co/mcp                           │
+        │                                       │
+        ▼                                       ▼
+letsfg.co server-side search engine  →  ranked offers (the SDK ranks locally, sdk/js/src/ranking.ts)
         │
         ▼
-letsfg.co server-side search engine
-        │
-        ▼
-GET /api/results/<search_id>  (poll every 2 s; keep going while split_ticket_pending)
-        │
-        ▼
-Ranking applied locally (sdk/js/src/ranking.ts, open-source)
-        │
-        ▼
-Results + booking via POST /api/agent-book (hold on card -> LetsFG agent -> PNR)
+booking  (hold on card → LetsFG books → captured on confirmation; over the MCP the traveller approves first)
 ```
 
 **Developer API**

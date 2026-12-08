@@ -5,13 +5,6 @@ description: "LetsFG — Agent-native flight and hotel search and booking API. E
 
 # SKILL.md — LetsFG Capabilities
 
-> **MPP:** a card-free *enrolment* lane for agents holding a Tempo wallet is
-> offered only when the `402` from `POST /api/agent-access/request` carries an
-> `mpp` object. It costs **$0.01 once**, as verification only. Search stays free
-> and booking costs the price on the offer. Earlier revisions of this page
-> described an MPP charge at *unlock* time; that never shipped. See
-> <https://letsfg.co/for-agents>.
-
 > ### ⚠️ Agents: do not create a Developer API account
 >
 > Do **NOT** call `/developers/api/v1/agents/register` or
@@ -48,7 +41,7 @@ description: "LetsFG — Agent-native flight and hotel search and booking API. E
 
 ### search_flights
 Search every airline in the world AND the major booking sites (Google Flights, Skyscanner, Kiwi, Kayak, Momondo) in one call. Returns real-time prices plus per-flight reliability history.
-- **Cost:** FREE (10 per 10 min, 30/hour, 100/day)
+- **Cost:** FREE, within search credits per account that refill through the day
 - **Input:** origin (IATA), destination (IATA), date_from, optional: date_to, return_from, return_to, adults, children, infants, cabin_class (M/W/C/F), max_stopovers, currency, sort, limit
 - **Output:** List of flight offers with price, airlines, times, segments, conditions, passenger_ids
 - **Note:** On the MCP, call `book_flight` directly — no unlock step — then poll `get_flight_booking`. The Developer API has no unlock step either: book with `POST /flights/book` and poll `GET /flights/bookings/{id}`.
@@ -217,14 +210,9 @@ Get a token — the one way in:
 3. Over the MCP the OAuth token is carried for you; over raw HTTP send it as
    `Authorization: Bearer <token>`.
 
-`POST /api/agent-access/request` answers `402` with these steps as JSON
-(`add_card_url`, `how`). The Stripe enrolment lanes (`setup_url`, `setup_intent`,
-`card_token`) were retired on 2026-09-02 and every token they issued was revoked
-(`401 TOKEN_REVOKED`; `/api/agent-access/verify` answers `410` for a Stripe
-credential) — reconnect at letsfg.co/connect. `letsfg auth` (npm or PyPI) now
-drives that connect flow from the terminal and stores the token; the CLI and
-SDKs otherwise read it from `LETSFG_BEARER_TOKEN`. One card = one account; quotas are per account, and per card once one is added. Full flow:
-<https://letsfg.co/for-agents>.
+`letsfg auth` (npm or PyPI) drives that connect flow from the terminal and stores
+the token; the CLI and SDKs otherwise read it from `LETSFG_BEARER_TOKEN`. Building
+your own app or agent: [docs/mcp.md](docs/mcp.md).
 
 **Developer API (business / high-volume):** every endpoint except `register`
 requires an `X-API-Key` header.
@@ -288,7 +276,7 @@ letsfg search GDN BER 2026-05-10 --adults 2 --children 1
 letsfg locations "New York"
 
 # Book — price shown on the offer, no unlock step. Holds the fare on the connected
-# card and prints a booking_ref; poll POST /api/agent-book/status every 20–30 s
+# card and prints a booking_ref; poll `booking_status(booking_ref)` (CLI: `letsfg booking <booking_ref>`) every 20–30 s
 letsfg book ws_off_xxx --search-id ws_xxx \
   --passenger '{"given_name":"John","family_name":"Doe","born_on":"1990-01-15","gender":"m","nationality":"GB","phone_number":"+447123456789","phone_country":"GB","address_line1":"1 High St","address_city":"London","address_postal":"N1 9GU","address_country":"GB"}' \
   --email john.doe@example.com
@@ -332,7 +320,7 @@ if "missing_fields" in result:
     print("Nothing charged — ask for:", result["missing_fields"])
 else:
     print("Started:", result["booking_ref"], result["held"])
-    # poll POST /api/agent-book/status {"booking_ref": ...} every 20–30 s
+    # poll `booking_status(booking_ref)` (CLI: `letsfg booking <booking_ref>`) every 20–30 s
     # until state is completed (pnr) | failed (hold released) | needs_attention
 ```
 
@@ -380,7 +368,7 @@ The local server also accepts `LETSFG_API_KEY` instead, for the Developer API.
 |------|-------------|------|
 | `search_flights` | Search every airline in the world via server-side engine | FREE |
 | `resolve_location` | City name → IATA code | FREE |
-| `book_flight` | Start a booking. MCP: the traveller approves by e-mail, then the fare is held on their card; returns `booking_ref`. Developer API key: the same call, no unlock step | Price shown on the offer, no separate LetsFG fee (PFS) |
+| `book_flight` | Start a booking. MCP: the traveller approves by e-mail, then the fare is held on their card; returns `booking_ref`. Developer API key: the same call, no unlock step | Price shown on the offer, no separate LetsFG fee |
 | `get_flight_booking` | Poll a booking every 20–30 s: `awaiting_approval` → `booking_in_progress` → `completed` (PNR) / `failed` (hold released) / `needs_attention` | FREE |
 | `unlock_flight_offer` | **RETIRED 2026-09-08** — answers `410 Gone`. Call `book_flight` directly | — |
 | `connect_payment` | **[Developer API only]** Mint a one-time link to connect a card to the paid account (nothing charged). MCP agents connect at letsfg.co/connect instead | FREE |
@@ -507,7 +495,7 @@ def search_with_retry(bt, origin, dest, date, max_retries=3):
 - Typically cheaper than booking through a single OTA, because it compares airlines and the major booking sites in one pass
 - Real airline PNR codes and hotel confirmations
 - E-tickets sent directly to passenger email
-- Search is free (10 per 10 min, 30/hour, 100/day)
+- Search is free, within search credits per account that refill through the day
 - MCP: book directly, no unlock step — once the traveller approves by e-mail, the fare is held on the connected card, a LetsFG booking agent buys the ticket, captured only once a real PNR exists; failed booking = hold released, nothing charged
 - Developer API: `POST /flights/book` — the same hold-then-capture flow, then poll `GET /flights/bookings/{id}`. Search there is look-to-book (200 free after every booking) and there is no booking or transaction fee
 - API designed for machines, not browsers

@@ -23,7 +23,10 @@
 |--------|-----------------|------------|
 | `400` | Malformed request body or unsupported payment payload | Validate the request body and retry only after fixing it |
 | `401` | Missing or invalid `X-API-Key` | Register again or rotate to a fresh key |
-| `402` | `payment_method_required` — no Revolut method connected | `POST /agents/connect-payment`, open the `connect_url` |
+| `402` | `payment_method_required` — no set-up chosen and no card saved | `POST /agents/payment-setup`, or `POST /agents/connect-payment` and open the `connect_url` |
+| `402` | `balance_short` | The balance cannot cover it; top up by `short_by_cents` or more (`top_up_url`), then book again. Nothing was taken. |
+| `402` | `approval_needed` | The bank wants the card holder for this payment; open `approve_url` |
+| `402` | `payment_setup_needed` | Choose how bookings are paid on the portal (`portal_url`) |
 | `402` | `search_allowance_exhausted` — the look-to-book allowance is used up | Book a flight (resets it to 200) or top up to buy a block of 500 |
 | `402` | `payment_declined` on a booking — the bank refused the hold | Read `decline_reason`; nothing was charged |
 | `410` | A Stripe-era route (`setup-payment`, `hosted-checkout`, `billing-portal`, `bookings/unlock`, `bookings/book`) | The body names the replacement path |

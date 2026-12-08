@@ -200,8 +200,7 @@ combination. Those offers carry `split_ticket: "true"` and
 `combo_type: "virtual_interlining"` alongside `self_transfer: "unprotected"`.
 
 > **Lane note.** The split-ticket builder runs on the agent search lane
-> (`POST https://letsfg.co/api/search` — the CLI, the Python and JS SDKs and
-> the MCP server). This Developer API is served by a different backend, and
+> (the MCP and the CLI / SDKs signed in with `letsfg auth`). This Developer API is served by a different backend, and
 > split offers are not part of its documented contract. Treat `split_ticket`
 > as a field to *honour if present*, not one to expect. `self_transfer` is
 > returned by this API and should always be checked.
@@ -390,7 +389,7 @@ See [Async Search and Polling](api-polling.md) for the full guide and code examp
 **Poll immediately, then every 2 s.** A loop that sleeps before its first poll
 puts a floor under a search that now returns in 8–10 s to first results.
 
-On the agent lane (`letsfg.co/api/search`) a result can keep growing after it
+On the agent lane (the MCP) a result can keep growing after it
 first reports `completed`, and the response carries `split_ticket_pending` /
 `gf_enrich_pending` to say so — see the
 [agent guide](agent-guide.md). Those flags are not part of this API's contract;

@@ -12,11 +12,14 @@ LetsFG fee, and no seller redirect — LetsFG buys the ticket for you.
 
 ## How the money moves
 
-1. `POST /flights/book` **holds** the fare on your connected Revolut method. It
-   is not taken.
+1. `POST /flights/book` **holds** the fare: on your card, or reserved from your
+   balance, by the set-up you chose ([Choose how bookings are paid](api-onboarding.md#2b-choose-how-bookings-are-paid)).
+   It is not taken. With `approve_card` the answer is `202` with
+   `state: awaiting_your_approval` and an `approve_url`; the booking
+   starts once the card holder approves it with their bank.
 2. A LetsFG booking agent buys the ticket from the seller.
 3. The hold is **captured only once a real airline PNR exists**.
-4. If the booking fails, the hold is released and nothing is charged.
+4. If the booking fails, the hold is released (or the money goes back to the balance) and nothing is charged.
 
 That ordering is the whole safety property: a price that moves, a seller that
 fails, a form that rejects a passenger — none of them can turn into a charge for
@@ -298,7 +301,10 @@ branch on.
 | `422` | (schema) | No passengers, more than 9, or a field of the wrong type |
 | `400` | `currency_unsupported` | No exchange rate for the offer's currency right now; search again in USD, EUR or GBP. (BRL, CNY and other currencies cards cannot be charged in are held as the same price in USD, not refused.) |
 | `400` | `offer_not_bookable` | Pick another offer |
-| `402` | `payment_method_required` | `POST /agents/connect-payment`, open the link |
+| `402` | `payment_method_required` | `POST /agents/payment-setup`, or `POST /agents/connect-payment` and open the link |
+| `402` | `balance_short` | The balance cannot cover it; top up by `short_by_cents` or more (`top_up_url`), then book again. Nothing was taken. |
+| `402` | `approval_needed` | The bank wants the card holder for this payment; open `approve_url` |
+| `402` | `payment_setup_needed` | Choose how bookings are paid on the portal (`portal_url`) |
 | `402` | `payment_declined` | Read `decline_reason`; the traveller's bank refused the hold |
 | `404` | `search_not_found` / `offer_not_found` | The search aged out (6h) — search again |
 | `409` | `package_blocked` | A passenger on this booking already has a stay with LetsFG from the last 24h. The check is per traveller, never per API key. See [One service per traveller](#one-service-per-traveller-flights-and-stays-24-hours-apart) |

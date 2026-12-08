@@ -97,15 +97,6 @@ Minimum top-up: $5. Register at [letsfg.co/developers](https://letsfg.co/develop
 
 The price on the offer is everything you pay; nothing separate is charged on this path.
 
-> **Note on MPP / crypto payments.** Earlier versions of this document said the
-> unlock endpoint issues an MPP (Machine Payments Protocol) `402` challenge that
-> agents can settle in USDC.e on Tempo without a card. That is **not enabled in
-> production** for the Developer API's unlock step — the server-side support
-> exists but is unconfigured there, so no MPP challenge is ever issued from it.
-> For PFS auth, MPP is offered only when the `402` from
-> `/api/agent-access/request` carries an `mpp` object — see the auth section
-> below. The unlock endpoint itself was retired on 2026-09-08 and answers `410 Gone`.
-
 ## How It Works
 
 Over the MCP (`https://letsfg.co/mcp`, JSON-RPC `tools/call` with the user's OAuth token):
@@ -127,9 +118,9 @@ Full guide: **[docs/mcp.md](docs/mcp.md)**.
 pip install -U letsfg   # 2026.5.101 or later books hotels
 ```
 
-This gives you the `letsfg` CLI command. It reads the PFS token from
+This gives you the `letsfg` CLI command. It reads the token from
 `LETSFG_BEARER_TOKEN` (or `~/.letsfg/config.json`). Get the token by connecting
-through the hosted MCP — see [PFS auth](#auth)
+through the hosted MCP — see [Auth](#auth)
 below. `letsfg auth` runs that same connect flow from the terminal and stores
 the token for you.
 
@@ -176,7 +167,7 @@ letsfg search GDN BER 2026-03-03 --json
 | `--departure-to` | | _(none)_ | Latest departure time `HH:MM` (e.g. `14:00`) |
 | `--json` | `-j` | | JSON output for machine consumption |
 
-### Python SDK (PFS — free, recommended)
+### Python SDK (signed in with `letsfg auth` — free, recommended)
 ```python
 from letsfg.local import search_local, book_offer
 import asyncio
@@ -197,7 +188,7 @@ npm install -g letsfg@latest   # 2026.5.74 or later books hotels
 ```typescript
 import { LetsFG } from 'letsfg';
 
-// PFS (free) — the Bearer token from the connect flow
+// Signed in with `letsfg auth` (free) — the token from the connect flow
 const bt = new LetsFG({ bearerToken: 'eyJ...' });
 const flights = await bt.search('LHR', 'JFK', '2026-04-15');
 console.log(`${flights.total_results} offers, search_id: ${flights.search_id}`);
@@ -282,7 +273,7 @@ local server can set `LETSFG_API_KEY` instead of `LETSFG_BEARER_TOKEN` —
 ## Developer API Authentication (paid, only if you need it)
 
 Everything in this section is for the separate, prepaid Developer API. If you
-just want to search and book, skip to [PFS auth](#auth) below — you don't need any of this.
+just want to search and book, skip to [Auth](#auth) below — you don't need any of this.
 
 Every authenticated Developer API request requires the `X-API-Key` header.
 
@@ -436,9 +427,9 @@ The SDK raises specific exceptions for each failure mode. All errors include mac
 | `MISSING_PARAMETER` | validation | 422 | Required field missing |
 | `INVALID_PARAMETER` | validation | 422 | Field value out of range or wrong type |
 | `AUTH_INVALID` | business | 401 | Bearer token / API key missing or invalid |
-| `PAYMENT_REQUIRED` | business | 402 | No card on file. PFS: response includes `add_card_url` (https://letsfg.co/connect) — connect the card there. Developer API: `letsfg connect-payment`, then open the printed link. |
+| `PAYMENT_REQUIRED` | business | 402 | No card on file. MCP / `letsfg auth`: response includes `add_card_url` (https://letsfg.co/connect) — connect the card there. Developer API: `letsfg connect-payment`, then open the printed link. |
 | `OFFER_NOT_FOUND` | business | 404 | Offer expired (~15 min after search) or unknown `offer_id`/`search_id` — search again |
-| `PAYMENT_DECLINED` | business | 402 | Card refused. PFS: nothing charged, `add_card_url` points at letsfg.co/connect. Developer API: the bank refused the hold; read `decline_reason` — nothing was charged |
+| `PAYMENT_DECLINED` | business | 402 | Card refused. MCP / `letsfg auth`: nothing charged, `add_card_url` points at letsfg.co/connect. Developer API: the bank refused the hold; read `decline_reason` — nothing was charged |
 | `FARE_CHANGED` | business | 409 | The fare moved at checkout — answer the `price_change` question to accept or decline it |
 
 ### Using Error Codes in Agent Logic
@@ -458,7 +449,7 @@ try:
     if "missing_fields" in booked:
         print("Ask for:", booked["missing_fields"])  # nothing charged
     else:
-        print("Started, poll /api/agent-book/status with:", booked["booking_ref"])
+        print("Started, poll `booking_status(booking_ref)` (CLI: `letsfg booking <booking_ref>`) with:", booked["booking_ref"])
 except BearerTokenError as e:
     print("Re-connect at https://letsfg.co/connect:", e)
 ```
@@ -486,7 +477,7 @@ This section documents the safety guarantees that make LetsFG safe for autonomou
 | `search_flights` | None (read-only) | Free | Yes | Yes |
 | `resolve_location` | None (read-only) | Free | Yes | Yes |
 | `get_agent_profile` | None (read-only) | Free | Yes | Yes |
-| `book_offer` (PFS) | Holds the fare and starts a real booking | Price shown on the offer | **No** — a second call places a second hold | **No** — poll `/api/agent-book/status` instead |
+| `book_offer` (CLI/SDK) | Holds the fare and starts a real booking | Price shown on the offer | **No** — a second call places a second hold | **No** — poll `booking_status(booking_ref)` (CLI: `letsfg booking <booking_ref>`) instead |
 | `connect_payment` (Developer API) | Mints a link for connecting a payment method | Free | Yes | Yes (last write wins) |
 | `unlock` | **RETIRED 2026-09-08** — answers `410 Gone`, there is no unlock step and no fee | — | — | — |
 
@@ -501,7 +492,7 @@ LLMs and MCP clients (Claude, Cursor) may retry tool calls on timeout or error. 
 if not cached_result:
     cached_result = asyncio.run(book_offer(search_id=sid, offer_id=oid, passenger=p, contact_email=email))
 
-# then poll POST /api/agent-book/status with cached_result["booking_ref"] —
+# then poll booking_status(cached_result["booking_ref"]) —
 # never call book_offer again for the same trip while one is in progress
 ```
 
@@ -514,7 +505,7 @@ search_flights (free, read-only)
     ↓
 book_offer (price shown on the offer — fare held on the connected card, no separate LetsFG fee)
     ↓
-poll /api/agent-book/status every 20–30 s (4–11 minutes)
+poll `booking_status(booking_ref)` (CLI: `letsfg booking <booking_ref>`) every 20–30 s (4–11 minutes)
     ↓
   completed (PNR) | failed (hold released, nothing charged) | needs_attention
 ```
@@ -559,7 +550,7 @@ def search_and_book(origin_iata, dest_iata, date, passenger, contact_email):
         print("Nothing charged. Ask the traveller for:", booked["missing_fields"])
         return None
     print(f"Started: booking_ref {booked['booking_ref']}, held {booked['held']}")
-    return booked  # poll POST /api/agent-book/status until completed / failed / needs_attention
+    return booked  # poll `booking_status(booking_ref)` (CLI: `letsfg booking <booking_ref>`) until completed / failed / needs_attention
 
 # Example
 search_and_book(
@@ -615,7 +606,7 @@ if candidates:
 
 | Action | Cost | Notes |
 |--------|------|-------|
-| Search | FREE | 10 per 10 min, 30/hour, 100/day per account (Bearer / MCP) |
+| Search | FREE | Within search credits per account that refill through the day (`get_search_allowance` shows what is left) |
 | Resolve location | FREE | Unlimited |
 | View offer details | FREE | Price, airline, duration, conditions — all in search |
 | Auth | FREE | One tap at letsfg.co/connect, no card (the card is saved at the first booking, 0.00 Revolut setup): no charge, no hold. The MPP lane, when offered, costs $0.01 once as verification. |
@@ -624,14 +615,14 @@ if candidates:
 
 ## Rate Limits and Timeouts
 
-Search is free: 10 per 10 min, 30/hour, 100/day per account.
+Search is free, within search credits per account that refill over the day.
 
 | Endpoint | Rate Limit | Typical Latency | Notes |
 |----------|-----------|-----------------|-------|
-| Search (PFS / Dev API full) | 60 req/min per agent | 8–10 s to first results | Async: POST returns `search_id` instantly, poll `/results/<id>` every 2 s; keep polling while `split_ticket_pending` is true |
+| Search (CLI/SDK / Dev API full) | 60 req/min per agent | 8–10 s to first results | Async: POST returns `search_id` instantly, poll `/results/<id>` every 2 s; keep polling while `split_ticket_pending` is true |
 | Search (Dev API discover) | 60 req/min per agent | 2–5 s | Synchronous, up to 20 destinations |
 | Resolve location | 120 req/min per agent | <1 s | |
-| Book (PFS) | 20 req/min per agent | up to 60 s | |
+| Book (CLI/SDK) | 20 req/min per agent | up to 60 s | |
 
 **Rate limit handling:**
 
@@ -671,7 +662,7 @@ User request → Parse intent → Resolve locations → Search (free)
 2. **Search liberally.** It's free. Search multiple dates, cabin classes, and airport combinations.
 3. **Filter before booking.** Apply all preferences (airline, stops, duration, conditions) on free search results, then book the winner.
 4. **Book promptly.** Offers expire ~15 minutes after search — book while it's still fresh, or search again.
-5. **Poll, don't re-book.** `book` returns a `booking_ref` in seconds; the booking takes 4–11 minutes. Poll `/api/agent-book/status` every 20–30 s. `failed` means the hold was released and nothing was charged; `needs_attention` means a human at LetsFG is on it — do not book again.
+5. **Poll, don't re-book.** `book` returns a `booking_ref` in seconds; the booking takes 4–11 minutes. Poll `booking_status(booking_ref)` (CLI: `letsfg booking <booking_ref>`) every 20–30 s. `failed` means the hold was released and nothing was charged; `needs_attention` means a human at LetsFG is on it — do not book again.
 6. **Don't double-book.** Cache the `booking_ref` of a `book` call and reuse it. A second call places a second hold.
 
 ### Retry Logic for Expired Offers
@@ -866,7 +857,7 @@ class FlightAgent:
                     search_id=result["search_id"], offer_id=best_offer["id"],
                     passenger=passenger, contact_email=contact_email,
                 ))
-                return booked  # {"booking_ref": ..., "state": "booking_in_progress", "held": {...}} — poll /api/agent-book/status
+                return booked  # {"booking_ref": ..., "state": "booking_in_progress", "held": {...}} — poll `booking_status(booking_ref)` (CLI: `letsfg booking <booking_ref>`)
             except BearerTokenError:
                 raise  # can't retry — reconnect at https://letsfg.co/connect
 
@@ -882,7 +873,7 @@ result = agent.search_and_book(
     },
 )
 if result and "booking_ref" in result:
-    print("Started — poll /api/agent-book/status with", result["booking_ref"])
+    print("Started — poll `booking_status(booking_ref)` (CLI: `letsfg booking <booking_ref>`) with", result["booking_ref"])
 elif result:
     print("Ask the traveller for:", result.get("missing_fields"))
 ```

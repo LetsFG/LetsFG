@@ -14,21 +14,20 @@
 > See <https://letsfg.co/for-agents>.
 
 <div class="docs-callout">
-  <strong>Pick the correct path first.</strong> Use Option A (free Bearer token) if you want search and booking with no billing account. Use Option B (Developer API) if you want managed billing or account-level controls. Hotels work on either.
+  <strong>Pick the correct path first.</strong> Option A is the MCP: agents, chat apps and apps with their own users, free search, flights and hotels. Option B is the Developer API, a separate product for high-volume companies that want API keys and look-to-book billing.
 </div>
 
 ## Choose the right mode
 
 | Mode | Best for | Setup | Search cost | Booking |
 |------|----------|-------|-------------|---------|
-| MCP / SDK (token from the connect flow) | Agents, assistants, zero-cost search and booking | Connect the MCP at `letsfg.co/mcp` (one tap, no card); the card is added at the first booking | Free | `book_flight` / `book_hotel` over the MCP — the traveller approves by e-mail, the fare is held on the card and captured against a real PNR |
-| Public Developer API | Managed cloud search, products, teams, hotels | Register, then connect a Revolut method (nothing charged) | Look-to-book: 200 free after every booking, then $5.00 per 500 | `POST /flights/book` — fare held on the connected method, captured against a real PNR. No booking fee, no transaction fee |
-| Hotels | Booking a room, not a flight | Either credential + a connected card | 1,000 searches free after every hotel booking | Price held on the connected method, captured once the hotel confirms |
+| **MCP** (`letsfg.co/mcp`, OAuth) | Agents, chat apps, apps with their own users. Flights and hotels | Connect and approve (one tap, no card); the card is added at the first booking | Free | `book_flight` / `book_hotel` over the MCP — the traveller approves by e-mail, the fare is held on the card and captured against a real PNR |
+| **Developer API** (`X-API-Key`) | High-volume companies. Flights and hotels | Register, then choose how bookings are paid | Flights look-to-book: 200 free after every booking, then $5.00 per 500. Hotels: 1,000 free after every hotel booking | `POST /flights/book` — fare held on the connected method, captured against a real PNR. No booking fee, no transaction fee |
 
-**Hotels work on the same connection.** Over the MCP: `search_hotels`, `get_hotel_results`, `book_hotel`.
+**Hotels are on the same connection as flights.** Over the MCP: `search_hotels`, `get_hotel_results`, `book_hotel`.
 Searching needs no card; booking asks for one, as a flight booking does. See [MCP](mcp.md#hotels).
 
-## Option A: Free search and booking with the token from the connect flow
+## Option A: the MCP
 
 All search runs server-side at letsfg.co. No local browsers or Playwright required.
 
@@ -36,9 +35,9 @@ All search runs server-side at letsfg.co. No local browsers or Playwright requir
 
 Connect LetsFG as an MCP server at `https://letsfg.co/mcp` and approve the connection. The consent step opens <https://letsfg.co/connect>: one tap, no card. The card is asked for at your first booking, in a 0.00 Revolut setup — any card, or Revolut Pay / Google Pay; no Revolut account needed, and the card details go to Revolut, never to LetsFG. Nothing is charged until you book, and even then the money is held, not taken, until the airline confirms.
 
-That works in claude.ai and Claude Desktop (LetsFG is in Claude's connector directory: add it at [claude.ai/directory/letsfg](https://claude.ai/directory/letsfg), no URL to paste; once added it works in the Claude phone app too), Claude Code (`claude mcp add --transport http letsfg https://letsfg.co/mcp`), ChatGPT (added at chatgpt.com in a browser — Plugins → Add → Add custom MCP server, authentication OAuth; the ChatGPT phone app has no way to add one, but once added it works there too), Cursor, Windsurf — anything that speaks remote MCP with OAuth. Over the MCP the token is carried for you. Over raw HTTP send it as `Authorization: Bearer <token>`.
+That works in claude.ai and Claude Desktop (LetsFG is in Claude's connector directory: add it at [claude.ai/directory/letsfg](https://claude.ai/directory/letsfg), no URL to paste; once added it works in the Claude phone app too), Claude Code (`claude mcp add --transport http letsfg https://letsfg.co/mcp`), ChatGPT (added at chatgpt.com in a browser — Plugins → Add → Add custom MCP server, authentication OAuth; the ChatGPT phone app has no way to add one, but once added it works there too), Cursor, Windsurf — anything that speaks remote MCP with OAuth. In a chat app the token is carried for you. Building your own app or agent: [MCP: connect an app or agent](mcp.md).
 
-> Prefer the terminal? **`letsfg auth`** (npm or PyPI) runs the same connect flow: it registers itself as an OAuth client, opens the connect screen for a person to approve, and writes the token to `~/.letsfg/config.json`. `--no-browser` prints the URL instead. The SDK and CLI otherwise read the token from `LETSFG_BEARER_TOKEN` or `~/.letsfg/config.json`. The old Stripe card setup was retired on 2026-09-02 together with every token it issued.
+> Prefer the terminal? **`letsfg auth`** (npm or PyPI) runs the same connect flow: it registers itself as an OAuth client, opens the connect screen for a person to approve, and writes the token to `~/.letsfg/config.json`. `--no-browser` prints the URL instead. The SDK and CLI otherwise read the token from `LETSFG_BEARER_TOKEN` or `~/.letsfg/config.json`.
 
 ### 2. Search
 
@@ -61,7 +60,7 @@ for offer in result.offers[:5]:
     print(f"{offer.airlines[0]}: {offer.currency} {offer.price}")
 ```
 
-Search is free: 10 per 10 minutes, 30 per hour, 100 per day per account (per card once one is added). Polling results never counts.
+Search is free, within search credits per account that refill through the day (`get_search_allowance` shows what is left). Polling results never counts.
 
 ### 3. Book
 
@@ -75,7 +74,7 @@ Full contract: [MCP: connect an app or agent](mcp.md).
 
 ---
 
-## Option B: Public developer API
+## Option B: the Developer API (separate product)
 
 Use this path if you want account-managed cloud search through the website-owned developer API.
 
@@ -89,7 +88,11 @@ curl -X POST https://letsfg.co/developers/api/v1/agents/register \
 
 Expected response fields include `agent_id`, `api_key`, `tier` and `payment_ready` (false until a Revolut method is connected).
 
-### 2. Connect a Revolut payment method
+### 2. Choose how bookings are paid
+
+A card that approves by itself (`auto_card`), approving each booking with your bank (`approve_card`), or a
+prepaid balance (`balance`): `POST /agents/payment-setup`. See
+[Choose how bookings are paid](api-onboarding.md#2b-choose-how-bookings-are-paid). To save a card:
 
 ```bash
 curl -X POST https://letsfg.co/developers/api/v1/agents/connect-payment \
@@ -99,16 +102,12 @@ curl -X POST https://letsfg.co/developers/api/v1/agents/connect-payment \
 ```
 
 Open the returned `connect_url` in a browser and save a card or Revolut Pay.
-**Nothing is charged to connect.** The link lasts one hour, and a connected
-method is what opens search.
-
-> Stripe was retired on 2026-09-08. `setup-payment` and `hosted-checkout` answer
-> `410 Gone` naming this replacement.
+**Nothing is charged to connect.** The link lasts one hour.
 
 ### 3. Fund prepaid balance (optional)
 
-Only needed once you exceed the free look-to-book allowance — 200 searches after
-every booking. Balance buys further blocks of 500 for $5.00.
+The balance pays bookings in the `balance` set-up, and extra search blocks once you exceed the free
+look-to-book allowance (200 searches after every booking; then blocks of 500 for $5.00).
 
 ```bash
 curl -X POST https://letsfg.co/developers/api/v1/agents/top-up \

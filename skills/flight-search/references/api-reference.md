@@ -1,12 +1,5 @@
 # LetsFG API Reference
 
-> **MPP:** a card-free *enrolment* lane for agents holding a Tempo wallet is
-> offered only when the `402` from `POST /api/agent-access/request` carries an
-> `mpp` object. It costs **$0.01 once**, as verification only. Search stays free
-> and booking costs the price on the offer. Earlier revisions of this page
-> described an MPP charge at *unlock* time; that never shipped. See
-> <https://letsfg.co/for-agents>.
-
 > ### ⚠️ Agents: do not create a Developer API account
 >
 > Do **NOT** call `/developers/api/v1/agents/register` or
@@ -73,9 +66,9 @@ POST /api/v1/agents/connect-payment
 ```
 
 Open `connect_url` in a browser once and save a card or Revolut Pay. **Nothing is charged to
-connect.** A connected method is what opens search, and it is what bookings and top-ups are
-charged to. Agents on the PFS lane do not use this — their card is saved at
-<https://letsfg.co/connect> when they connect the MCP server.
+connect.** Then choose how bookings are paid with `POST /agents/payment-setup` (`auto_card`,
+`approve_card` or `balance`). Agents on the MCP do not use this — their card is saved on letsfg.co at
+their first booking.
 
 > `POST /api/v1/agents/setup-payment` was retired on 2026-09-08 with Stripe and answers `410 Gone`.
 
@@ -220,40 +213,12 @@ answer it with `POST /api/v1/flights/bookings/{booking_id}/answer`.
 `POST /api/v1/bookings/unlock` and `POST /api/v1/bookings/book` were retired on 2026-09-08 and
 answer `410 Gone` naming their replacement. There is no unlock step on either lane any more.
 
-## PFS lane (agents) — search, book, poll on letsfg.co
+## Agents and apps: the MCP
 
-The endpoints above are the paid Developer API. Agents use the PFS lane on
-`https://letsfg.co` with the Bearer token from the connect flow (see `mcp-setup.md`):
-
-```
-POST /api/search              {"origin":"LHR","destination":"BCN","date_from":"2026-06-15"}  → {"search_id":"ws_...","status":"searching"}
-GET  /api/results/{search_id}  poll every 10 s → {"status":"completed","offers":[...]}
-POST /api/agent-book          {"search_id","offer_id","contact_email","passenger":{...}}
-POST /api/agent-book/status   {"booking_ref":"eyJ..."}   poll every 20–30 s
-```
-
-`POST /api/agent-book` holds the fare plus LetsFG's markup on the connected card
-(not taken), dispatches a LetsFG booking agent, and returns within seconds:
-
-```json
-{"ok": true, "booked": false, "state": "booking_in_progress",
- "booking_id": "agt_1788...", "booking_ref": "eyJ...",
- "held": {"amount": 93, "currency": "EUR", "card": "visa ending 5709"}, "charged": 0}
-```
-
-`passenger` (one per call): given_name, family_name, born_on, gender (m/f),
-nationality (ISO-2), phone_number + phone_country, address_line1, address_city,
-address_postal, address_country; passport_number / passport_country /
-passport_expiry optional. Missing anything →
-`{"error":"missing_details","missing_fields":[...],"charged":0}`. No card →
-`payment_method_required`, card refused → `payment_declined`, both with
-`add_card_url: https://letsfg.co/connect` and `charged: 0`.
-
-Status walks `booking_in_progress` → `completed` (`pnr`, `charged_amount`,
-`currency`) | `failed` (`failure_reason`; hold released, nothing charged) |
-`needs_attention` (a human at LetsFG is checking it — do NOT book again). The
-booking takes 4–11 minutes; only `completed` with a PNR means booked. Never
-start a second booking for the same trip while one is in progress.
+The endpoints above are the paid Developer API, a separate product. Agents and apps use the MCP at
+`https://letsfg.co/mcp` with an OAuth token per user: `search_flights` → `get_flight_results` →
+`book_flight` → `get_flight_booking`, and the same for hotels. Full guide:
+[docs/mcp.md](../../../docs/mcp.md).
 
 ## Error Codes
 
@@ -264,7 +229,7 @@ start a second booking for the same trip while one is in progress.
 | `INVALID_IATA` | validation | 422 | Bad airport/city code — use resolve_location |
 | `INVALID_DATE` | validation | 422 | Date in wrong format or in the past |
 | `OFFER_EXPIRED` | business | 410 | Offer no longer available — search again |
-| `PAYMENT_REQUIRED` | business | 402 | No card on file — Developer API: `POST /agents/connect-payment`, open the link; PFS: `add_card_url` → https://letsfg.co/connect |
+| `PAYMENT_REQUIRED` | business | 402 | No card on file — Developer API: `POST /agents/connect-payment`, open the link; MCP: `add_card_url` → https://letsfg.co/connect |
 | `FARE_CHANGED` | business | 409 | The fare moved at checkout — answer the `price_change` question |
 | `ALREADY_BOOKED` | business | 409 | Duplicate (idempotency_key matched) |
 

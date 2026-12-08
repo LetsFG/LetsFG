@@ -39,7 +39,7 @@ The `letsfg` CLI is available via both Python and JavaScript. Same commands, sam
 | `letsfg search <origin> <dest> <date>` | Search flights via the letsfg.co server-side engine (free with Bearer token) |
 | `letsfg locations <query>` | Resolve city/airport to IATA codes |
 | `letsfg unlock <offer_id>` | **RETIRED 2026-09-08.** The server answers `410 Gone`; there is no unlock step on either lane. Book directly — the fare is held, not taken, and captured only against a real PNR |
-| `letsfg book <offer_id>` | Book the flight. No unlock step on either lane. The fare is HELD on the connected card and captured only against a real PNR; the command returns the started booking's reference to poll (4–11 min). PFS polls `POST /api/agent-book/status`; a Developer API key polls `GET /flights/bookings/{booking_id}` |
+| `letsfg book <offer_id>` | Book the flight. No unlock step on either lane. The fare is HELD on the connected card and captured only against a real PNR; the command returns the started booking's reference to poll (4–11 min). Signed in with `letsfg auth`, check it with `letsfg booking <booking_ref>`; a Developer API key polls `GET /flights/bookings/{booking_id}` |
 | `letsfg connect-payment` | **[Developer API only]** Print a one-time `connect_url` to open in a browser and save a card; nothing is charged to connect. `letsfg setup-payment` is kept as an alias — the Stripe route it once called was retired on 2026-09-08 and answers `410 Gone` |
 | `letsfg me` | View profile & usage stats |
 
@@ -85,7 +85,7 @@ letsfg search LON BCN 2026-04-01 --return 2026-04-08 --cabin M --sort price
 letsfg search LON BCN 2026-04-01 --max-stops 0 --json
 ```
 
-Search runs server-side at letsfg.co. With the token from the connect flow in `LETSFG_BEARER_TOKEN`, search is free: 10 per 10 minutes, 30 per hour, 100 per day per account, and per card once one is added.
+Search runs server-side at letsfg.co. With the token from the connect flow in `LETSFG_BEARER_TOKEN`, search is free, within search credits per account that refill through the day (`get_search_allowance` shows what is left).
 
 ### Multi-Passenger
 
@@ -141,8 +141,8 @@ SEARCH_ID=$(echo "$RESULTS" | jq -r '.search_id')
 echo "Best offer: $OFFER_ID"
 
 # Book: holds the fare on the connected card, no unlock step. With this API key it returns a
-# booking_id to poll at GET /flights/bookings/{booking_id}; on a Bearer token, a booking_ref to
-# poll at POST /api/agent-book/status. Either way until completed / failed / needs_attention.
+# booking_id to poll at GET /flights/bookings/{booking_id}; signed in with `letsfg auth`, a
+# booking_ref to check with `letsfg booking <booking_ref>`. Either way until completed / failed / needs_attention.
 letsfg book "$OFFER_ID" --search-id "$SEARCH_ID" \
   --passenger '{"id":"pas_0","given_name":"John","family_name":"Doe","born_on":"1990-01-15","gender":"m","title":"mr"}' \
   --passenger '{"id":"pas_1","given_name":"Jane","family_name":"Doe","born_on":"1992-03-20","gender":"f","title":"ms"}' \
@@ -172,6 +172,6 @@ The code expires in 15 minutes. Once verified, a new API key is issued and your 
 
 | Variable | Description |
 |----------|-------------|
-| `LETSFG_BEARER_TOKEN` | Token from the connect flow (PFS search + booking) |
+| `LETSFG_BEARER_TOKEN` | Token from the connect flow (from `letsfg auth`; search + booking) |
 | `LETSFG_API_KEY` | Developer API key for look-to-book search and booking |
 | `LETSFG_BASE_URL` | API URL override (default: `https://letsfg.co/developers`) |

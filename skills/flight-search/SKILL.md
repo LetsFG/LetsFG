@@ -15,13 +15,6 @@ metadata:
 
 # Flight Search
 
-> **MPP:** a card-free *enrolment* lane for agents holding a Tempo wallet is
-> offered only when the `402` from `POST /api/agent-access/request` carries an
-> `mpp` object. It costs **$0.01 once**, as verification only. Search stays free
-> and booking costs the price on the offer. Earlier revisions of this page
-> described an MPP charge at *unlock* time; that never shipped. See
-> <https://letsfg.co/for-agents>.
-
 > ### ⚠️ Agents: do not create a Developer API account
 >
 > Do **NOT** call `/developers/api/v1/agents/register` or
@@ -38,7 +31,7 @@ metadata:
 Agent-native flight search and booking via the LetsFG cloud engine. Hundreds of airlines plus the major booking sites,
 Compares airlines and the major booking sites in one pass, with per-flight reliability history.
 
-**Agent flow (PFS):** Search (free) → Book (`POST /api/agent-book`, the price shown on the offer) → Poll (`POST /api/agent-book/status`). Booking works exactly like the website checkout: the fare plus LetsFG's markup is held on the card connected at <https://letsfg.co/connect> (not taken), a LetsFG booking agent buys the ticket from the seller, and the hold is captured only once a real airline PNR exists. A failed booking releases the hold — nothing charged. It takes 4–11 minutes; over the MCP the two steps are `book_flight` and `get_flight_booking`. There is no unlock step on either lane.
+**Agent flow (MCP at `https://letsfg.co/mcp`):** `search_flights` (free) → `get_flight_results` → `book_flight` → the traveller approves by e-mail → `get_flight_booking`. Once approved, the price shown is held on the traveller's card (not taken), a LetsFG booking agent buys the ticket from the seller, and the hold is captured only once a real airline PNR exists. A failed booking releases the hold — nothing charged. It takes 4–11 minutes. There is no unlock step. Building your own app: [docs/mcp.md](../../docs/mcp.md).
 
 ## Why Use This
 
@@ -172,7 +165,7 @@ Search returns structured offers:
 There is no unlock step on either lane any more, and the route answers `410 Gone`. Unlock existed
 to confirm a live price before charging; booking now HOLDS the fare and captures only against a
 real airline PNR, so a moved price surfaces as a question to accept or decline rather than a
-surprise charge. Call `book_flight` (PFS) or `POST /flights/book` (Developer API) directly.
+surprise charge. Call `book_flight` (MCP) or `POST /flights/book` (Developer API) directly.
 
 ### 4. Book (the price shown on the offer)
 
@@ -268,7 +261,7 @@ good_connections = [
 | `RATE_LIMITED` (429) | Transient | Wait and retry |
 | `INVALID_IATA` (422) | Validation | Use `resolve_location()` to fix |
 | `OFFER_EXPIRED` (410) | Business | Search again for fresh offers |
-| `PAYMENT_REQUIRED` (402) | Business | PFS: connect a card at the `add_card_url` (https://letsfg.co/connect). Developer API: `letsfg connect-payment` |
+| `PAYMENT_REQUIRED` (402) | Business | MCP / `letsfg auth`: connect a card at the `add_card_url` (https://letsfg.co/connect). Developer API: `letsfg connect-payment` |
 | `FARE_CHANGED` (409) | Business | The fare moved at checkout — answer the `price_change` question to accept or decline it |
 
 ```python
@@ -281,7 +274,7 @@ except OfferExpiredError:
     # Airline sold the seats — search again and book from the fresh results
     flights = bt.search(origin, dest, date)
 except PaymentRequiredError:
-    # No card on file — Developer API: letsfg connect-payment; PFS: https://letsfg.co/connect
+    # No card on file — Developer API: letsfg connect-payment; MCP / letsfg auth: https://letsfg.co/connect
     print("Connect a card first")
 ```
 
@@ -306,7 +299,7 @@ except PaymentRequiredError:
 | `search` | Free | Yes | Yes |
 | `resolve_location` | Free | Yes | Yes |
 | `unlock` | **RETIRED 2026-09-08** — answers `410 Gone` | — | — |
-| `book` | Price shown on the offer | Developer API: only with `idempotency_key`. PFS: **no** — a second call places a second hold; poll `/api/agent-book/status` instead | With key: yes |
+| `book` | Price shown on the offer | Developer API: only with `idempotency_key`. `letsfg auth`: **no** — a second call places a second hold; poll `booking_status(booking_ref)` (CLI: `letsfg booking <booking_ref>`) instead | With key: yes |
 
 ## Reference Files
 

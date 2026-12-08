@@ -10,7 +10,7 @@
 | | **CLI / SDK** (this package) | **Developer API** |
 |---|---|---|
 | **Search cost** | Free (token from [letsfg.co/connect](https://letsfg.co/connect), one tap, no card) | Prepaid credits |
-| **Booking** | `POST /api/agent-book` — fare held on your card, a LetsFG agent buys the ticket, captured only on a real PNR. Every offer. | Direct airline URL (unlock required first) |
+| **Booking** | `book()` — fare held on your card, a LetsFG agent buys the ticket, captured only on a real PNR. Every offer. | Direct airline URL (unlock required first) |
 | **Speed** | 8–10 s to first results; longer on a split | 2–5 s (discover) · 8–10 s to first results (full) |
 | **Setup** | `npm install letsfg`, then connect at [letsfg.co/mcp](https://letsfg.co/mcp) | [letsfg.co/developers](https://letsfg.co/developers) |
 
@@ -32,9 +32,8 @@ The consent step opens [letsfg.co/connect](https://letsfg.co/connect): one tap,
 no card. The card is asked for at the first booking (any card, or Revolut Pay /
 Google Pay), in a 0.00 Revolut setup. Nothing is charged, no Revolut account is
 needed, and the card details go to Revolut, never to LetsFG. The token you get
-back searches at once and books once the card is added. Quotas are per account,
-and per card once one is added (10 searches per 10 min, 30 per hour, 100 per
-day — polling never counts).
+back searches at once and books once the card is added. Search is free, within
+search credits per account that refill through the day (polling never counts).
 
 Pass it as `bearerToken`, or set `LETSFG_BEARER_TOKEN` for the CLI.
 
@@ -48,7 +47,7 @@ Pass it as `bearerToken`, or set `LETSFG_BEARER_TOKEN` for the CLI.
 ```typescript
 import { LetsFG, cheapestOffer, offerSummary } from 'letsfg';
 
-// PFS — free. The token from the connect flow (see above).
+// Signed in with `letsfg auth` — free. The token from the connect flow (see above).
 const bt = new LetsFG({ bearerToken: 'eyJ...' });
 
 // Search — FREE
@@ -88,7 +87,7 @@ console.log(status); // { state: 'completed', pnr: 'ABC123', charged_amount: 93,
 
 ### How booking works
 
-`bt.book()` posts to `POST /api/agent-book` and does exactly what the website
+Signed in with `letsfg auth`, `bt.book()` does exactly what the website
 checkout does: the price shown is **held** on the connected card
 (not taken), a LetsFG booking agent buys the ticket from the seller, and the
 hold is captured only once a real airline PNR exists. If the booking fails the
@@ -96,8 +95,7 @@ hold is released and nothing is charged. Every offer can be booked this way —
 no unlock step, no booking-link fallback, no separate LetsFG fee.
 
 The call returns within seconds with a `booking_ref`; the booking itself takes
-4–11 minutes. Poll `POST /api/agent-book/status` with `{"booking_ref": ...}`
-every 20–30 s (the SDK has no helper for this yet):
+4–11 minutes. Poll it every 20–30 s, as in the example above:
 
 | `state` | Meaning |
 |---|---|
@@ -125,7 +123,7 @@ export LETSFG_BEARER_TOKEN=<your-bearer-token>  # from the connect flow
 letsfg search GDN BER 2026-03-03 --sort price
 letsfg search LON BCN 2026-04-01 --json  # Machine-readable
 letsfg book off_xxx --search-id srch_xxx -p '{"given_name":"John","family_name":"Doe","born_on":"1990-01-15","gender":"m","nationality":"GB","phone_number":"+447700900123","phone_country":"GB","address_line1":"1 Analytical Way","address_city":"London","address_postal":"N1 9GU","address_country":"GB"}' -e john@example.com
-# prints the booking_ref — poll POST /api/agent-book/status until completed
+# prints the booking_ref — poll `booking_status(booking_ref)` (CLI: `letsfg booking <booking_ref>`) until completed
 ```
 
 ## API
@@ -135,9 +133,8 @@ letsfg book off_xxx --search-id srch_xxx -p '{"given_name":"John","family_name":
 ### `bt.search(origin, destination, dateFrom, options?)`
 ### `bt.resolveLocation(query)`
 ### `bt.book(offerId, passengers, contactEmail, contactPhone?, idempotencyKey?, searchId?)`
-Dispatches on which credential is set: `bearerToken` → PFS booking via
-`POST /api/agent-book` (pass `searchId`, one passenger with full details;
-returns `booking_ref` — poll `POST /api/agent-book/status`). `apiKey` → paid
+Dispatches on which credential is set: `bearerToken` → booking signed in with `letsfg auth` (pass `searchId`, one passenger with full details;
+returns `booking_ref` — check it with `letsfg booking <booking_ref>`). `apiKey` → paid
 Developer API `book` (requires `searchId`, no unlock step, supports multiple
 passengers and `idempotencyKey`; returns a `booking_id` to poll).
 ### `bt.getBooking(bookingId)` / `bt.answerBooking(...)` / `bt.bookAndWait(...)` — Developer API only
@@ -249,8 +246,8 @@ the booking's `terms`.
 
 ### What search costs
 
-Search is metered separately from booking, on **either** auth path (free PFS
-Bearer token or Developer API key — both count against the same agent):
+Search is metered separately from booking, on **either** auth path (`letsfg auth`
+or a Developer API key — both count against the same agent):
 **the first 1,000 `search_hotels` calls since your last hotel booking are
 free.** Past that, searches are billed in blocks of 1,000 for **$5**
 (~$0.005/search) from your prepaid balance — refused with a 402 if the

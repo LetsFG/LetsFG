@@ -45,26 +45,21 @@ LetsFG is an agent-native flight search & booking platform. This public reposito
 contains the Python SDK, JS/TS SDK, MCP server, and the open-source ranking engine.
 The flight connectors and backend API run server-side at letsfg.co (private repo).
 
-**PFS Base URL:** `https://letsfg.co` (Bearer token auth — see below)
-**Developer API Base URL:** `https://letsfg.co/developers/api/v1`
+### Two products, kept apart
 
-### Access modes
+| Product | For | Auth | Docs |
+|---|---|---|---|
+| **MCP** — `https://letsfg.co/mcp` | Chat apps, agents, and apps with their own users. Flights and hotels | OAuth per user (DCR + PKCE; consent at letsfg.co/connect, one tap, no card) | `docs/mcp.md` |
+| **Developer API** — `https://letsfg.co/developers/api/v1` | High-volume companies: API keys, look-to-book billing | `X-API-Key` | `docs/api-*.md`, `docs/hotels.md` |
 
-| Mode | What it is | Speed | Cost |
-|------|-----------|-------|------|
-| **MCP / CLI / SDK** | Hosted MCP at `https://letsfg.co/mcp` (one-tap consent, no card; card at the first booking); `pip install letsfg` wraps PFS with ranking | 8–10 s to first results; longer to `completed`, longer again on a split | Free auth, free search |
-| **PFS — Programmatic Flight Search** | Direct Bearer token → `POST /api/search` → poll `/api/results/<id>` → `POST /api/agent-book` → poll `/api/agent-book/status` | 8–10 s to first results; longer to `completed`, longer again on a split | Free auth, free search |
-| **Developer API** | Prepaid credits, no per-booking fee, 2–5 s discover endpoint | 2–5 s (discover) · 8–10 s to first results (full search) | Prepaid credits |
+The CLI and SDKs are clients, not a third product: signed in with `letsfg auth` (the same OAuth connect
+flow, token in `~/.letsfg/config.json` or `LETSFG_BEARER_TOKEN`) or given a Developer API key.
+Under the hood, the `letsfg auth` path calls letsfg.co's own routes (listed at the bottom of this file).
+Those routes are internal to the CLI/SDK. Never document them as an integration path: integrators use
+the MCP.
 
-Auth for MCP/CLI/PFS: connect the hosted MCP and approve it. The OAuth consent step opens
-letsfg.co/connect: one tap, no card. The card is asked for at the first booking, in a
-**0.00 Revolut setup** — nothing is charged, no Revolut account needed, card details never
-touch LetsFG. Over raw HTTP send it as `Authorization: Bearer`.
-The Stripe enrolment lanes (setup_url / SetupIntent / tok_ / pm_) and the earlier Twitter/X
-challenge are retired (2026-09-02); every token they issued was revoked. `letsfg auth` now drives that
-same connect flow itself: it registers as an OAuth client (dynamic registration), opens
-letsfg.co/connect for a person to approve, and stores the access + refresh tokens in
-`~/.letsfg/config.json`. The SDKs also read `LETSFG_BEARER_TOKEN`.
+The card is asked for at the first booking, in a **0.00 Revolut setup**: nothing is charged, no Revolut
+account is needed, and card details never touch LetsFG.
 
 ## Repository Structure
 
@@ -76,7 +71,7 @@ LetsFG/
 │   │   │   ├── __init__.py          # Public exports, version
 │   │   │   ├── client.py            # LetsFG main client class (urllib-based)
 │   │   │   ├── cli.py               # CLI entry point (typer)
-│   │   │   ├── local.py             # Cloud search runner (calls PFS with Bearer token)
+│   │   │   ├── local.py             # Cloud search runner (the `letsfg auth` token; letsfg.co's own routes)
 │   │   │   ├── models.py            # Re-exports from models/
 │   │   │   ├── models/
 │   │   │   │   ├── __init__.py
@@ -114,7 +109,7 @@ and hotels: `search_flights` → `get_flight_results` → `book_flight` → `get
 `search_hotels` → `get_hotel_results` → `book_hotel` → `get_hotel_booking`. The traveller approves each
 booking by e-mail. Guide: `docs/mcp.md`. Point integrators there, not at the routes below.
 
-### Two-Step Flow (PFS — what the CLI / SDK use under the hood)
+### What the CLI / SDK do under the hood (internal, signed in with `letsfg auth`)
 1. **Search** (free) → `POST /api/search` with Bearer token → `search_id`; poll `GET /api/results/<search_id>` immediately, then every 2 s. `completed` is not the end — keep polling while `split_ticket_pending` or `gf_enrich_pending` is true
 2. **Book** → `POST /api/agent-book` with `search_id`, `offer_id`, `contact_email` and the
    lead traveller's real details (name, date of birth, gender, nationality, phone + country,
@@ -163,8 +158,8 @@ The API returns live prices with no demand-based inflation, cookie tracking, or 
 pricing. This is a core product principle.
 
 ### Free Search
-Search via PFS is always free and unlimited, as is authentication (one tap, no card; the
-card comes at the first booking, in a zero-amount setup). LetsFG charges no fee on the PFS path at all. The prepaid Developer API is a
+Search over the MCP (and the CLI/SDK signed in with `letsfg auth`) is free, within search credits per
+account, as is authentication (one tap, no card; the card comes at the first booking, in a zero-amount setup). The prepaid Developer API is a
 separate paid product — do not send agents there by default.
 
 ### Real Passenger Details Required
@@ -231,7 +226,7 @@ npm publish
 
 ## API Endpoints
 
-### PFS (Bearer token, free)
+### Internal: the letsfg.co routes the CLI / SDK call (not for integrators — they use the MCP)
 | Method | Path | Description |
 |--------|------|-------------|
 | `POST` | `/api/agent-access/request` | Always 402 → `{ error: "payment_method_required", message, add_card_url: "https://letsfg.co/connect", how, retired, mpp }`: the connect instructions as JSON. It mints nothing; the token comes from the OAuth connect flow (one tap, no card) |

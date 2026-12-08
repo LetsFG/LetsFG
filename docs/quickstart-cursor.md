@@ -45,7 +45,7 @@ Press `Ctrl+Shift+P` → `Developer: Reload Window`. LetsFG tools appear in the 
 
 > Find me flights from Berlin to Lisbon on April 10
 
-Search is free: 10 per 10 minutes, 30 per hour, 100 per day per account (per card once one is added).
+Search is free, within search credits per account that refill through the day (`get_search_allowance` shows what is left).
 
 ---
 

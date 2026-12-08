@@ -13,7 +13,7 @@
 > See <https://letsfg.co/for-agents>.
 
 <div class="docs-callout">
-  <strong>Payments are Revolut.</strong> Register, then call <code>POST /agents/connect-payment</code> and open the <code>connect_url</code> once in a browser to save a card or Revolut Pay. Nothing is charged to connect. The Stripe lanes were retired on 2026-09-08 and answer <code>410 Gone</code> naming their replacement.
+  <strong>Payments are Revolut, and every card payment goes through 3-D Secure.</strong> Register, then choose how bookings are paid: a card that approves by itself, approving each booking with your bank, or a prepaid balance (see 2b). A card is saved with <code>POST /agents/connect-payment</code>; nothing is charged to connect. The Stripe lanes were retired on 2026-09-08 and answer <code>410 Gone</code> naming their replacement.
 </div>
 
 ## Onboarding
@@ -61,14 +61,33 @@ account. The page takes a card or Revolut Pay and saves it for merchant use with
 a zero-amount order: **nothing is charged to connect**. The link lasts one hour,
 and connecting again replaces the previous method.
 
-A connected method is what opens flight search. It is also what bookings,
-top-ups and auto-refills are charged to, customer not present.
+Saving a card is needed for `auto_card` and `approve_card`. The `balance` set-up needs no card at all.
 
-### 3. Fund prepaid balance (only if you expect to exceed the free allowance)
+### 2b. Choose how bookings are paid
 
-Search is free up to the look-to-book allowance below, so you may never need
-this. Balance is what buys extra search blocks. The public minimum is `500`
-cents.
+Every card payment goes through 3-D Secure. Pick one of three set-ups, on the portal or with the API:
+
+| `mode` | For | What a booking does |
+|---|---|---|
+| `auto_card` | A company or virtual card that approves online payments by itself | Charged automatically through 3-D Secure, nobody present. The card is checked once with a $1 hold, released at once. If the bank ever wants the card holder, that booking answers `402 approval_needed` with an `approve_url`. |
+| `approve_card` | A normal card, or if you only want to search | Answers `202` with `state: awaiting_your_approval` and an `approve_url`. The card holder approves it with their bank and the booking starts by itself. |
+| `balance` | Automatic bookings when the card cannot approve by itself | Paid from the prepaid USD balance. Too little answers `402 balance_short` with `needed_cents` and `short_by_cents`; nothing is taken. |
+
+```bash
+curl -X POST https://letsfg.co/developers/api/v1/agents/payment-setup   -H "X-API-Key: letsfg_your_api_key"   -H "Content-Type: application/json"   -d '{"mode": "approve_card"}'
+```
+
+`GET /agents/payment-setup` reads the current set-up, your bank-transfer reference and our account details. A
+booking paid from the balance that fails goes back to the balance; a card booking that fails releases its hold.
+
+### 3. Fund prepaid balance
+
+The balance pays bookings in the `balance` set-up, and it always pays extra search blocks
+(search is free up to the look-to-book allowance below). It starts at 0. The public minimum is `500`
+cents. The answer carries `checkout_url`, a Revolut payment page (card, Apple Pay, Google Pay); the
+balance is credited once it is paid. Read it back with `GET /agents/top-up/{order_id}`. You can also
+send a bank transfer to the account details on the portal with your reference (`LFG-XXXXXXXX`); it is
+credited once it arrives. Auto-refill works only with `auto_card`.
 
 ```bash
 curl -X POST https://letsfg.co/developers/api/v1/agents/top-up \
@@ -136,7 +155,7 @@ block.
 **There is no booking fee and no transaction fee.** The price on every offer the
 search returns is the amount charged. Nothing is added at checkout.
 
-Booking **holds** the fare on the connected method rather than taking it, and the
+Booking **holds** the fare (on the card, or reserved from the balance) rather than taking it, and the
 hold is captured only once a real airline PNR exists. See
 [Booking flights](api-booking.md).
 
@@ -185,6 +204,9 @@ integration is told what to do rather than getting a bare 404:
 | Symptom | Usual cause | Fix |
 |---------|-------------|-----|
 | `401 API key is required` | Missing or invalid key | Register first or rotate to a fresh key |
-| `402 payment_method_required` | No Revolut method connected | `POST /agents/connect-payment`, open the link |
+| `402 payment_method_required` | No set-up chosen and no card saved | `POST /agents/payment-setup`, or `POST /agents/connect-payment` and open the link |
+| `402 balance_short` | The balance cannot cover the booking | Top up by `short_by_cents` or more, then book again |
+| `402 approval_needed` | The bank wants the card holder for this payment | Open `approve_url` |
+| `402 payment_setup_needed` | The old silent card charge has ended for this account | Choose a set-up on the portal |
 | `402 search_allowance_exhausted` | Used the free allowance since your last booking | Book a flight (resets it) or top up to buy a block |
 | `410` on `setup-payment` / `hosted-checkout` / `billing-portal` | Stripe lane, retired | Use `POST /agents/connect-payment` |
