@@ -1,6 +1,6 @@
 # MCP: connect an app or agent
 
-Everything LetsFG does is on one MCP server: flight search, hotel search and booking both.
+Everything LetsFG does is on one MCP server: flight search, hotel search and booking both. Flight search covers every airline in the world plus the major booking sites, with each flight's on-time record.
 
 | | |
 |---|---|
@@ -96,7 +96,7 @@ curl -X POST https://letsfg.co/mcp \
 ```
 
 - `initialize` and `tools/list` work as in any MCP server. `tools/list` gives every tool with its full input schema.
-- The answer is in `result.content[0].text`. Some tools also return `result.structuredContent`.
+- The answer is the text in `result.content`. Most answers are JSON. Result lists and booking updates can open with a ```` ```diff ```` block: a ready-made summary for the person, meant to be shown as it is, with the details after it.
 - A request with a missing or expired token gets `401` with `WWW-Authenticate: Bearer resource_metadata="https://letsfg.co/.well-known/oauth-protected-resource/mcp"`. Refresh the token and send the request again.
 
 Discovery documents, if your OAuth library wants them:
@@ -109,6 +109,7 @@ Discovery documents, if your OAuth library wants them:
 1. `search_flights` with `origin`, `destination` (IATA airport or city codes; `find_airports` turns a name into codes) and `date_from`. Add `return_from` for a round trip, and `adults`/`children` for more people. It returns a `search_id`.
 2. `get_flight_results` with the `search_id`. Call it again while the search is still running. Each offer has an `offer_id` and its full price.
 3. `book_flight` with `search_id`, `offer_id` and `passengers`: every traveller's full name, date of birth, gender, nationality, e-mail, phone, address and passport. A traveller already saved on the account can be booked by name alone. Offers expire after about 15 minutes, so book from a fresh search.
+   Use the traveller's real details: the airline sends the e-ticket to that e-mail and checks the name against the passport. Placeholder data makes the booking fail.
 4. `get_flight_booking` with the `booking_ref`, every 20 to 30 seconds, until `completed` (the airline's booking reference is in the answer) or `failed`.
 
 Also there: `search_flights_flexible_dates`, `search_multi_city_flights`, `get_flight_details` (each leg, aircraft, on-time record), `stop_flight_booking`, `answer_booking_question` (a question the booking is waiting on, such as a changed price).
@@ -181,6 +182,6 @@ From then on, every booking made with your users' tokens is credited to your app
 
 ## Don't
 
-- Don't call letsfg.co's website endpoints (`/api/search`, `/api/hotels/...`) from your app. They are for the website, change without notice, and bookings made around the MCP are not credited to you.
+- Don't scrape letsfg.co's pages or call its website routes (`/api/hotels/...` and the like) from your app. They are for the website, change without notice, and bookings made around the MCP are not credited to you. (The `letsfg` CLI and SDKs are fine: they use the same OAuth connection.)
 - Don't ask the traveller for card details. Cards are only ever added on letsfg.co.
 - The [Developer API](api-guide.md) (API keys, look-to-book billing) is a separate product for high-volume companies. You don't need it to build on LetsFG.

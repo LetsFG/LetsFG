@@ -108,7 +108,13 @@ LetsFG/
 
 ## Key Concepts
 
-### Two-Step Flow (PFS — what agents use)
+### Agents and apps: the MCP
+Agents and apps integrate over the MCP at `https://letsfg.co/mcp` with an OAuth token per user, for flights
+and hotels: `search_flights` → `get_flight_results` → `book_flight` → `get_flight_booking`, and
+`search_hotels` → `get_hotel_results` → `book_hotel` → `get_hotel_booking`. The traveller approves each
+booking by e-mail. Guide: `docs/mcp.md`. Point integrators there, not at the routes below.
+
+### Two-Step Flow (PFS — what the CLI / SDK use under the hood)
 1. **Search** (free) → `POST /api/search` with Bearer token → `search_id`; poll `GET /api/results/<search_id>` immediately, then every 2 s. `completed` is not the end — keep polling while `split_ticket_pending` or `gf_enrich_pending` is true
 2. **Book** → `POST /api/agent-book` with `search_id`, `offer_id`, `contact_email` and the
    lead traveller's real details (name, date of birth, gender, nationality, phone + country,
