@@ -250,6 +250,12 @@ the best flight is open source: [`sdk/js/src/ranking.ts`](sdk/js/src/ranking.ts)
 
 <br><br>
 
+### Affiliates
+
+Share LetsFG. Get a share when people book. **[Join the affiliate program](https://letsfg.co/affiliates)**
+
+<br>
+
 ### Supporters
 
 <a href="https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=letsfg_github_sponsor">
@@ -274,7 +280,7 @@ the best flight is open source: [`sdk/js/src/ranking.ts`](sdk/js/src/ranking.ts)
 
 <br>
 
-**[letsfg.co](https://letsfg.co)** · **[MCP docs](docs/mcp.md)** · **[Developer API](https://letsfg.co/developers/api/docs)**
+**[letsfg.co](https://letsfg.co)** · **[MCP docs](docs/mcp.md)** · **[Developer API](https://letsfg.co/developers/api/docs)** · **[Affiliates](https://letsfg.co/affiliates)**
 
 *Open source · MIT License*
 
