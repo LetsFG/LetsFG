@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Window
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "../Model.js" as Model
 
@@ -17,16 +18,16 @@ Window {
   visible: true
   width: 1180
   height: 1000
-  color: Color.background
+  color: Commons.Color.background
   title: "LetsFG Flights — Omarchy plugin preview"
 
   // Stands in for the Omarchy bar. Only the members the plugin actually reads.
   QtObject {
     id: fakeBar
-    property color foreground: Color.foreground
-    property color barForeground: Color.foreground
-    property color urgent: Color.urgent
-    property color background: Color.background
+    property color foreground: Commons.Color.foreground
+    property color barForeground: Commons.Color.foreground
+    property color urgent: Commons.Color.urgent
+    property color background: Commons.Color.background
     property string fontFamily: Style.font.family
     property bool vertical: false
     property int barSize: 34
@@ -52,7 +53,7 @@ Window {
         anchors.leftMargin: 12
         anchors.verticalCenter: parent.verticalCenter
         text: "omarchy bar (preview)"
-        color: Qt.darker(Color.foreground, 1.9)
+        color: Qt.darker(Commons.Color.foreground, 1.9)
         font.family: Style.font.family
         font.pixelSize: 11
         textFormat: Text.PlainText

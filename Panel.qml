@@ -3,6 +3,7 @@ import Quickshell
 import Quickshell.Io
 import QtQuick.Effects
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 // letsfg.co's own ranking engine, compiled from the public SDK by
@@ -595,7 +596,7 @@ Panel {
   readonly property bool showAvatars: setting("socialProof", true) !== false
 
   // Kept for anything still theming off the bar.
-  readonly property color contentForeground: bar ? bar.foreground : Color.foreground
+  readonly property color contentForeground: bar ? bar.foreground : Commons.Color.foreground
   readonly property string contentFontFamily: bar ? bar.fontFamily : Style.font.family
   readonly property color mutedForeground: Qt.darker(contentForeground, 1.6)
 

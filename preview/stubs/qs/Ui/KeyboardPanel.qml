@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 
 // The popup surface. Children are reparented into a content area, and the
 // fittedContent* helpers exist because the plugin calls them.
@@ -24,7 +25,7 @@ Item {
 
   Rectangle {
     anchors.fill: parent
-    color: Color.surface
+    color: Commons.Color.surface
     radius: 8
     border.width: 1
     border.color: Qt.rgba(1, 1, 1, 0.10)
