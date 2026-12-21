@@ -107,7 +107,7 @@ docs: update MCP server README with new tool descriptions
 
 ## AI-Assisted PRs Welcome! 🤖
 
-Built with Copilot, Claude, Cursor, or other AI tools? Great — just note it in your PR description so I know what to look for when reviewing.
+Built with Copilot, ChatGPT, Claude, Cursor, or other AI tools? Great — just note it in your PR description so I know what to look for when reviewing.
 
 ## Important: Keep Messaging Consistent
 

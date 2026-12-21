@@ -46,6 +46,7 @@ nav:
     - OpenAPI & Swagger: openapi.md
   - MCP & IDE Agents:
     - Packages & SDKs: packages.md
+    - ChatGPT: quickstart-chatgpt.md
     - Claude: quickstart-claude.md
     - Cursor: quickstart-cursor.md
     - Windsurf: quickstart-windsurf.md

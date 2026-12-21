@@ -8,17 +8,17 @@
 
 ### Every airline in the world. Same hotels often 20% cheaper. The real cost of the whole trip.
 
-Ask Claude, press Approve, get your ticket.
+Ask ChatGPT or Claude, press Approve, get your ticket.
 
 <br>
 
-[<img src="https://img.shields.io/badge/Add_LetsFG_to_Claude-D97757?style=for-the-badge&logo=claude&logoColor=white" alt="Add LetsFG to Claude" height="64">](https://claude.ai/directory/letsfg)
+[<img src="assets/badge-add-to-chatgpt.svg" alt="Add LetsFG to ChatGPT" height="64">](https://chatgpt.com/plugins/plugin_asdk_app_6aafcdf439548191a43b4ed668fc4a9c) &nbsp; [<img src="https://img.shields.io/badge/Add_LetsFG_to_Claude-D97757?style=for-the-badge&logo=claude&logoColor=white" alt="Add LetsFG to Claude" height="64">](https://claude.ai/directory/letsfg)
 
-✓ **Verified by Anthropic:** reviewed for quality and security
+✓ **Official ChatGPT app** · ✓ **Verified by Anthropic:** reviewed for quality and security
 
 **4,000+ travellers in the last 2 weeks · $140,000+ in trips booked**
 
-<sub>Also an official [ChatGPT app](https://chatgpt.com/plugins/plugin_asdk_app_6aafcdf439548191a43b4ed668fc4a9c), in [Hermes Agent](https://hermes-agent.nousresearch.com/marketplace/letsfg), [Cursor, Claude Code and any MCP client](#get-started)</sub>
+<sub>Also in [Hermes Agent](https://hermes-agent.nousresearch.com/marketplace/letsfg), [Cursor, Claude Code and any MCP client](#get-started)</sub>
 
 </div>
 
@@ -26,7 +26,7 @@ Ask Claude, press Approve, get your ticket.
 
 ## How it works
 
-1. **Ask Claude:** *"Cheapest flight London to Barcelona on June 15, carry-on included."*
+1. **Ask ChatGPT or Claude:** *"Cheapest flight London to Barcelona on June 15, carry-on included."*
 2. **Get 3 picks, not 300:** best overall, most convenient, cheapest.
 3. **Press Approve:** we book it in your name. The ticket lands in your inbox.
 
@@ -35,7 +35,7 @@ Ask Claude, press Approve, get your ticket.
 - 💵 **The price shown is the total you pay.**
 - 🔒 **Charged only once the booking is confirmed.** If it fails, you pay nothing.
 - ✋ **Price changed? We ask first.**
-- 💳 **Neither Claude nor LetsFG sees your card.**
+- 💳 **Neither your AI nor LetsFG sees your card.**
 
 ## What travellers say
 
@@ -63,9 +63,9 @@ Tell your AI where. We find the best flight and hotel, check every detail and bo
 
 <br>
 
-[<img src="https://img.shields.io/badge/Add_LetsFG_to_Claude-D97757?style=for-the-badge&logo=claude&logoColor=white" alt="Add LetsFG to Claude" height="64">](https://claude.ai/directory/letsfg)
+[<img src="assets/badge-add-to-chatgpt.svg" alt="Add LetsFG to ChatGPT" height="64">](https://chatgpt.com/plugins/plugin_asdk_app_6aafcdf439548191a43b4ed668fc4a9c) &nbsp; [<img src="https://img.shields.io/badge/Add_LetsFG_to_Claude-D97757?style=for-the-badge&logo=claude&logoColor=white" alt="Add LetsFG to Claude" height="64">](https://claude.ai/directory/letsfg)
 
-✓ **Verified by Anthropic** · One tap to connect · No card until you book
+✓ **Official ChatGPT app** · ✓ **Verified by Anthropic** · One tap to connect · No card until you book
 
 </div>
 
@@ -73,9 +73,9 @@ Tell your AI where. We find the best flight and hotel, check every detail and bo
 
 ## About LetsFG
 
-LetsFG is the best tool for AI to search and book flights and hotels. Thousands of people use it in Claude,
-ChatGPT, Hermes Agent and other AI agents. It is listed in Claude's connector directory, where Anthropic has
-verified it for quality and security, and in the [Hermes Agent marketplace](https://hermes-agent.nousresearch.com/marketplace/letsfg). The cheapest ticket is not always the cheapest trip, and the same hotel room is not the same price
+LetsFG is the best tool for AI to search and book flights and hotels. Thousands of people use it in ChatGPT,
+Claude, Hermes Agent and other AI agents. It is an official ChatGPT app, it is listed in Claude's connector
+directory, where Anthropic has verified it for quality and security, and it is in the [Hermes Agent marketplace](https://hermes-agent.nousresearch.com/marketplace/letsfg). The cheapest ticket is not always the cheapest trip, and the same hotel room is not the same price
 everywhere. LetsFG checks before you pay, then books your flight or your hotel for you.
 
 ### Hotels: the same room, for less
@@ -159,6 +159,8 @@ and checks your compensation. A real person at LetsFG watches every booking and 
 
 ## Get started
 
+**ChatGPT:** LetsFG is an official ChatGPT app. Add it from [its ChatGPT app page](https://chatgpt.com/plugins/plugin_asdk_app_6aafcdf439548191a43b4ed668fc4a9c), no URL to paste.
+
 **Claude** (claude.ai, Claude Desktop, the Claude phone app): open
 **[claude.ai/directory/letsfg](https://claude.ai/directory/letsfg)** and click Connect. No URL to paste.
 Add it once on the web or Desktop and it works on your phone too.
@@ -168,8 +170,6 @@ Add it once on the web or Desktop and it works on your phone too.
 ```bash
 claude mcp add --transport http letsfg https://letsfg.co/mcp
 ```
-
-**ChatGPT:** LetsFG is an official ChatGPT app. Add it from [its ChatGPT app page](https://chatgpt.com/plugins/plugin_asdk_app_6aafcdf439548191a43b4ed668fc4a9c), no URL to paste.
 
 **Hermes Agent:** install it from the [Hermes Agent marketplace](https://hermes-agent.nousresearch.com/marketplace/letsfg):
 
@@ -216,7 +216,7 @@ direct flights, last-minute trips, city breaks.</sub>
 
 ## For developers
 
-**Building an agent or an app?** Use the MCP server at `https://letsfg.co/mcp`, the same one Claude uses. Your
+**Building an agent or an app?** Use the MCP server at `https://letsfg.co/mcp`, the same one ChatGPT and Claude use. Your
 users connect their LetsFG account with OAuth (dynamic client registration, PKCE), and one token per user covers
 flight search, hotel search and booking. Apps with their own users earn a share of what they book.
 **[Integration guide](docs/mcp.md)**: OAuth step by step, the tool calls for flights and hotels, how bookings are
@@ -245,7 +245,7 @@ the best flight is open source: [`sdk/js/src/ranking.ts`](sdk/js/src/ranking.ts)
 
 <div align="center">
 
-[<img src="https://img.shields.io/badge/Add_LetsFG_to_Claude-D97757?style=for-the-badge&logo=claude&logoColor=white" alt="Add LetsFG to Claude" height="64">](https://claude.ai/directory/letsfg)
+[<img src="assets/badge-add-to-chatgpt.svg" alt="Add LetsFG to ChatGPT" height="64">](https://chatgpt.com/plugins/plugin_asdk_app_6aafcdf439548191a43b4ed668fc4a9c) &nbsp; [<img src="https://img.shields.io/badge/Add_LetsFG_to_Claude-D97757?style=for-the-badge&logo=claude&logoColor=white" alt="Add LetsFG to Claude" height="64">](https://claude.ai/directory/letsfg)
 
 <br><br>
 

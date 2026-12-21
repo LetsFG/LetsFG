@@ -31,9 +31,8 @@ claude mcp add --transport http letsfg https://letsfg.co/mcp
 ```
 
 Claude: add it from Claude's official connector directory, <https://claude.ai/directory/letsfg>, and approve
-it - no URL to paste (once added, it works in the Claude phone app too). ChatGPT: at chatgpt.com in a browser (the ChatGPT phone app has no way to
-add one), Plugins > Add > Add custom MCP server, that URL, authentication OAuth, tick I
-understand, Create as a plugin; once added it works in the phone app too.
+it - no URL to paste (once added, it works in the Claude phone app too). ChatGPT: LetsFG is an official ChatGPT app - add it from
+<https://chatgpt.com/plugins/plugin_asdk_app_6aafcdf439548191a43b4ed668fc4a9c>, no URL to paste.
 Cursor / Windsurf: see the remote config below, with no headers.
 
 ## Developer API key (paid product — only if you need it)

@@ -43,7 +43,9 @@ Compares airlines and the major booking sites in one pass, with per-flight relia
 
 ## Setup
 
-### Option A: MCP Server (Recommended for Claude Desktop / Cursor / VS Code / Windsurf)
+### Option A: MCP Server (Recommended for ChatGPT / Claude Desktop / Cursor / VS Code / Windsurf)
+
+**ChatGPT:** LetsFG is an official ChatGPT app - add it from <https://chatgpt.com/plugins/plugin_asdk_app_6aafcdf439548191a43b4ed668fc4a9c>, no config.
 
 **Claude (claude.ai / Claude Desktop):** add LetsFG from Claude's connector directory,
 <https://claude.ai/directory/letsfg> - no config.

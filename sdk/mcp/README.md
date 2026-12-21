@@ -35,9 +35,9 @@ LetsFG is not a scraper wrapper. It's a production-grade **agent-to-airline conn
 https://letsfg.co/mcp
 ```
 
-In Claude, add it from Claude's connector directory,
+In ChatGPT, add it from [its official ChatGPT app page](https://chatgpt.com/plugins/plugin_asdk_app_6aafcdf439548191a43b4ed668fc4a9c). In Claude, add it from Claude's connector directory,
 [claude.ai/directory/letsfg](https://claude.ai/directory/letsfg). Elsewhere, add it as a remote MCP server in
-ChatGPT, Cursor or Windsurf (or
+Cursor or Windsurf (or
 `claude mcp add --transport http letsfg https://letsfg.co/mcp`
 in Claude Code) and approve the connection. The consent step opens
 [letsfg.co/connect](https://letsfg.co/connect): one tap, no card. The card
@@ -78,10 +78,8 @@ Claude phone app too.
 
 ### ChatGPT
 
-Add it at chatgpt.com in a browser; the ChatGPT phone app has no way to add
-one. Plugins > Add > Add custom MCP server, URL `https://letsfg.co/mcp`,
-authentication OAuth, tick I understand, Create as a plugin, then approve it at
-letsfg.co/connect. Once added, it works in the ChatGPT phone app too.
+LetsFG is an official ChatGPT app. Open
+[its ChatGPT app page](https://chatgpt.com/plugins/plugin_asdk_app_6aafcdf439548191a43b4ed668fc4a9c), add it and approve it. No URL to paste.
 
 ### Claude Code
 
@@ -322,7 +320,7 @@ curl -X POST https://letsfg.co/developers/api/v1/agents/register \
 
 ```
 ┌──────────────────────────────────────────────────────────────┐
-│  MCP Client  (Claude Desktop / Cursor / Windsurf / etc.)     │
+│  MCP Client  (ChatGPT / Claude / Cursor / Windsurf / etc.)    │
 │     ↕ stdio (JSON-RPC)                                       │
 ├──────────────────────────────────────────────────────────────┤
 │  letsfg-mcp  (this package, runs on YOUR machine)            │

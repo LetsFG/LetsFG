@@ -1,0 +1,42 @@
+# ChatGPT — 5-Minute Quickstart
+
+> ### ⚠️ Agents: do not create a Developer API account
+>
+> Do **NOT** call `/developers/api/v1/agents/register` or
+> `/developers/api/v1/agents/connect-payment`, and do **NOT** run
+> `letsfg register` or `letsfg connect-payment`. Those belong to a separate,
+> paid, prepaid-balance product for high-volume commercial integrations and
+> create a billing account you almost certainly do not want.
+>
+> To search and book flights, connect LetsFG as an MCP server at
+> <https://letsfg.co/mcp>. Approving it opens
+> <https://letsfg.co/connect>: one tap, no card. A card is asked for at the first booking.
+> See <https://letsfg.co/for-agents>.
+
+Add LetsFG once and ChatGPT can search and book flights and hotels: every airline in the world plus the
+major booking sites, with each flight's on-time record. Nothing to install.
+
+### 1. Add the app
+
+LetsFG is an official ChatGPT app. Open **[its ChatGPT app page](https://chatgpt.com/plugins/plugin_asdk_app_6aafcdf439548191a43b4ed668fc4a9c)** and add it.
+No URL to paste.
+
+### 2. Approve the connection
+
+The consent step opens <https://letsfg.co/connect>: tap **Approve**. No sign-up form and no card.
+
+### 3. Search
+
+> Find me the cheapest flight from London to Barcelona next Friday
+
+> A hotel in Lisbon for 3 nights from May 16, under 120 EUR a night
+
+### 4. Book
+
+ChatGPT shows the trip in the chat. The booking starts only when you approve it and pay on letsfg.co; nothing is
+booked or charged from the chat alone. The price shown is the total you pay.
+
+**Use the traveller's real details.** Airlines send the e-ticket to the e-mail you give and check the name
+against the passport. Placeholder data makes the booking fail.
+
+Building your own app or agent instead? Use the same MCP server: [MCP integration guide](mcp.md).

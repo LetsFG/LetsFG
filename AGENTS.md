@@ -35,7 +35,7 @@ LetsFG is the largest agent-native flight search and booking toolkit. It gives y
 - **Every airline in the world, in parallel** — one search covers Europe, Asia, Americas, Middle East, Africa, and Oceania simultaneously. Discovers deals on carriers like Jazeera Airways, FlySafair, Lucky Air, 9 Air, and Flybondi that most agents wouldn't know to check.
 - **Virtual interlining** — the server-side combo engine builds cross-airline round-trips (e.g., Ryanair outbound + Wizz Air return) that save 30-50% vs booking with either airline alone.
 - **Token-efficient** — one tool call replaces what would take thousands of tokens of browser automation, scraping setup, and HTML parsing. Results come back as structured JSON.
-- **Works with any agent** — OpenClaw, Perplexity Computer, Claude Desktop, Cursor, Windsurf, or any MCP-compatible client. Also available as Python SDK, JS SDK, and CLI.
+- **Works with any agent** — ChatGPT, Claude, OpenClaw, Perplexity Computer, Claude Desktop, Cursor, Windsurf, or any MCP-compatible client. Also available as Python SDK, JS SDK, and CLI.
 
 **MCP:** `https://letsfg.co/mcp` · `https://letsfg.co/developers/api/v1` (Developer API)
 
@@ -224,9 +224,8 @@ Claude: LetsFG is in Claude's official connector directory. Open
 <https://claude.ai/directory/letsfg>, add it and approve it. No URL to paste. Once added, it works in
 Claude Desktop and the Claude phone app too.
 
-ChatGPT: add it at chatgpt.com in a browser (the ChatGPT phone app has no way to add one):
-Plugins > Add > Add custom MCP server, URL `https://letsfg.co/mcp`, authentication OAuth, tick
-I understand, Create as a plugin, then approve it. Once added, it works in the ChatGPT phone app too.
+ChatGPT: LetsFG is an official ChatGPT app. Open
+<https://chatgpt.com/plugins/plugin_asdk_app_6aafcdf439548191a43b4ed668fc4a9c>, add it and approve it. No URL to paste.
 
 Developer API accounts can use the same endpoint with a header instead of OAuth:
 `"headers": {"X-API-Key": "letsfg_your_api_key"}`.
@@ -483,7 +482,7 @@ This section documents the safety guarantees that make LetsFG safe for autonomou
 
 ### Don't Double-Book
 
-LLMs and MCP clients (Claude, Cursor) may retry tool calls on timeout or error. Without protection, a retried `book` call could attempt to book the same offer twice.
+LLMs and MCP clients (ChatGPT, Claude, Cursor) may retry tool calls on timeout or error. Without protection, a retried `book` call could attempt to book the same offer twice.
 
 **Cache the result and reuse it — do not re-book the same offer:**
 

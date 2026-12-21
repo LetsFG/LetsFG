@@ -4,8 +4,8 @@ info:
   version: 0.2.16
   description: |
     Agent-native flight and hotel booking API. Hundreds of airlines with virtual interlining,
-    plus real bookable hotel inventory — built for AI agents (OpenClaw, Perplexity Computer,
-    Claude, Cursor, Windsurf) and developers.
+    plus real bookable hotel inventory — built for AI agents (ChatGPT, Claude, OpenClaw, Perplexity
+    Computer, Cursor, Windsurf) and developers.
 
     Hotels accept either a Developer API key (X-API-Key) or the free PFS token — the same card
     authorises both. Searching needs no card; booking needs one on file. Booking holds

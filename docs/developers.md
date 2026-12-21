@@ -1,7 +1,7 @@
 # Developers: MCP, SDK, CLI and the Developer API
 
 Everything technical that used to live in the [README](https://github.com/LetsFG/LetsFG#readme). If you just want to book a trip from
-Claude, [add LetsFG to Claude](https://claude.ai/directory/letsfg) instead.
+ChatGPT or Claude, [add LetsFG to ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6aafcdf439548191a43b4ed668fc4a9c) or [add LetsFG to Claude](https://claude.ai/directory/letsfg) instead.
 
 **Book with the traveller's real details.** Airlines send the e-ticket to the e-mail you give and check the
 name against the passport. Placeholder data makes the booking fail.
@@ -174,7 +174,7 @@ This is a **separate paid product** for high-volume commercial use — most agen
 
 </details>
 
-**5-minute quickstarts:** [Claude](quickstart-claude.md) · [Cursor](quickstart-cursor.md) · [Windsurf](quickstart-windsurf.md)
+**5-minute quickstarts:** [ChatGPT](quickstart-chatgpt.md) · [Claude](quickstart-claude.md) · [Cursor](quickstart-cursor.md) · [Windsurf](quickstart-windsurf.md)
 
 ### Python SDK
 

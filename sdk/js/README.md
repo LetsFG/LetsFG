@@ -26,7 +26,7 @@ npm install letsfg
 
 Connect LetsFG as an MCP server at `https://letsfg.co/mcp` and
 approve the connection — in Claude (from its connector directory,
-[claude.ai/directory/letsfg](https://claude.ai/directory/letsfg)), ChatGPT, Cursor, Windsurf, or Claude Code
+[claude.ai/directory/letsfg](https://claude.ai/directory/letsfg)), ChatGPT (an [official ChatGPT app](https://chatgpt.com/plugins/plugin_asdk_app_6aafcdf439548191a43b4ed668fc4a9c)), Cursor, Windsurf, or Claude Code
 (`claude mcp add --transport http letsfg https://letsfg.co/mcp`).
 The consent step opens [letsfg.co/connect](https://letsfg.co/connect): one tap,
 no card. The card is asked for at the first booking (any card, or Revolut Pay /
