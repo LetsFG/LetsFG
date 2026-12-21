@@ -20,7 +20,7 @@ One token per user covers flights and hotels. You don't need anything else: no A
 
 - **claude.ai / Claude Desktop:** LetsFG is in Claude's connector directory. Add it at [claude.ai/directory/letsfg](https://claude.ai/directory/letsfg).
 - **Claude Code:** `claude mcp add --transport http letsfg https://letsfg.co/mcp`
-- **ChatGPT:** at chatgpt.com in a browser: Plugins → Add → Add custom MCP server, URL `https://letsfg.co/mcp`, authentication OAuth.
+- **ChatGPT:** LetsFG is an official ChatGPT app: add it from [its ChatGPT app page](https://chatgpt.com/plugins/plugin_asdk_app_6aafcdf439548191a43b4ed668fc4a9c), no URL to paste.
 - **Cursor, Windsurf and any other client with remote MCP + OAuth:** add `https://letsfg.co/mcp`. See [Cursor](quickstart-cursor.md) and [Windsurf](quickstart-windsurf.md).
 
 Approving the connection opens `letsfg.co/connect`. The person signs in with their e-mail and taps **Approve**.

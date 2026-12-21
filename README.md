@@ -18,7 +18,7 @@ Ask Claude, press Approve, get your ticket.
 
 **4,000+ travellers in the last 2 weeks · $140,000+ in trips booked**
 
-<sub>Also in [ChatGPT](#get-started), [Hermes Agent](https://hermes-agent.nousresearch.com/marketplace/letsfg), [Cursor, Claude Code and any MCP client](#get-started)</sub>
+<sub>Also an official [ChatGPT app](https://chatgpt.com/plugins/plugin_asdk_app_6aafcdf439548191a43b4ed668fc4a9c), in [Hermes Agent](https://hermes-agent.nousresearch.com/marketplace/letsfg), [Cursor, Claude Code and any MCP client](#get-started)</sub>
 
 </div>
 
@@ -169,8 +169,7 @@ Add it once on the web or Desktop and it works on your phone too.
 claude mcp add --transport http letsfg https://letsfg.co/mcp
 ```
 
-**ChatGPT:** at chatgpt.com in a browser: Plugins > Add > Add custom MCP server, URL `https://letsfg.co/mcp`,
-authentication OAuth, tick *I understand*, Create as a plugin. It then works in the ChatGPT phone app too.
+**ChatGPT:** LetsFG is an official ChatGPT app. Add it from [its ChatGPT app page](https://chatgpt.com/plugins/plugin_asdk_app_6aafcdf439548191a43b4ed668fc4a9c), no URL to paste.
 
 **Hermes Agent:** install it from the [Hermes Agent marketplace](https://hermes-agent.nousresearch.com/marketplace/letsfg):
 

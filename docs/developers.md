@@ -74,7 +74,7 @@ claude mcp add --transport http letsfg https://letsfg.co/mcp
 
 Claude: LetsFG is in Claude's official connector directory. Open **[claude.ai/directory/letsfg](https://claude.ai/directory/letsfg)**, add it and approve the connection. No URL to paste. Once added, it works in Claude Desktop and the Claude phone app too.
 
-ChatGPT: add it at chatgpt.com in a browser (the ChatGPT phone app has no way to add one): Plugins > Add > Add custom MCP server, URL `https://letsfg.co/mcp`, authentication OAuth, tick I understand, Create as a plugin. Once added, it works in the ChatGPT phone app too.
+ChatGPT: LetsFG is an official ChatGPT app. Add it from [its ChatGPT app page](https://chatgpt.com/plugins/plugin_asdk_app_6aafcdf439548191a43b4ed668fc4a9c), no URL to paste.
 
 Then, in the chat: *"find me the cheapest flight from London to Barcelona on June 15 and book it"*. `search_flights` returns offers; `book_flight` e-mails you an Approve button, and once you press it the fare is held on your card and a LetsFG booking agent buys the ticket; `get_flight_booking` reports the PNR when it lands (4–11 minutes).
 
