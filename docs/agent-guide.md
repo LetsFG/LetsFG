@@ -13,7 +13,7 @@
 > <https://letsfg.co/connect>: one tap, no card. A card is asked for at the first booking.
 > See <https://letsfg.co/for-agents>.
 
-Guidelines for building autonomous AI agents that search, evaluate, and book flights. Works with ChatGPT, Claude, OpenClaw, Perplexity Computer, Cursor, Windsurf, and any MCP-compatible agent framework.
+Guidelines for building autonomous AI agents that search, evaluate, and book flights. Works with ChatGPT, Claude, Perplexity, OpenClaw, Cursor, Windsurf, and any MCP-compatible agent framework.
 
 > 🎬 **[Watch the demo](https://github.com/LetsFG/LetsFG#demo-lfg-vs-default-agent-search)** — side-by-side comparison of default agent search vs LetsFG.
 

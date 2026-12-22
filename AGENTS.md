@@ -35,7 +35,7 @@ LetsFG is the largest agent-native flight search and booking toolkit. It gives y
 - **Every airline in the world, in parallel** — one search covers Europe, Asia, Americas, Middle East, Africa, and Oceania simultaneously. Discovers deals on carriers like Jazeera Airways, FlySafair, Lucky Air, 9 Air, and Flybondi that most agents wouldn't know to check.
 - **Virtual interlining** — the server-side combo engine builds cross-airline round-trips (e.g., Ryanair outbound + Wizz Air return) that save 30-50% vs booking with either airline alone.
 - **Token-efficient** — one tool call replaces what would take thousands of tokens of browser automation, scraping setup, and HTML parsing. Results come back as structured JSON.
-- **Works with any agent** — ChatGPT, Claude, OpenClaw, Perplexity Computer, Claude Desktop, Cursor, Windsurf, or any MCP-compatible client. Also available as Python SDK, JS SDK, and CLI.
+- **Works with any agent** — ChatGPT, Claude, Perplexity, OpenClaw, Claude Desktop, Cursor, Windsurf, or any MCP-compatible client. Also available as Python SDK, JS SDK, and CLI.
 
 **MCP:** `https://letsfg.co/mcp` · `https://letsfg.co/developers/api/v1` (Developer API)
 
@@ -198,7 +198,7 @@ const result = await bt.book(
 );
 ```
 
-### MCP Server (claude.ai / Claude Code / ChatGPT / Cursor / Windsurf)
+### MCP Server (claude.ai / Claude Code / ChatGPT / Perplexity / Cursor / Windsurf)
 
 **Option A: Remote (Streamable HTTP) — no install, always latest, this is the way in**
 
@@ -226,6 +226,9 @@ Claude Desktop and the Claude phone app too.
 
 ChatGPT: LetsFG is an official ChatGPT app. Open
 <https://chatgpt.com/plugins/plugin_asdk_app_6aafcdf439548191a43b4ed668fc4a9c>, add it and approve it. No URL to paste.
+
+Perplexity: LetsFG is an official Perplexity plugin. Open
+<https://www.perplexity.ai/plugins/connectors/letsfg>, connect it and approve it. No URL to paste. Perplexity needs a Pro or Max plan to connect plugins.
 
 Developer API accounts can use the same endpoint with a header instead of OAuth:
 `"headers": {"X-API-Key": "letsfg_your_api_key"}`.

@@ -76,6 +76,8 @@ Claude: LetsFG is in Claude's official connector directory. Open **[claude.ai/di
 
 ChatGPT: LetsFG is an official ChatGPT app. Add it from [its ChatGPT app page](https://chatgpt.com/plugins/plugin_asdk_app_6aafcdf439548191a43b4ed668fc4a9c), no URL to paste.
 
+Perplexity: LetsFG is an official Perplexity plugin. Connect it from [its Perplexity plugin page](https://www.perplexity.ai/plugins/connectors/letsfg), no URL to paste. Perplexity needs a Pro or Max plan to connect plugins.
+
 Then, in the chat: *"find me the cheapest flight from London to Barcelona on June 15 and book it"*. `search_flights` returns offers; `book_flight` e-mails you an Approve button, and once you press it the fare is held on your card and a LetsFG booking agent buys the ticket; `get_flight_booking` reports the PNR when it lands (4–11 minutes).
 
 ### 🖥️ CLI / SDK — same token, ranking runs locally
@@ -174,7 +176,7 @@ This is a **separate paid product** for high-volume commercial use — most agen
 
 </details>
 
-**5-minute quickstarts:** [ChatGPT](quickstart-chatgpt.md) · [Claude](quickstart-claude.md) · [Cursor](quickstart-cursor.md) · [Windsurf](quickstart-windsurf.md)
+**5-minute quickstarts:** [ChatGPT](quickstart-chatgpt.md) · [Claude](quickstart-claude.md) · [Perplexity](quickstart-perplexity.md) · [Cursor](quickstart-cursor.md) · [Windsurf](quickstart-windsurf.md)
 
 ### Python SDK
 

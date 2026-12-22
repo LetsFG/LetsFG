@@ -33,6 +33,8 @@ Compares airlines and the major booking sites in one pass, with per-flight relia
 
 **ChatGPT:** LetsFG is an official ChatGPT app - add it from <https://chatgpt.com/plugins/plugin_asdk_app_6aafcdf439548191a43b4ed668fc4a9c>, no config.
 
+**Perplexity:** LetsFG is an official Perplexity plugin - connect it from <https://www.perplexity.ai/plugins/connectors/letsfg>, no config. Perplexity needs a Pro or Max plan to connect plugins.
+
 **Remote (no install):**
 
 ```json

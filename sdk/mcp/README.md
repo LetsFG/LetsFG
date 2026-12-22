@@ -81,6 +81,12 @@ Claude phone app too.
 LetsFG is an official ChatGPT app. Open
 [its ChatGPT app page](https://chatgpt.com/plugins/plugin_asdk_app_6aafcdf439548191a43b4ed668fc4a9c), add it and approve it. No URL to paste.
 
+### Perplexity
+
+LetsFG is an official Perplexity plugin. Open
+[its Perplexity plugin page](https://www.perplexity.ai/plugins/connectors/letsfg), connect it and approve it. No URL to paste.
+Perplexity needs a Pro or Max plan to connect plugins.
+
 ### Claude Code
 
 ```bash

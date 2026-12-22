@@ -387,7 +387,12 @@ console.log(`Cheapest: $${flights.cheapest?.price} on ${flights.cheapest?.airlin
 add it at [claude.ai/directory/letsfg](https://claude.ai/directory/letsfg).
 
 **ChatGPT:** no config needed either. LetsFG is an official ChatGPT app: add it from
-[its ChatGPT app page](https://chatgpt.com/plugins/plugin_asdk_app_6aafcdf439548191a43b4ed668fc4a9c). The config below runs the local stdio server with a
+[its ChatGPT app page](https://chatgpt.com/plugins/plugin_asdk_app_6aafcdf439548191a43b4ed668fc4a9c).
+
+**Perplexity:** no config needed. LetsFG is an official Perplexity plugin: connect it from
+[its Perplexity plugin page](https://www.perplexity.ai/plugins/connectors/letsfg) (needs Perplexity Pro or Max).
+
+The config below runs the local stdio server with a
 Developer API key, for Cursor, Windsurf and other clients.
 
 ```json

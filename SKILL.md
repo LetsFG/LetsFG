@@ -24,7 +24,7 @@ description: "LetsFG — Agent-native flight and hotel search and booking API. E
 - **Name:** LetsFG
 - **Type:** API + SDK + MCP Server + CLI
 - **Purpose:** Agent-native flight and hotel search and booking
-- **Compatible agents:** ChatGPT, Claude, OpenClaw, Perplexity Computer, Claude Desktop, Cursor, Windsurf, and any MCP-compatible client
+- **Compatible agents:** ChatGPT, Claude, Perplexity, OpenClaw, Claude Desktop, Cursor, Windsurf, and any MCP-compatible client
 - **API Base URL:** `https://letsfg.co/developers/api/v1`
 - **MCP Endpoint:** `https://letsfg.co/mcp` (Streamable HTTP)
 - **Packages:** PyPI `letsfg` · npm `letsfg` · npm `letsfg-mcp`
@@ -343,6 +343,7 @@ it with `bt.get_booking(booking_id)`, or call `bt.book_and_wait(...)` to block u
 Claude Code: `claude mcp add --transport http letsfg https://letsfg.co/mcp`.
 Claude: add it from Claude's official connector directory, <https://claude.ai/directory/letsfg> - no URL to paste (once added, it works in Claude Desktop and the Claude phone app too).
 ChatGPT: LetsFG is an official ChatGPT app - add it from <https://chatgpt.com/plugins/plugin_asdk_app_6aafcdf439548191a43b4ed668fc4a9c>, no URL to paste.
+Perplexity: LetsFG is an official Perplexity plugin - connect it from <https://www.perplexity.ai/plugins/connectors/letsfg>, no URL to paste. Perplexity needs a Pro or Max plan to connect plugins.
 Windsurf uses
 `"serverUrl"` instead of `"url"`. The client runs OAuth; the consent step opens
 <https://letsfg.co/connect>: one tap, no card. The token the client receives can
