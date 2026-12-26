@@ -1,13 +1,14 @@
 import QtQuick
 import QtQuick.Controls as QQC
 import qs.Commons
+import qs.Commons as Commons
 
 // Inherits the Controls TextField so text / placeholderText / onAccepted /
 // selectAll() behave as the plugin expects.
 QQC.TextField {
   id: root
-  property color foreground: Color.foreground
-  property color accent: Color.accent
+  property color foreground: Commons.Color.foreground
+  property color accent: Commons.Color.accent
   property bool hasCursor: false
 
   color: foreground
