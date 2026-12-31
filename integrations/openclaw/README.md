@@ -32,7 +32,7 @@ openclaw mcp login letsfg
 
 The config entry and the plugin's server share the name `letsfg`, and the config entry wins. After `mcp set` you can also sign in from **Settings → MCP → Sign in**.
 
-Approve access on the letsfg.co page that opens. Choose **Connect as a guest** to start fresh, or **I've connected before** to sign in by e-mail and bring your travellers and preferences. No card is needed to sign in. Tokens refresh on their own.
+Approve access on the letsfg.co page that opens. Press **Connect to OpenClaw** to start fresh, or **I've connected before** to sign in by e-mail and bring your travellers and preferences. No card is needed to sign in. Tokens refresh on their own.
 
 ## Try it
 
