@@ -11,14 +11,14 @@ hide:
 >
 > To search and book flights, connect LetsFG as an MCP server at
 > <https://letsfg.co/mcp>. Approving it opens
-> <https://letsfg.co/connect>: one tap, no card. A card is asked for at the first booking.
+> <https://letsfg.co/connect>: one tap, no card. The traveller pays on letsfg.co when they book.
 > See <https://letsfg.co/for-agents>.
 
 <section class="docs-hero">
   <div class="docs-hero-inner">
     <p class="docs-kicker">Official LetsFG documentation</p>
-    <h1>Search every airline in the world plus the major booking sites, server-side at letsfg.co — and book. Free to connect, no card needed. Move to the Developer API for direct booking, hotels and volume access.</h1>
-    <p class="docs-lead">LetsFG has two paths. Connect the MCP server at <code>letsfg.co/mcp</code> once — approving it at <code>letsfg.co/connect</code> takes one tap and needs no card — and search and book for free from Claude, ChatGPT, Cursor, Windsurf or the SDK. In Claude it is one step: LetsFG is in <a href="https://claude.ai/directory/letsfg">Claude's connector directory</a>. If you want account-managed access, hotels, or billing controls, register on the developer surface at letsfg.co, connect a Revolut method, and search and book with your developer key. Flight search there is look-to-book: 200 searches free after every booking.</p>
+    <h1>Search live fares from more than 200 airlines and bookable hotel rates, server-side at letsfg.co — and book. Free to connect, no card needed. Move to the Developer API for direct booking, hotels and volume access.</h1>
+    <p class="docs-lead">LetsFG has two paths. Connect the MCP server at <code>letsfg.co/mcp</code> once — approving it at <code>letsfg.co/connect</code> takes one tap and needs no card — and search for free and book from ChatGPT, Claude, Perplexity, Cursor, Windsurf or the SDK. It is one step in the big assistants: LetsFG is an <a href="https://chatgpt.com/plugins/plugin_asdk_app_6aafcdf439548191a43b4ed668fc4a9c">official ChatGPT app</a>, is in <a href="https://claude.ai/directory/letsfg">Claude's connector directory</a> (verified by Anthropic) and is an <a href="https://www.perplexity.ai/plugins/connectors/letsfg">official Perplexity plugin</a>. People planned more than 57,000 trips with AI on LetsFG in 2026. If you want account-managed access, hotels, or billing controls, register on the developer surface at letsfg.co, top up $5 or more, and search and book with your developer key. Flight search there is look-to-book: 200 searches free after every booking.</p>
     <div class="docs-command"><span class="docs-command-prompt">$</span> pip install letsfg</div>
     <div class="docs-action-row">
       <a href="getting-started/" class="docs-button docs-button--primary">Get started</a>
@@ -41,26 +41,37 @@ LetsFG has two access paths — pick the one that matches your setup:
 
 | Path | How | Speed | Search cost | Booking |
 |------|-----|-------|-------------|---------|
-| **MCP / SDK** (connect at [letsfg.co/connect](https://letsfg.co/connect)) | Server-side search + booking; one-tap MCP consent, no card. The card is added at the first booking (0.00 setup) | 8–10 s to first results; longer to `completed`, longer again on a split | Free | Fare held on the card, captured only against a real PNR; no separate LetsFG fee |
-| **Developer API** ([letsfg.co/developers](https://letsfg.co/developers)) | Runs on our servers; opens with a first top-up of $5 | 2–5 s (discover) · 8–10 s to first results (full search) | Look-to-book: 200 free per booking, then $0.01 | `POST /flights/book` — fare held, captured only against a real PNR. No booking fee, no transaction fee |
+| **MCP / SDK** (connect at [letsfg.co/connect](https://letsfg.co/connect)) | Server-side search + booking, flights and hotels; one-tap MCP consent, no card | 8–10 s to first results; longer to `completed`, longer again on a split | Free, within search credits | The traveller approves and pays on letsfg.co; the price shown is the total |
+| **Developer API** ([letsfg.co/developers](https://letsfg.co/developers)) | Runs on our servers; top up $5 or more to open it | 2–5 s (discover) · 8–10 s to first results (full search) | Look-to-book: 200 free per booking, then $0.01 | `POST /flights/book` — fare held, taken only against a real PNR. No booking fee, no transaction fee |
 
 **When to choose each:**
-- Use **MCP / SDK** if you want free search and booking — add `https://letsfg.co/mcp` to your assistant and approve it once. Building an app or an agent: **[MCP: connect an app or agent](mcp.md)**. Then search and book server-side for free. `book_flight` / `book_hotel` e-mail the traveller an Approve button, then hold the price on their card and a LetsFG booking agent buys the ticket — no unlock step, no booking fee and no transaction fee on top: the amount quoted is the amount charged.
+- Use **MCP / SDK** if you want free search and booking — add `https://letsfg.co/mcp` to your assistant and approve it once. Building an app or an agent: **[MCP: connect an app or agent](mcp.md)**. Then search for free, and book with `book_flight` / `book_hotel`. The traveller reviews the booking in the chat, approves it and pays on letsfg.co (some bookings are approved from an e-mail LetsFG sends). If a booking fails, they get a full refund.
 - Use the **Developer API** if you're building a product or want account-level billing controls. Hotels work on either path. Look-to-book search (200 free after every booking, then $0.01), results in seconds, and `POST /flights/book` with no booking fee and no transaction fee.
 
 ---
+
+## What travellers get
+
+- **Live fares from more than 200 airlines**, with bags, cabin, refund rules and each flight's on-time record.
+- **Hotels**, with free cancellation dates, meals, reviews and one total price.
+- **Reserve now, pay later:** on selected refundable rooms, no payment, no card and no deposit today. Not paid by the date shown? The room is cancelled and nothing is owed.
+- **Hotel price drops:** while a refundable stay can still be cancelled for free, LetsFG may move it to a lower price for the same room and give part of the saving back.
+- **Price watch, flexible dates, multi-city trips** and "somewhere warm in January" searches.
+- **Nothing booked without approval.** A higher price is always asked first, and a failed booking is refunded in full.
+
+All of it is on the MCP. See [MCP: connect an app or agent](mcp.md).
 
 ## Pick your lane
 
 <div class="docs-mode-grid">
   <article class="docs-mode-card">
     <p class="docs-card-kicker">MCP / SDK mode</p>
-    <h2>Search and book free after a one-time connect</h2>
-    <p>Add the MCP server at <code>letsfg.co/mcp</code> and approve it. The consent step opens <code>letsfg.co/connect</code>: one tap, no card. The card is added at the first booking (a 0.00 setup, nothing charged). All search runs server-side at letsfg.co — no local browsers required.</p>
+    <h2>Search free and book after a one-time connect</h2>
+    <p>Add the MCP server at <code>letsfg.co/mcp</code> and approve it. The consent step opens <code>letsfg.co/connect</code>: one tap, no card. The traveller pays on letsfg.co when they book. All search runs server-side at letsfg.co — no local browsers required.</p>
     <ul class="docs-check-list">
       <li><code>search_flights</code>, <code>book_flight</code> and <code>get_flight_booking</code> over the MCP; <code>bt.search()</code> / <code>bt.book()</code> with the same token in <code>LETSFG_BEARER_TOKEN</code></li>
       <li>Search is free, within search credits per account that refill through the day</li>
-      <li>Best for prototyping, agents, and general flight search</li>
+      <li>Best for agents, chat apps and apps with their own users</li>
     </ul>
     <a href="getting-started/#option-a-free-search-and-booking-with-the-token-from-the-connect-flow" class="docs-text-link">Go to setup</a>
   </article>
@@ -102,7 +113,7 @@ The canonical public surfaces are:
 
 ## Hotels
 
-Hotels are live: real bookable inventory, every rate type (refundable and non-refundable), booked exactly like a flight — the price is held on the payment method and captured only once the hotel confirms. Searching needs no card; booking asks for one — and either credential reaches them: the token from the connect step or a Developer API key. Start at [Hotels](hotels.md).
+Hotels are live: real bookable inventory, every rate type (refundable and non-refundable), booked like a flight. Either credential reaches them: the token from the connect step or a Developer API key. Over the MCP some refundable rooms can also be [reserved now and paid later](mcp.md#reserve-now-pay-later). Start at [Hotels over the MCP](mcp.md#hotels), or [Hotels on the Developer API](hotels.md).
 
 ## Start from the right page
 

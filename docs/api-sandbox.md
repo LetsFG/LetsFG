@@ -8,7 +8,7 @@
 >
 > To search and book flights, connect LetsFG as an MCP server at
 > <https://letsfg.co/mcp>. Approving it opens
-> <https://letsfg.co/connect>: one tap, no card. A card is asked for at the first booking.
+> <https://letsfg.co/connect>: one tap, no card. The traveller pays on letsfg.co when they book.
 > See <https://letsfg.co/for-agents>.
 
 Test your integration without consuming prepaid balance or firing real connectors.
@@ -89,7 +89,7 @@ always returns the same set of offers, so your tests are reproducible across run
 | `booking_url` | A letsfg.co page for that offer | Placeholder |
 | `parse-query` NL accuracy | Full Gemini parse | Stub (returns missing fields) |
 | `total_results` | Real count | Fake large number (~800–1 800) |
-| `POST /flights/book` | Holds the fare on your connected card; an agent buys the ticket | Nothing is held and nothing is bought; the booking is simulated |
+| `POST /flights/book` | Holds the fare; an agent buys the ticket | Nothing is held and nothing is bought; the booking is simulated |
 | Booking duration | 4–11 minutes | The same by default; `"speed": "fast"` runs it in about a minute |
 | PNR | The airline's | A fake 6-character reference |
 
@@ -217,7 +217,7 @@ live.
 | `seller_failed` | The seller could not sell the ticket. As in production, the booking is **not** failed: it ends in `needs_attention` with `manual_booking: true` and the hold kept, because a person finishes it by hand. Show "we're still booking" and do not book again. |
 | `needs_attention` | Ends in `needs_attention` with `manual_booking: false`: money moved and the outcome is unclear. Do not book again. |
 | `payment_declined` | `POST /book` answers `402 payment_declined` with `decline_reason: "insufficient_funds"`. Polling the `booking_id` shows `failed`. Booking again with the **same** `idempotency_key` starts a fresh attempt, up to 5 attempts, then `409 too_many_attempts`. |
-| `payment_method_required` | `POST /book` answers `402 payment_method_required`. |
+| `balance_short` | `POST /book` answers `402 balance_short` with `needed_cents` and `short_by_cents`. |
 | `temporarily_unavailable` | `POST /book` answers `503 temporarily_unavailable`. |
 
 `"want_seat": true` works with any scenario. It adds a seat map question,

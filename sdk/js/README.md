@@ -1,6 +1,6 @@
 # LetsFG — Your AI agent just learned to book flights. (Node.js)
 
-**Server-side search engine. Real prices. One function call.** Search every airline in the world and the major booking sites; the price shown is the total you pay. Zero dependencies. Built for AI agents.
+**Live fares from more than 200 airlines. Real prices. One function call.** The price shown is the total you pay. Zero dependencies. Built for AI agents.
 
 [![GitHub stars](https://img.shields.io/github/stars/LetsFG/LetsFG?style=social)](https://github.com/LetsFG/LetsFG)
 [![npm](https://img.shields.io/npm/v/letsfg)](https://www.npmjs.com/package/letsfg)
@@ -9,12 +9,27 @@
 
 | | **CLI / SDK** (this package) | **Developer API** |
 |---|---|---|
-| **Search cost** | Free (token from [letsfg.co/connect](https://letsfg.co/connect), one tap, no card) | Prepaid credits |
-| **Booking** | `book()` — fare held on your card, a LetsFG agent buys the ticket, captured only on a real PNR. Every offer. | Direct airline URL (unlock required first) |
+| **Search cost** | Free (token from [letsfg.co/connect](https://letsfg.co/connect), one tap, no card) | Look-to-book: 200 free after every booking, then $0.01 |
+| **Booking** | `book()` — starts the booking at the price shown. If the answer carries a letsfg.co link (`add_card_url` or `pay_url`), open it to pay. | `POST /flights/book` — no unlock step, no booking or transaction fee |
 | **Speed** | 8–10 s to first results; longer on a split | 2–5 s (discover) · 8–10 s to first results (full) |
 | **Setup** | `npm install letsfg`, then connect at [letsfg.co/mcp](https://letsfg.co/mcp) | [letsfg.co/developers](https://letsfg.co/developers) |
 
 > **Building a product, or need hotels?** Use the [Developer API](https://letsfg.co/developers) — look-to-book search (200 free after every booking, then $0.01), booking through `POST /flights/book`, no booking fee and no transaction fee.
+
+> **Booking for a person, or need everything LetsFG does?** Use the MCP at `https://letsfg.co/mcp`. It has reserve now and pay later, price drops and price watch. See below.
+
+## What's on the hosted MCP
+
+The hosted server at `https://letsfg.co/mcp` is the fullest version of LetsFG, and the one inside the official
+[ChatGPT app](https://chatgpt.com/plugins/plugin_asdk_app_6aafcdf439548191a43b4ed668fc4a9c), [Claude's directory](https://claude.ai/directory/letsfg) (verified by Anthropic) and the official
+[Perplexity plugin](https://www.perplexity.ai/plugins/connectors/letsfg). People planned more than 57,000 trips with AI on it in 2026. It has everything here, plus:
+
+- **Reserve a hotel now, pay later:** selected refundable rooms, no payment, no card, no deposit. Not paid by the date shown? It is cancelled and nothing is owed.
+- **Hotel price drops:** while a refundable stay can still be cancelled for free, LetsFG may move it to a lower price for the same room and give part of the saving back.
+- **Price watch** for flights and hotels, **flexible dates**, **multi-city trips** and "somewhere warm in January".
+- **Booking in the chat:** the traveller reviews the trip, approves it and pays on letsfg.co. If a booking fails, they get a full refund.
+
+[Full guide](https://github.com/LetsFG/LetsFG/blob/main/docs/mcp.md).
 
 ## Install
 
@@ -29,18 +44,13 @@ approve the connection — in Claude (from its connector directory,
 [claude.ai/directory/letsfg](https://claude.ai/directory/letsfg)), ChatGPT (an [official ChatGPT app](https://chatgpt.com/plugins/plugin_asdk_app_6aafcdf439548191a43b4ed668fc4a9c)), Perplexity (an [official Perplexity plugin](https://www.perplexity.ai/plugins/connectors/letsfg)), Cursor, Windsurf, or Claude Code
 (`claude mcp add --transport http letsfg https://letsfg.co/mcp`).
 The consent step opens [letsfg.co/connect](https://letsfg.co/connect): one tap,
-no card. The card is asked for at the first booking (any card, or Revolut Pay /
-Google Pay), in a 0.00 Revolut setup. Nothing is charged, no Revolut account is
-needed, and the card details go to Revolut, never to LetsFG. The token you get
-back searches at once and books once the card is added. Search is free, within
+no card. The token you get back searches at once.
+You pay on letsfg.co when you book, by card, Apple Pay or Google Pay; the card details never reach your agent or LetsFG. Search is free, within
 search credits per account that refill through the day (polling never counts).
 
 Pass it as `bearerToken`, or set `LETSFG_BEARER_TOKEN` for the CLI.
 
-> `letsfg auth` still runs the Stripe card setup that was retired on
-> 2026-09-02 and cannot get a token today; every token issued that way was
-> revoked (401 `TOKEN_REVOKED`). A connect-flow login for the CLI and SDKs is
-> coming — until then, connect through the MCP.
+> Prefer the terminal? `letsfg auth` runs the same connect flow and writes the token to `~/.letsfg/config.json`.
 
 ## Quick Start (SDK)
 
@@ -56,7 +66,7 @@ const best = cheapestOffer(flights);
 console.log(offerSummary(best));
 
 // Book — no booking fee, no transaction fee on top of the price you saw; no unlock step. Starts the booking:
-// the fare is HELD on your card and a LetsFG agent buys the ticket (4-11 min).
+// a LetsFG agent buys the ticket (4-11 min).
 const result = await bt.book(
   best.id,
   [{
@@ -87,12 +97,9 @@ console.log(status); // { state: 'completed', pnr: 'ABC123', charged_amount: 93,
 
 ### How booking works
 
-Signed in with `letsfg auth`, `bt.book()` does exactly what the website
-checkout does: the price shown is **held** on the connected card
-(not taken), a LetsFG booking agent buys the ticket from the seller, and the
-hold is captured only once a real airline PNR exists. If the booking fails the
-hold is released and nothing is charged. Every offer can be booked this way —
-no unlock step, no booking-link fallback, no separate LetsFG fee.
+Signed in with `letsfg auth`, `bt.book()` starts a real booking at the price
+shown, and a LetsFG booking agent buys the ticket from the seller. If the answer carries a letsfg.co link (`add_card_url` or `pay_url`), open it to pay.
+There is no unlock step and no separate LetsFG fee. If the booking fails, the money goes back.
 
 The call returns within seconds with a `booking_ref`; the booking itself takes
 4–11 minutes. Poll it every 20–30 s, as in the example above:
@@ -101,7 +108,7 @@ The call returns within seconds with a `booking_ref`; the booking itself takes
 |---|---|
 | `booking_in_progress` | the agent is at the seller's checkout — keep waiting |
 | `completed` | booked — `pnr`, `charged_amount`, `currency` are in the answer |
-| `failed` | not booked — the hold was released, nothing charged; see `failure_reason` |
+| `failed` | not booked — the money goes back; see `failure_reason` |
 | `needs_attention` | a human at LetsFG is checking it — do **not** book again |
 
 One traveller per call, with the details an airline checkout asks for: name,
@@ -219,22 +226,20 @@ booking = lfg.book_hotel_and_wait(
 if booking["status"] == "succeeded":
     print(booking["confirmation"], booking["total_price"], booking["currency"])
 elif booking["status"] == "failed":
-    print("Not booked, nothing charged:", booking["error"])
+    print("Not booked:", booking["error"])
 else:  # "attention": a person is checking it with the supplier, the hold is kept. Do not book again.
     print(booking["status"], booking.get("error"))
 ```
 
 ### How you pay
 
-**The full price is held, and taken only once the hotel confirms.** Booking holds the offer's
-`price` on your account's payment method — authorised, not charged.
-LetsFG then books the room with the supplier and pays the supplier itself. The hold is captured
-only after the supplier has confirmed the booking; if the booking fails for any reason (the rate
+**The full price is held, and taken once the hotel confirms.** Booking holds the offer's
+`price` (on the card, or reserved from your balance, by the set-up you chose).
+LetsFG then books the room with the supplier and pays the supplier itself. If the booking fails for any reason (the rate
 is gone, the price moved, the supplier declined, a guest detail was rejected), the hold is
-released and nothing is charged.
+released.
 
-There is **no reservation fee, no deposit and no pay link**, and the guest owes the hotel nothing
-further. (Those belonged to the process retired on 2026-09-11.)
+The guest owes the hotel nothing further, except a tax the hotel collects itself where the offer says so.
 
 `price` is what the guest pays. Nothing is added at booking. Prices are in the currency you search in:
 USD unless you ask for another.
@@ -256,10 +261,8 @@ is not metered, only the search call itself.
 
 ### Things worth knowing before you build
 
-- **A connected payment method is required for every hotel call, including search.** A hotel
-  search opens a real session at the supplier and booking blocks a real rate, so we refuse up
-  front rather than let you reach the point of commitment and discover you cannot pay. The same
-  method authorises flights and hotels — there is no separate hotel signup.
+- **A Developer API key needs one top-up first.** Search and booking answer `402 top_up_required`
+  until the account has topped up $5 or more. The money stays on its balance.
 - **Every rate type is sold**, refundable and non-refundable. Each offer's `refundable` and
   `free_cancellation_until` say which one you are buying.
 - **Booking is asynchronous.** `book_hotel` returns a `booking_job_id`, not a booking — the real
@@ -268,7 +271,7 @@ is not metered, only the search call itself.
   - `succeeded` — `confirmation`, `total_price` + `currency` (what the guest is charged),
     `supplier_paid` + `supplier_currency`, `refundable`, `free_cancellation_until`,
     `cancellation_ladder` and `terms`.
-  - `failed` — `error`, written for the guest. The hold has been released; nothing was charged.
+  - `failed` — `error`, written for the guest. The hold has been released.
   - `attention` — the outcome could not be settled automatically. The hold is kept (nothing is
     charged) while a person checks with the supplier. Do not book again.
 - **Copy the offer verbatim.** Send `expected_price` (the offer's `price`), `expected_cost`,
@@ -281,7 +284,7 @@ is not metered, only the search call itself.
   first, then children in `child_ages` order. The hotel requires a name for every guest: fewer names
   than guests is refused before anything is submitted, and the hold is released.
 - **The guest is e-mailed however it ends**: a confirmation with the code and the cancellation
-  term, a note that it did not go through and nothing was charged, or a note that it is being
+  term, a note that it did not go through, or a note that it is being
   confirmed with the supplier.
 - **A retry never books twice.** A second `book_hotel` for the same rate and guest returns the job
   already under way (`duplicate: true`); pass `idempotency_key` to make that explicit. Still, never
@@ -318,6 +321,6 @@ console.log(booking.status, booking.confirmation, booking.total_price, booking.c
 
 ### MCP
 
-Five new tools, in the order you call them: `resolve_hotel_city` →
+In the order you call them: `resolve_hotel_city` →
 `search_hotels` → `book_hotel` → `get_hotel_booking` → `cancel_hotel_booking`.
 

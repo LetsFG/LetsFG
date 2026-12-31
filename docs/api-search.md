@@ -8,7 +8,7 @@
 >
 > To search and book flights, connect LetsFG as an MCP server at
 > <https://letsfg.co/mcp>. Approving it opens
-> <https://letsfg.co/connect>: one tap, no card. A card is asked for at the first booking.
+> <https://letsfg.co/connect>: one tap, no card. The traveller pays on letsfg.co when they book.
 > See <https://letsfg.co/for-agents>.
 
 <div class="docs-callout">
@@ -181,7 +181,7 @@ split exists.
 
 Coverage is uneven by design. Carriers that operate a single type (Southwest,
 airBaltic) resolve even when the aircraft type is unknown; every other carrier
-needs the aircraft type, and not every source reports one. A missing field is
+needs the aircraft type, and not every fare carries one. A missing field is
 therefore common and carries no negative information.
 
 ## Self-transfer and split tickets
@@ -214,7 +214,7 @@ See the [agent guide](agent-guide.md) for the split-ticket lane.
 
 ## Coverage and response time
 
-The developer API uses the same airline connector fleet as the [letsfg.co](https://letsfg.co) consumer search. The fleet includes direct airline scrapers, OTA aggregators (Kiwi, Kayak, Momondo, Skyscanner), and virtual interlining — worldwide coverage including all US domestic routes.
+The developer API searches the same fares as the [letsfg.co](https://letsfg.co) consumer search: live fares from LetsFG's flight suppliers, from more than 200 airlines.
 
 | Route type | Typical response time |
 |------------|-----------------------|

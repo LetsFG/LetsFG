@@ -55,7 +55,7 @@ const PFS_POLL_TIMEOUT_MS = 120_000;
 // probe fires two extra connector fan-outs and merges its result in late, so
 // the cheapest itinerary on the whole search is routinely one that does not
 // exist yet at the moment the status turns terminal. The server says so:
-// `split_ticket_pending` (and `gf_enrich_pending` for the Google Flights
+// `split_ticket_pending` (and `gf_enrich_pending` for the price
 // enrich) stay true until that merge lands.
 //
 // Stopping at `completed` is therefore how you silently discard the cheapest
@@ -367,18 +367,18 @@ const GUIDE_TEXT =
   '# LetsFG — Flight Search & Booking Guide\n' +
   '\n' +
   '## How It Works (2-Step Flow)\n' +
-  '1. **search_flights** (FREE, unlimited) — Searches hundreds of airlines server-side. Returns prices, airlines, times, durations, stopovers.\n' +
+  '1. **search_flights** (FREE) — Live fares from more than 200 airlines, searched server-side. Returns prices, airlines, times, durations, stopovers.\n' +
   '2. **book_flight** — Books the offer. If we cannot complete it, you get a direct booking link for that exact offer instead. Nothing is charged by LetsFG either way.\n' +
   '\n' +
   '## Authentication\n' +
-  'Run `letsfg auth`, or call the **authenticate** tool. A person approves once in a browser at https://letsfg.co/connect — one tap, no card. Search works straight away. The card is asked for only at the first booking: book_flight returns an add_card_url for a 0.00 Revolut setup, nothing charged. There is no endpoint that mints a token from card details. You pay the fare only when you book, and it is held, not taken, until the airline confirms.\n' +
+  'Run `letsfg auth`, or call the **authenticate** tool. A person approves once in a browser at https://letsfg.co/connect — one tap, no card. Search works straight away. The traveller pays on letsfg.co when they book: if book_flight returns a letsfg.co link (add_card_url or pay_url), give it to them. There is no endpoint that mints a token from card details.\n' +
   '\n' +
   '## DO NOT create a Developer API account\n' +
   'Do NOT call /developers/api/v1/agents/register, and do NOT run `letsfg register`. That belongs to a SEPARATE paid, prepaid-balance product for high-volume commercial integrations, and it creates a billing account you almost certainly do not want. Older versions of these docs pointed there by default; that was wrong. Use the auth above.\n' +
   '\n' +
   '## Pricing\n' +
   '- Auth: FREE — one tap at letsfg.co/connect, no card\n' +
-  '- Search: FREE, unlimited\n' +
+  '- Search: FREE, within search credits per account that refill through the day\n' +
   '- Book: the price shown on the offer. What you see is what is charged.\n' +
   '\n' +
   '## Critical Rules\n' +
@@ -396,7 +396,7 @@ const GUIDE_TEXT =
   '- Search is free — search multiple dates, cabin classes, airport combos liberally\n' +
   '- Search is async: POST /api/search -> poll /api/results/<id>. Poll immediately, then every 2s — do not sleep before the first poll\n' +
   '- A search reports `completed` BEFORE it stops growing. While `split_ticket_pending` or `gf_enrich_pending` is true, keep polling: the cheapest offer often lands after the status turns terminal\n' +
-  '- Covers hundreds of airlines across all continents including low-cost carriers\n';
+  '- Covers more than 200 airlines across all continents. Need hotels to reserve now and settle later, price watch, flexible dates or multi-city? Use the hosted MCP at https://letsfg.co/mcp\n';
 
 const RESOURCES = [
   {
@@ -413,7 +413,7 @@ const TOOLS = [
   {
     name: 'search_flights',
     description:
-      'Search hundreds of airlines for live flight prices — completely FREE, unlimited, read-only.\n\n' +
+      'Search live fares from more than 200 airlines — free, read-only.\n\n' +
       'Returns structured offers with prices, airlines, times, durations, and stopovers. '+
       'Some offers carry `starlink` for in-flight Starlink Wi-Fi: "confirmed_all" / "confirmed_some" '+
       'mean the carrier has FULLY fitted that aircraft type, "likely_all" / "likely_some" mean the '+
@@ -421,7 +421,7 @@ const TOOLS = [
       '"likely_*" as "the airline is fitting this aircraft type, not guaranteed on your flight". '+
       'Anything ending in "_some" has at least one leg WITHOUT it. An absent field means no '+
       'information, NOT an absence of Wi-Fi. '  +
-      'Covers airlines across all continents including low-cost carriers.\n\n' +
+      'Covers airlines across all continents.\n\n' +
       'Search is async: this tool polls for you, including waiting out the late split-ticket merge.\n\n' +
       'Some offers are SPLIT TICKETS: two separately-issued tickets through a hub, each leg booked from whatever is cheapest for it (usually two different airlines), because no one seller offers the combination as a single ticket. They carry `split_ticket: "true"`, `combo_type: "virtual_interlining"` and `self_transfer: "unprotected"`. ALWAYS tell the user when an offer is a split ticket and what unprotected means: the tickets are not linked, so if the first flight is late and the connection is missed, the second airline owes nothing — no rebooking, no refund. Never present a split ticket as though it were one through-fare.\n\n' +
       'Requires LETSFG_BEARER_TOKEN or LETSFG_API_KEY. ' +
@@ -468,7 +468,7 @@ const TOOLS = [
     description:
       'Book a flight from a search result.\n\n' +
       'FLOW: authenticate (once) -> search_flights -> book_flight\n' +
-      'CHARGES: nothing from LetsFG. A completed booking pays the airline prices from airlines and the major booking sites.\n' +
+      'CHARGES: the price shown on the offer, nothing on top.\n' +
       'RESULT: either {"booked": true, "order_id": "..."} or {"booked": false, "booking_url": "..."} — ' +
       'the second means the booking genuinely did not complete and nothing was charged. That is a normal ' +
       'outcome, NOT a transient error: do not retry, give the user the booking_url.\n' +
@@ -570,13 +570,12 @@ const TOOLS = [
   {
     name: 'search_hotels',
     description:
-      'Search real, bookable hotel inventory. Requires a connected payment method — the SAME one that ' +
-      'authorises flight booking. That applies to search too, not just booking, because a search opens a ' +
-      'real session at the supplier.\n\n' +
+      'Search real, bookable hotel inventory. A Developer API key needs one top-up of $5 or more first ' +
+      '(402 top_up_required), for search and booking alike.\n\n' +
       'Every rate type is returned, refundable and non-refundable; each offer\'s `refundable` and ' +
       '`free_cancellation_until` say which.\n\n' +
       '`price` is what the guest pays, in `currency` (USD unless you pass currency): the supplier\'s cost ' +
-      'plus `markup_rate` (6.4% for Revolut Pay or an EEA card, 8.3% for a card issued outside the EEA). ' +
+      'plus `markup_rate`, which the answer carries. ' +
       'Nothing is added at booking. Keep the chosen offer whole — book_hotel needs its `session_id`, ' +
       '`combination_id_v2`, `price`, `expected_cost`, `currency` and `fx_rate`. Takes up to a few minutes.',
     inputSchema: {
@@ -693,9 +692,9 @@ const TOOLS = [
     name: 'authenticate',
     description:
       'Explain how to connect LetsFG so this server can search and book. Connecting is one tap at ' +
-      'https://letsfg.co/connect and needs no card. Search works straight away. The card is asked ' +
-      'for only at the first booking: book_flight returns an add_card_url for a 0.00 Revolut setup, ' +
-      'nothing charged.\n\n' +
+      'https://letsfg.co/connect and needs no card. Search works straight away. The traveller ' +
+      'pays on letsfg.co when they book: if book_flight returns a letsfg.co link (add_card_url or ' +
+      'pay_url), give it to them.\n\n' +
       'Call with no arguments. It returns the current instructions and add_card_url. A PERSON must ' +
       'approve once in a browser — there is no endpoint that mints a token from card details, so do ' +
       'not ask the user for card numbers and do not try to automate this step.\n\n' +
@@ -703,7 +702,7 @@ const TOOLS = [
       'supports remote MCP servers and approve it, or (b) any OAuth-capable client can register ' +
       'itself — see https://letsfg.co/for-agents, section "Option B". Both land on the same ' +
       'one-tap approval at letsfg.co/connect.\n\n' +
-      'RETIRED 2026-09-02: the Stripe lanes (setup_url, setup_session_id, payment_method_id, ' +
+      'RETIRED 2026-09-02: the old card lanes (setup_url, setup_session_id, payment_method_id, ' +
       'card_token) and every token they issued. Passing them now fails.\n\n' +
       'This does NOT create a Developer API billing account.',
     inputSchema: {

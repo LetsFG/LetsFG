@@ -8,7 +8,7 @@
 >
 > To search and book flights, connect LetsFG as an MCP server at
 > <https://letsfg.co/mcp>. Approving it opens
-> <https://letsfg.co/connect>: one tap, no card. A card is asked for at the first booking.
+> <https://letsfg.co/connect>: one tap, no card. The traveller pays on letsfg.co when they book.
 > See <https://letsfg.co/for-agents>.
 
 LetsFG is available as a Python SDK, JavaScript SDK, MCP server, and remote MCP endpoint. Works with ChatGPT, Claude, Perplexity, OpenClaw, Claude Desktop, Cursor, Windsurf, and any MCP-compatible agent.
@@ -44,7 +44,7 @@ pip install letsfg
 Provides:
 
 - `LetsFG` client class with `search()`, `book()`, `me()`, `resolve_location()`. `unlock()` and `setup_payment()` call routes retired on 2026-09-08 and now answer `410 Gone`
-- Server-side search via letsfg.co — Ryanair, Wizz Air, EasyJet, Norwegian, AirAsia, IndiGo, Qatar Airways, LATAM, Finnair, and every other airline
+- Server-side search via letsfg.co — live fares from more than 200 airlines
 - CLI command `letsfg` with all operations (`letsfg auth` connects at letsfg.co/connect and stores the token)
 - Typed response models: `FlightSearchResponse`, `UnlockResponse`, `BookingResponse`, `AgentProfile`
 - Exception classes: `AuthenticationError`, `PaymentRequiredError`, `OfferExpiredError`
@@ -131,7 +131,7 @@ If your client supports remote MCP servers, connect directly without installing 
 https://letsfg.co/mcp
 ```
 
-This is the recommended way in. In ChatGPT, Claude and Perplexity there is nothing to paste: LetsFG is an [official ChatGPT app](https://chatgpt.com/plugins/plugin_asdk_app_6aafcdf439548191a43b4ed668fc4a9c), is in [Claude's connector directory](https://claude.ai/directory/letsfg) and is an [official Perplexity plugin](https://www.perplexity.ai/plugins/connectors/letsfg) (Perplexity Pro or Max). Elsewhere, point your client at the URL and approve the connection: the OAuth consent step opens <https://letsfg.co/connect>: one tap, no card. The token your client receives searches straight away. The card is asked for at the first booking, in a 0.00 Revolut setup (any card, or Revolut Pay / Google Pay — no Revolut account needed). A Developer API key also works (`X-API-Key` header) for the paid product.
+This is the recommended way in. In ChatGPT, Claude and Perplexity there is nothing to paste: LetsFG is an [official ChatGPT app](https://chatgpt.com/plugins/plugin_asdk_app_6aafcdf439548191a43b4ed668fc4a9c), is in [Claude's connector directory](https://claude.ai/directory/letsfg) (verified by Anthropic) and is an [official Perplexity plugin](https://www.perplexity.ai/plugins/connectors/letsfg) (Perplexity Pro or Max). Elsewhere, point your client at the URL and approve the connection: the OAuth consent step opens <https://letsfg.co/connect>: one tap, no card. The token your client receives searches straight away. The traveller pays on letsfg.co when they book, by card, Apple Pay or Google Pay; the card details never reach your agent or LetsFG. A Developer API key also works (`X-API-Key` header) for the paid product.
 
 ```bash
 # Claude Code
@@ -145,6 +145,8 @@ claude mcp add --transport http letsfg https://letsfg.co/mcp
 
 ### Available Tools
 
+These are the tools of the local `letsfg-mcp` package. The hosted server at `https://letsfg.co/mcp` has more: flexible dates, multi-city, price watch, hotels to reserve now and pay later, and cards in the chat. See [all its tools](mcp.md#all-tools).
+
 **Flights**
 
 | Tool | Description | Auth |
@@ -152,16 +154,16 @@ claude mcp add --transport http letsfg https://letsfg.co/mcp
 | `search_flights` | Search via the letsfg.co server-side engine | Bearer or API key |
 | `resolve_location` | Convert city names to IATA codes | API key |
 | `unlock_flight_offer` | **RETIRED 2026-09-08** — the route answers `410 Gone`. There is no unlock step on either lane; call `book_flight` (MCP) or `POST /flights/book` (Developer API) directly | API key |
-| `book_flight` | Start the booking: the price shown is held on the connected card, a LetsFG booking agent buys the ticket, and the hold is captured only against a real PNR. Returns a `booking_ref` in seconds; the booking takes 4–11 min | Bearer or API key |
-| `get_flight_booking` | Poll a started booking every 20–30 s: `booking_in_progress` → `completed` (PNR) / `failed` (hold released) / `needs_attention` (do not book again) | Bearer |
+| `book_flight` | Start the booking at the price shown. Returns a `booking_ref` in seconds; the booking takes 4–11 min. If the answer carries a letsfg.co link (`add_card_url` or `pay_url`), the traveller opens it to pay | Bearer or API key |
+| `get_flight_booking` | Poll a started booking every 20–30 s: `booking_in_progress` → `completed` (PNR) / `failed` (the money goes back) / `needs_attention` (do not book again) | Bearer |
 
-**Hotels** — searching needs no card; booking needs one. Either credential works.
+**Hotels**
 
 | Tool | Description | Auth |
 |------|-------------|------|
 | `resolve_hotel_city` | Resolve a place name to the supplier city id `search_hotels` needs. Call this first | API key |
 | `search_hotels` | Search real, bookable rates, every rate type. Each offer says `refundable` / `free_cancellation_until`. Takes up to a few minutes | API key |
-| `book_hotel` | Book one rate. The **full price is held** on the payment method and captured only once the hotel confirms; a failed booking releases the hold. `guests` needs one name per person in the room, children included (adults first). Returns a `booking_job_id`, not a booking | API key + card |
+| `book_hotel` | Book one rate. The **full price is held** and taken only once the hotel confirms; a failed booking releases the hold. `guests` needs one name per person in the room, children included (adults first). Returns a `booking_job_id`, not a booking | API key |
 | `get_hotel_booking` | Poll the booking job until `succeeded`, `failed` or `attention` (a person is confirming it; the hold is kept — do not book again). **Never call `book_hotel` again while a job is running** | API key |
 | `cancel_hotel_booking` | Cancel a refundable booking before `free_cancellation_until` (the refund is shown on the rate) | API key |
 
@@ -169,7 +171,7 @@ claude mcp add --transport http letsfg https://letsfg.co/mcp
 
 | Tool | Description | Auth |
 |------|-------------|------|
-| `authenticate` | Returns the current connect instructions and `add_card_url` (letsfg.co/connect). A person approves once in a browser; nothing is charged. The Stripe lanes it used to drive were retired on 2026-09-02 | none |
+| `authenticate` | Returns the current connect instructions and `add_card_url` (letsfg.co/connect). A person approves once in a browser; nothing is charged. | none |
 | `get_agent_profile` | View account info and usage stats | API key |
 | `load_resources` | Load the in-server usage guide | none |
 

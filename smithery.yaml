@@ -1,5 +1,6 @@
 # Smithery configuration for LetsFG MCP Server
-# Flights and hotels: search, book and cancel from any MCP agent.
+# Flights and hotels: search, book and cancel from any MCP agent. Live fares from more than 200 airlines.
+# The hosted server at https://letsfg.co/mcp adds reserve now, pay later, hotel price drops and price watch.
 # Flight search returns in 8-10s and can include split tickets (two tickets,
 # two sellers, one trip) - always flagged with self_transfer: unprotected.
 # https://smithery.ai/docs/publishing
@@ -14,7 +15,7 @@ startCommand:
         description: "LetsFG Developer API key (look-to-book search: 200 free after every booking, then $0.01). Get one at letsfg.co/developers. Reaches both flights and hotels. Not needed if you set LETSFG_BEARER_TOKEN — the free token reaches both too."
       LETSFG_BEARER_TOKEN:
         type: string
-        description: "FREE token for flights AND hotels. Get one via 'letsfg auth' (connects a card at letsfg.co/connect, nothing charged). The same card authorises both products, so no Developer API account is needed. Hotel booking holds the price on the card and charges it only once the hotel confirms."
+        description: "FREE token for flights AND hotels. Get one via 'letsfg auth' (one tap at letsfg.co/connect, no card). No Developer API account is needed. The traveller pays on letsfg.co when they book."
     required: []
   commandFunction: |-
     (config) => ({

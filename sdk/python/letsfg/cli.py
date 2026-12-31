@@ -41,9 +41,9 @@ app = typer.Typer(
     name="letsfg",
     help=(
         "LetsFG — Agent-native flight search & booking.\n\n"
-        "Search hundreds of airlines at raw airline prices via the LetsFG cloud.\n"
+        "Search live fares from more than 200 airlines via the LetsFG cloud.\n"
         "Authenticate once with `letsfg auth` (one tap at letsfg.co/connect, no\n"
-        "card), then search. The card is asked for at your first booking.\n\n"
+        "card), then search. You pay on letsfg.co when you book.\n\n"
         "Quick start: letsfg auth && letsfg search GDN BCN 2026-06-15\n"
         "Round trip:  letsfg search LON BCN 2026-04-01 --return 2026-04-08"
     ),
@@ -566,13 +566,11 @@ def auth(
     """Connect at letsfg.co/connect. One tap, no card, nothing charged.
 
     Registers this client (OAuth 2.1 + PKCE, loopback redirect), opens the
-    connect page, and stores the token in ~/.letsfg/config.json. The card is
-    asked for at your first booking (a 0.00 Revolut setup). A PERSON approves it
+    connect page, and stores the token in ~/.letsfg/config.json. A PERSON approves it
     once in a browser — there is no endpoint that mints a token from card
     details, so never ask a user for a card number.
 
-    You pay the fare only when you book, and it is held, not taken, until the
-    airline confirms. The access token lasts about an hour and refreshes itself
+    You pay on letsfg.co when you book. The access token lasts about an hour and refreshes itself
     from the stored refresh token.
 
     Unrelated to `letsfg register`, which belongs to the
@@ -612,9 +610,7 @@ def unlock(
         "letsfg unlock was retired on 2026-09-08 and the endpoint answers 410 Gone.\n\n"
         "There is no unlock step any more. Book directly:\n"
         "  letsfg book <offer_id> --search-id <search_id> --passenger '{...}' --email you@example.com\n\n"
-        "The fare is HELD on your connected payment method and captured only once a real airline "
-        "PNR exists, which is what unlock existed to protect against. If the fare moves at "
-        "checkout you are asked to accept or decline it."
+        "If the fare moves at checkout you are asked to accept or decline it."
     )
 
 
@@ -739,8 +735,7 @@ def _print_book_result(result: dict) -> None:
     ref = result.get("booking_ref")
     # A DECLINE CARRIES A booking_ref TOO (its pay-another-way link is followed under it), so the error decides first.
     if ref and not result.get("error"):
-        print("\n  Booking started. The fare is held on the connected card - it is captured")
-        print("  only once the airline confirms with a PNR (usually 4-11 minutes).")
+        print("\n  Booking started. It usually takes 4-11 minutes.")
         print(f"    booking_ref: {ref}")
         print(f"    Check on it:  letsfg booking {ref}   (add --wait to poll until it settles)\n")
         return
@@ -764,7 +759,7 @@ def _print_book_result(result: dict) -> None:
             print("    Your card was not charged again - it was declined minutes ago for the same reason.")
         pay = str(result.get("pay_url") or "").strip()
         if pay:
-            print("\n    Pay for this booking another way (any card, Apple Pay, Google Pay or Revolut Pay):")
+            print("\n    Pay for this booking another way (card, Apple Pay or Google Pay):")
             print(f"    {pay}")
             print("    The booking starts by itself once it is paid.")
             ref = result.get("booking_ref")
@@ -835,7 +830,7 @@ def booking(
         print(f"\n  ✓ Booked. PNR: {result.get('pnr')}")
         print(f"    Charged: {result.get('charged_amount')} {result.get('currency') or ''}\n")
     elif state == "failed":
-        print("\n  Booking failed - the hold was released, nothing was charged.")
+        print("\n  Booking failed - nothing was booked and the hold was released.")
         print(f"    Reason: {result.get('failure_reason') or result.get('decline_reason') or '(none given)'}\n")
     elif state == "needs_attention":
         print("\n  A person at LetsFG is checking this booking. Do not book it again.")

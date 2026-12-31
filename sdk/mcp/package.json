@@ -1,8 +1,8 @@
 {
   "name": "letsfg-mcp",
-  "version": "2026.5.80",
+  "version": "2026.5.81",
   "mcpName": "io.github.LetsFG/letsfg",
-  "description": "LetsFG MCP Server — flight and hotel search and booking for ChatGPT, Claude, Cursor, Windsurf and any MCP agent. Hundreds of airlines, plus bookable hotel rates with pay-later terms, and every rate says whether it is refundable.",
+  "description": "LetsFG MCP Server — search and book flights and hotels from ChatGPT, Claude, Cursor, Windsurf and any MCP agent. Live fares from more than 200 airlines and bookable hotel rates. The hosted server at letsfg.co/mcp adds reserve now, pay later, hotel price drops and price watch.",
   "main": "dist/index.js",
   "bin": {
     "letsfg-mcp": "dist/index.js"

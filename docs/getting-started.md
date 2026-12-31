@@ -8,7 +8,7 @@
 >
 > To search and book flights, connect LetsFG as an MCP server at
 > <https://letsfg.co/mcp>. Approving it opens
-> <https://letsfg.co/connect>: one tap, no card. A card is asked for at the first booking.
+> <https://letsfg.co/connect>: one tap, no card. The traveller pays on letsfg.co when they book.
 > See <https://letsfg.co/for-agents>.
 
 <div class="docs-callout">
@@ -19,11 +19,11 @@
 
 | Mode | Best for | Setup | Search cost | Booking |
 |------|----------|-------|-------------|---------|
-| **MCP** (`letsfg.co/mcp`, OAuth) | Agents, chat apps, apps with their own users. Flights and hotels | Connect and approve (one tap, no card); the card is added at the first booking | Free | `book_flight` / `book_hotel` over the MCP — the traveller approves by e-mail, the fare is held on the card and captured against a real PNR |
-| **Developer API** (`X-API-Key`) | High-volume companies. Flights and hotels | Register, then choose how bookings are paid | Flights look-to-book: 200 free after every booking, then $5.00 per 500. Hotels: 1,000 free after every hotel booking | `POST /flights/book` — fare held on the connected method, captured against a real PNR. No booking fee, no transaction fee |
+| **MCP** (`letsfg.co/mcp`, OAuth) | Agents, chat apps, apps with their own users. Flights and hotels, price watch, reserve now and pay later | Connect and approve (one tap, no card) | Free, within search credits | `book_flight` / `book_hotel` over the MCP — the traveller approves and pays on letsfg.co |
+| **Developer API** (`X-API-Key`) | High-volume companies. Flights and hotels | Register, top up $5 or more, then choose how bookings are paid | Flights look-to-book: 200 free after every booking, then $5.00 per 500. Hotels: 1,000 free after every hotel booking | `POST /flights/book` — fare held, taken only against a real PNR. No booking fee, no transaction fee |
 
 **Hotels are on the same connection as flights.** Over the MCP: `search_hotels`, `get_hotel_results`, `book_hotel`.
-Searching needs no card; booking asks for one, as a flight booking does. See [MCP](mcp.md#hotels).
+Some refundable rooms can be [reserved now and paid later](mcp.md#reserve-now-pay-later). See [MCP](mcp.md#hotels).
 
 ## Option A: the MCP
 
@@ -31,7 +31,7 @@ All search runs server-side at letsfg.co. No local browsers or Playwright requir
 
 ### 1. Connect once
 
-Connect LetsFG as an MCP server at `https://letsfg.co/mcp` and approve the connection. The consent step opens <https://letsfg.co/connect>: one tap, no card. The card is asked for at your first booking, in a 0.00 Revolut setup — any card, or Revolut Pay / Google Pay; no Revolut account needed, and the card details go to Revolut, never to LetsFG. Nothing is charged until you book, and even then the money is held, not taken, until the airline confirms.
+Connect LetsFG as an MCP server at `https://letsfg.co/mcp` and approve the connection. The consent step opens <https://letsfg.co/connect>: one tap, no card. The traveller pays on letsfg.co when they book, by card, Apple Pay or Google Pay; the card details never reach your agent or LetsFG.
 
 That works in claude.ai and Claude Desktop (LetsFG is in Claude's connector directory: add it at [claude.ai/directory/letsfg](https://claude.ai/directory/letsfg), no URL to paste; once added it works in the Claude phone app too), Claude Code (`claude mcp add --transport http letsfg https://letsfg.co/mcp`), ChatGPT (LetsFG is an official ChatGPT app: add it from [its ChatGPT app page](https://chatgpt.com/plugins/plugin_asdk_app_6aafcdf439548191a43b4ed668fc4a9c), no URL to paste), Perplexity (LetsFG is an official Perplexity plugin: connect it from [its Perplexity plugin page](https://www.perplexity.ai/plugins/connectors/letsfg); needs Perplexity Pro or Max), Cursor, Windsurf — anything that speaks remote MCP with OAuth. In a chat app the token is carried for you. Building your own app or agent: [MCP: connect an app or agent](mcp.md).
 
@@ -62,9 +62,9 @@ Search is free, within search credits per account that refill through the day (`
 
 ### 3. Book
 
-Booking works exactly like the website checkout, on the connected card. The price shown is **held** (not taken), a LetsFG booking agent buys the ticket from the seller, and the hold is captured only once a real airline PNR exists. If the booking fails, the hold is released and nothing is charged. Every offer a search returns is bookable this way — there is no unlock step and no separate LetsFG fee.
+Every offer a search returns can be booked, and the price shown is the total. There is no unlock step.
 
-Over the MCP: `book_flight` answers `confirmation_required` and LetsFG e-mails the traveller an **Approve** button. Nothing is held until they press it. Then poll `get_flight_booking` every 20–30 s until `completed` (PNR) or `failed`. A booking takes 4–11 minutes.
+Over the MCP: `book_flight` answers `confirmation_required`. Then the traveller reviews the booking in the chat, approves it and pays on letsfg.co (some bookings are approved from an e-mail LetsFG sends). Poll `get_flight_booking` every 20–30 s until `completed` (PNR) or `failed`. A booking takes 4–11 minutes. If the price went up, the traveller is asked first. If a booking fails, they get a full refund.
 
 Building an app or an agent? Use the MCP for booking, flights and hotels both: [MCP: connect an app or agent](mcp.md) has the OAuth flow and every call.
 
@@ -160,7 +160,7 @@ The profile response shows whether payment is ready, whether API access is enabl
 | `401 API key is required` | Search was attempted without `X-API-Key` | Register first and send the returned key |
 | `402 top_up_required` | This account never topped up | `POST /agents/top-up` ($5 or more), open the `checkout_url` and pay |
 | `402 search_allowance_exhausted` | The look-to-book allowance is used up | Book a flight (resets it) or `POST /agents/top-up` to buy a block |
-| `410` on `setup-payment` / `hosted-checkout` | Retired with Stripe on 2026-09-08 | Call `POST /agents/top-up` and open the `checkout_url` |
+| `410` on `setup-payment` / `hosted-checkout` | Retired on 2026-09-08 | Call `POST /agents/top-up` and open the `checkout_url` |
 
 ## Search flags
 

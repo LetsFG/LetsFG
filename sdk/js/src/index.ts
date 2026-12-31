@@ -1,7 +1,7 @@
 /**
  * LetsFG — Agent-native flight search & booking SDK for Node.js/TypeScript.
  *
- * Server-side engine covers hundreds of airlines. Free search via PFS Bearer token
+ * Live fares from more than 200 airlines, searched server-side. Free search via PFS Bearer token
  * or prepaid Developer API. Zero external JS dependencies. Uses native fetch (Node 18+).
  *
  * @example
@@ -730,8 +730,7 @@ export class LetsFG {
    * `refundable`, `free_cancellation_until` (refundable rates only),
    * `cancellation_policy` and its own `session_id`.
    *
-   * `price` is the supplier's cost plus `markup_rate` (6.4% for Revolut Pay or an
-   * EEA-issued card, 8.3% for a card issued outside the EEA); nothing is added at
+   * `price` is the supplier's cost plus `markup_rate`; nothing is added at
    * booking. Keep the chosen offer whole: bookHotel() needs its `session_id`,
    * `combination_id_v2`, `price`, `expected_cost`, `currency` and `fx_rate`.
    */
@@ -770,8 +769,8 @@ export class LetsFG {
   /**
    * Start a booking. Returns a job immediately — it does NOT book inline.
    *
-   * What happens, in order: the offer's full `price` is HELD on the Revolut
-   * payment method connected to this account (authorised, not taken); LetsFG
+   * What happens, in order: the offer's full `price` is HELD on the
+   * payment method of this account (authorised, not taken); LetsFG
    * books the room with the supplier and pays the supplier itself; the hold is
    * captured only once the supplier has confirmed. If the booking fails for any
    * reason, the hold is released and nothing is charged. There is no

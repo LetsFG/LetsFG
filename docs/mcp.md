@@ -1,6 +1,8 @@
 # MCP: connect an app or agent
 
-Everything LetsFG does is on one MCP server: flight search, hotel search and booking both. Flight search covers every airline in the world plus the major booking sites, with each flight's on-time record.
+Everything LetsFG does is on one MCP server: flight search, hotel search and booking both. Flight search returns live fares from more than 200 airlines, with each flight's on-time record. Hotel search returns bookable rates with one total price, free cancellation dates and rooms that can be reserved now and paid later.
+
+It is the same server behind the official [ChatGPT app](https://chatgpt.com/plugins/plugin_asdk_app_6aafcdf439548191a43b4ed668fc4a9c), the [Claude directory](https://claude.ai/directory/letsfg) listing (verified by Anthropic) and the official [Perplexity plugin](https://www.perplexity.ai/plugins/connectors/letsfg). People planned more than 57,000 trips with AI on it in 2026.
 
 | | |
 |---|---|
@@ -11,7 +13,7 @@ Everything LetsFG does is on one MCP server: flight search, hotel search and boo
 
 There are two ways in:
 
-- **You use a chat app** (Claude, ChatGPT, Cursor...): add the server and approve it once. See [Use it in a chat app](#use-it-in-a-chat-app).
+- **You use a chat app** (ChatGPT, Claude, Perplexity, Cursor...): add the server and approve it once. See [Use it in a chat app](#use-it-in-a-chat-app).
 - **You are building an app or an agent**: your users connect their LetsFG account to your app with OAuth, and your app calls the MCP tools with that user's token. Start at [Build your own client](#build-your-own-client).
 
 One token per user covers flights and hotels. You don't need anything else: no API key, no second token, no other endpoint.
@@ -22,6 +24,8 @@ One token per user covers flights and hotels. You don't need anything else: no A
 - **Claude Code:** `claude mcp add --transport http letsfg https://letsfg.co/mcp`
 - **ChatGPT:** LetsFG is an official ChatGPT app: add it from [its ChatGPT app page](https://chatgpt.com/plugins/plugin_asdk_app_6aafcdf439548191a43b4ed668fc4a9c), no URL to paste.
 - **Perplexity:** LetsFG is an official Perplexity plugin: connect it from [its Perplexity plugin page](https://www.perplexity.ai/plugins/connectors/letsfg), no URL to paste. Perplexity needs a Pro or Max plan to connect plugins.
+- **Grok:** + menu, **Add connector**, **Custom**, then paste `https://letsfg.co/mcp`.
+- **Hermes Agent:** install it from the [Hermes Agent marketplace](https://hermes-agent.nousresearch.com/marketplace/letsfg).
 - **Cursor, Windsurf and any other client with remote MCP + OAuth:** add `https://letsfg.co/mcp`. See [Cursor](quickstart-cursor.md) and [Windsurf](quickstart-windsurf.md).
 
 Approving the connection opens `letsfg.co/connect`. The person signs in with their e-mail and taps **Approve**.
@@ -109,11 +113,13 @@ Discovery documents, if your OAuth library wants them:
 
 1. `search_flights` with `origin`, `destination` (IATA airport or city codes; `find_airports` turns a name into codes) and `date_from`. Add `return_from` for a round trip, and `adults`/`children` for more people. It returns a `search_id`.
 2. `get_flight_results` with the `search_id`. Call it again while the search is still running. Each offer has an `offer_id` and its full price.
-3. `book_flight` with `search_id`, `offer_id` and `passengers`: every traveller's full name, date of birth, gender, nationality, e-mail, phone, address and passport. A traveller already saved on the account can be booked by name alone. Offers expire after about 15 minutes, so book from a fresh search.
+3. `book_flight` with `search_id`, `offer_id` and `passengers`: every traveller's full name, date of birth, gender, nationality, e-mail, phone and address. No passport is needed to start: if the trip needs one, LetsFG asks the traveller for it on a secure letsfg.co page after they have paid. A traveller already saved on the account can be booked by name alone. Offers expire after about 15 minutes, so book from a fresh search.
    Use the traveller's real details: the airline sends the e-ticket to that e-mail and checks the name against the passport. Placeholder data makes the booking fail.
 4. `get_flight_booking` with the `booking_ref`, every 20 to 30 seconds, until `completed` (the airline's booking reference is in the answer) or `failed`.
 
-Also there: `search_flights_flexible_dates`, `search_multi_city_flights`, `get_flight_details` (each leg, aircraft, on-time record), `stop_flight_booking`, `answer_booking_question` (a question the booking is waiting on, such as a changed price).
+Also there: `search_flights_flexible_dates`, `search_multi_city_flights`, `explore_destinations` (where to go when the place is open: "somewhere warm in January"), `get_flight_details` (each leg, aircraft, on-time record), `stop_flight_booking`, `answer_booking_question` (a question the booking is waiting on, such as a higher price).
+
+Trips made of separate tickets are marked as such in the results.
 
 ## Hotels
 
@@ -123,15 +129,32 @@ Also there: `search_flights_flexible_dates`, `search_multi_city_flights`, `get_f
 4. `book_hotel` with the chosen rate's `booking_handle`, **unchanged**, plus `guests`, `email` and `phone`.
 5. `get_hotel_booking` with the `booking_job_id` until `status` is `succeeded` or `failed`.
 
-`cancel_hotel_booking` cancels a refundable stay before its free-cancellation date. What a cancellation gives back is on each rate and on the approval page.
+`cancel_hotel_booking` cancels a refundable stay before its free-cancellation date, and everything paid goes back. The guest confirms the cancellation by e-mail. Each rate says before booking whether it is refundable and until when.
+
+### Reserve now, pay later
+
+Some refundable rooms can be reserved without paying: no payment, no card, no deposit. The hotel books the room in the guest's name at the price shown, and that price does not go up while the reservation lasts.
+
+- Search with `reserve_now_pay_later: true` to keep only these rooms. Their offers carry `pay_later_until`, the last day to pay.
+- Book the rate with `book_hotel` as usual. On the review the guest presses **Book now, pay by &lt;day&gt;** and sees the total and the last day to pay first.
+- Until they pay, they can cancel at no cost. If they have not paid by that day, LetsFG cancels the room and nothing is owed.
+- A reserved room counts as a booking for the [24-hour rule](#how-a-booking-is-paid-and-approved) between a flight and a hotel.
+
+### When the price drops
+
+While a refundable stay can still be cancelled for free and LetsFG has not yet paid the hotel, LetsFG may keep checking its price. If the same room, with the same meals and free cancellation until at least the same date, gets cheaper, LetsFG can book it again at the lower price and give part of the saving back to the guest's card. A reserved, unpaid room simply costs less. The guest is told by e-mail. There is nothing to call. Terms: [letsfg.co/en/terms](https://letsfg.co/en/terms#hotel-price-drop).
+
+## Price watch
+
+`watch_price` follows the price of a flight trip or a hotel stay the traveller is not ready to book. LetsFG sends no e-mail and does not check on its own: `check_price` checks any price older than about 10 hours again and says when one got cheaper. Run it from a daily scheduled task in the assistant; the answer of `watch_price` carries the prompt to schedule.
 
 ## How a booking is paid and approved
 
 `book_flight` and `book_hotel` never take money by themselves.
 
-1. The call answers `confirmation_required`, and LetsFG e-mails the traveller an **Approve** button.
-2. The traveller presses it and pays on `letsfg.co`. The first time, they add a card there (Revolut checkout; the card details never reach you or LetsFG). If the account has no card yet, the answer may also carry an `add_card_url` or `pay_url` to show them.
-3. The price is **held** on the card, not taken. LetsFG books with the airline or hotel and takes the money only once the booking is confirmed. If the booking fails, the hold is released.
+1. The call answers `confirmation_required`. The traveller reviews the booking in the chat and approves it; some bookings are approved from an **Approve** e-mail LetsFG sends instead.
+2. They pay on `letsfg.co`, by card, Apple Pay or Google Pay. The card details never reach you or LetsFG. If the answer carries a `pay_url` or an `add_card_url`, show it to them.
+3. LetsFG books with the airline or hotel. If the price went up in the meantime, the traveller is asked first. If the booking fails, they get a full refund.
 
 Other answers you can get from a booking call:
 
@@ -139,18 +162,18 @@ Other answers you can get from a booking call:
 |---|---|
 | `setup_required` / `missing_fields` | A traveller detail is missing. `still_needed` says which. Send them and call again. |
 | `invalid_fields` | A detail is wrong. Each one has a `reason`. |
-| `payment_method_required` | No card on the account. Show the traveller `add_card_url`. |
+| `payment_method_required` | The traveller still has to pay. Show them the letsfg.co link in the answer (`add_card_url` or `pay_url`). |
 | `booking_started` | This trip was already approved a moment ago. It is not started twice. |
 
 Booking states (`get_flight_booking` / `get_hotel_booking`):
 
 | State | Meaning |
 |---|---|
-| `awaiting_approval` | The traveller has not pressed Approve yet. Nothing is held. |
+| `awaiting_approval` | The traveller has not approved and paid yet. |
 | `approval_expired`, `not_started` | Nothing was booked. |
 | `booking_in_progress` | Flights: booking now (4 to 11 minutes). A hotel books within a few minutes of approval. |
 | `completed` / `succeeded` | Booked. The confirmation is in the answer. |
-| `failed` | Not booked, and the hold is released. The reason is in the answer. |
+| `failed` | Not booked, and the traveller gets a full refund. The reason is in the answer. |
 | `needs_attention` / `attention` | A person at LetsFG is checking it. Don't book the same trip again. |
 
 Whole trips: a flight and a hotel are always two separate bookings. Once one is booked, the other for overlapping dates can be booked 24 hours later (EU package-travel law). The answer says when.
@@ -159,7 +182,7 @@ Whole trips: a flight and a hotel are always two separate bookings. Once one is 
 
 | Area | Tools |
 |---|---|
-| Flights | `find_airports`, `search_flights`, `search_flights_flexible_dates`, `search_multi_city_flights`, `get_flight_results`, `present_flight_options`, `get_flight_details`, `find_deals` |
+| Flights | `find_airports`, `search_flights`, `search_flights_flexible_dates`, `search_multi_city_flights`, `get_flight_results`, `present_flight_options`, `get_flight_details`, `explore_destinations`, `present_destinations`, `find_deals` |
 | Flight booking | `book_flight`, `get_flight_booking`, `answer_booking_question`, `stop_flight_booking` |
 | Hotels | `resolve_hotel_city`, `search_hotels`, `get_hotel_results`, `present_hotel_options`, `get_hotel_details` |
 | Hotel booking | `book_hotel`, `get_hotel_booking`, `cancel_hotel_booking` |
@@ -185,5 +208,5 @@ From then on, every booking made with your users' tokens is credited to your app
 ## Don't
 
 - Don't scrape letsfg.co's pages or call its website routes (`/api/hotels/...` and the like) from your app. They are for the website, change without notice, and bookings made around the MCP are not credited to you. (The `letsfg` CLI and SDKs are fine: they use the same OAuth connection.)
-- Don't ask the traveller for card details. Cards are only ever added on letsfg.co.
+- Don't ask the traveller for card details. They only ever pay on letsfg.co.
 - The [Developer API](api-guide.md) (API keys, look-to-book billing) is a separate product for high-volume companies. You don't need it to build on LetsFG.

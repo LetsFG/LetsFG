@@ -1,8 +1,8 @@
 {
   "name": "letsfg",
   "displayName": "LetsFG - Flights & Hotels",
-  "version": "1.0.0",
-  "description": "Search and book flights and hotels from Cursor: every airline in the world, every airport in a city, bag prices and on-time records, plus live hotel rates with the total price.",
+  "version": "1.1.0",
+  "description": "Search and book flights and hotels from Cursor: live fares from more than 200 airlines, bag prices and on-time records, hotels to reserve now and pay later, and price watch.",
   "author": {
     "name": "LetsFG",
     "email": "contact@letsfg.co"

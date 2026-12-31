@@ -17,11 +17,8 @@ Configure the LetsFG MCP server for your AI coding agent.
 
 The way in is the remote server at `https://letsfg.co/mcp`. Your
 client runs OAuth; the consent step opens <https://letsfg.co/connect>: one tap,
-no card. The card is asked for at the first booking (any card, or Revolut Pay /
-Google Pay) in a 0.00 Revolut setup — nothing is charged, no Revolut account
-needed. The token the client receives searches for free and books once the card
-is added. Booking holds the fare on that card, a LetsFG booking agent buys the ticket, and the hold is
-captured only once a real airline PNR exists.
+no card. The token the client receives searches for free. The traveller pays on letsfg.co when they
+book, and gets a full refund if the booking fails.
 
 ```bash
 # Claude Code
@@ -185,9 +182,9 @@ export LETSFG_API_KEY=trav_your_api_key
 
 | Tool | Description |
 |------|-------------|
-| `search_flights` | Search hundreds of airlines for flights via the LetsFG cloud engine |
+| `search_flights` | Live fares from more than 200 airlines |
 | `resolve_location` | Convert city names to IATA codes |
-| `book_flight` | Start a booking with one traveller's details. The traveller approves by e-mail, then the fare is held on their card, returns a `booking_ref` in seconds |
+| `book_flight` | Start a booking with one traveller's details. The traveller approves and pays on letsfg.co. Returns a `booking_ref` in seconds |
 | `get_flight_booking` | Poll a booking every 20–30 s (4–11 min): `booking_in_progress` → `completed` (PNR) / `failed` (hold released) / `needs_attention` |
 | `unlock_flight_offer` | **RETIRED 2026-09-08** — answers `410 Gone`; call `book_flight` directly |
 

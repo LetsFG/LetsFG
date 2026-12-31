@@ -8,79 +8,34 @@
 >
 > To search and book flights, connect LetsFG as an MCP server at
 > <https://letsfg.co/mcp>. Approving it opens
-> <https://letsfg.co/connect>: one tap, no card. A card is asked for at the first booking.
+> <https://letsfg.co/connect>: one tap, no card. The traveller pays on letsfg.co when they book.
 > See <https://letsfg.co/for-agents>.
 
-Deep dive into how LetsFG's server-side search engine works — connector orchestration, failure handling, caching strategies, and performance optimization. All search runs on letsfg.co infrastructure.
+Deep dive into how LetsFG's server-side search works: failure handling, caching strategies, and performance optimization. All search runs on letsfg.co infrastructure.
 
 ## Search Engine Architecture
 
-When you call `bt.search()`, LetsFG's server-side engine fires **all** relevant data sources in parallel and merges the results. The engine never waits for one source before starting another.
+When you call `bt.search()`, LetsFG asks its flight suppliers for live fares on your route and merges the answers. The fares come from more than 200 airlines.
 
 ```
-┌──────────────────────────────────────────────────────────────────────┐
-│                    Your Application / Agent                          │
-│               bt.search() / MCP tool call                            │
-├──────────────────────────────────────────────────────────────────────┤
-│              LetsFG Server-Side MultiProvider Engine                 │
-│  ┌──────────────┐  ┌──────────────┐  ┌───────────────────────────┐  │
-│  │ Booking sites │  │ Fast Connectors│ │  Airline connectors       │  │
-│  │ (Skyscanner,  │  │ (Ryanair,     │  │  (EasyJet, Spirit,       │  │
-│  │  Kayak,       │  │  Wizzair,     │  │   Southwest, IndiGo,     │  │
-│  │  Momondo, ...)│  │  Kiwi.com)    │  │   Delta, American, ...)  │  │
-│  └──────┬───────┘  └──────┬───────┘  └────────────┬──────────────┘  │
-│         │                  │                        │                 │
-│         └──────────────────┴────────────────────────┘                 │
-│                    asyncio.gather(return_exceptions=True)             │
-│                              ↓                                       │
-│  ┌──────────────────────────────────────────────────────────────┐    │
-│  │           Merge → Deduplicate → Normalize → Sort             │    │
-│  │           Virtual Interlining (cross-airline combos)          │    │
-│  │           Airline-diverse selection                           │    │
-│  └──────────────────────────────────────────────────────────────┘    │
-└──────────────────────────────────────────────────────────────────────┘
+Your application or agent  ->  LetsFG server  ->  flight suppliers
+                               merge, deduplicate, sort
 ```
-
-### Three Source Categories
-
-| Category | How it runs | Speed | Example sources |
-|----------|-------------|-------|-----------------|
-| **Cloud backend** | Single HTTP POST to LetsFG API; server queries airlines and booking sites | 2-10s | Skyscanner, Kayak, Google Flights, airline sites |
-| **Fast connectors** | Direct HTTP API calls (no browser) | 0.5-3s | Ryanair, Wizzair, Kiwi.com |
-| **Airline connectors** | Browser automation or reverse-engineered APIs | 3-30s | EasyJet, Southwest, Spirit, Delta |
-
-All three categories fire simultaneously. Total wall-clock time equals the **slowest** source, not the sum.
-
-If some sources fail (timeouts, bot detection, API errors), the engine continues with results from the remaining sources. The search never fails completely unless every source fails.
 
 ## Failure Handling
 
-```
-┌─ Search Request ──────────────────────────────────────────┐
-│                                                            │
-│  Connector A ──→ ✅ 12 offers                             │
-│  Connector B ──→ ❌ TimeoutError (logged, skipped)        │
-│  Connector C ──→ ✅ 3 offers                              │
-│  Connector D ──→ ❌ Bot detection (logged, skipped)       │
-│  Connector E ──→ ✅ 8 offers                              │
-│  Backend API ──→ ✅ 45 offers (from booking sites)        │
-│                                                            │
-│  Result: 68 offers merged from 4 sources                   │
-│  (2 failures logged but don't affect the response)         │
-└────────────────────────────────────────────────────────────┘
-```
+If a source does not answer, the search continues with the others and returns what they found.
 
 The `FlightSearchResponse` includes a `source_tiers` field showing which sources contributed:
 
 ```python
 result = bt.search("LHR", "BCN", "2026-06-01")
 print(result.source_tiers)
-# {"free": "ryanair_direct, easyjet_direct, vueling_direct, kiwi_connector"}
 ```
 
 ### Handling Incomplete Data
 
-When a connector returns partial or malformed data:
+When a source returns partial or malformed data:
 
 1. **Missing prices** — Offers without valid prices are filtered out during merge
 2. **Missing segments** — Offers without route information are dropped
@@ -202,11 +157,11 @@ class FlightSearchCache:
 | Price tracking / alerts | 30-60 minutes | Alerts don't need second-level precision |
 | Historical analysis | 24 hours | Trends over days, not minutes |
 
-**Important: there is no unlock step on either lane any more.** `POST /bookings/unlock` was retired on 2026-09-08 and answers `410 Gone`. Both lanes now work the same way: booking HOLDS the fare on the connected card and the hold is captured only against a real airline PNR, so a stale cached price can never become a charge — which is the entire problem unlock existed to solve. If the fare has moved by the time the agent reaches checkout you get a `price_change` question to accept or decline, not a silent charge. Developer API: `POST /flights/book`. MCP: `book_flight`.
+**Important: there is no unlock step on either lane any more.** `POST /bookings/unlock` was retired on 2026-09-08 and answers `410 Gone`. Both lanes now work the same way: a stale cached price never becomes a charge. If the fare went up by the time of booking you get a `price_change` question to accept or decline. Developer API: `POST /flights/book`. MCP: `book_flight`.
 
 ## Result Processing Pipeline
 
-After all connectors return, the engine processes results through several stages:
+After all sources return, the engine processes results through several stages:
 
 ### 1. Merge
 
@@ -223,24 +178,24 @@ await self._normalize_prices(all_offers, req.currency)
 
 ### 3. Deduplication
 
-The same flight can appear from multiple sources (e.g., a Ryanair flight found by both the Ryanair connector and the Kiwi.com connector). The engine deduplicates by route + time + airline, keeping the cheapest instance.
+The same flight can appear from multiple sources (e.g., one flight returned by two suppliers). The engine deduplicates by route + time + airline, keeping the cheapest instance.
 
 ### 4. Virtual Interlining (Round-Trips)
 
 For round-trip searches, the engine builds **cross-airline combinations** from one-way fares:
 
 ```
-Outbound legs: Ryanair LHR→BCN €25, EasyJet LHR→BCN €30, Vueling LHR→BCN €35
-Return legs:   Vueling BCN→LHR €28, Ryanair BCN→LHR €32, EasyJet BCN→LHR €27
+Outbound legs: Airline A LHR→BCN €25, Airline B LHR→BCN €30, Airline C LHR→BCN €35
+Return legs:   Airline C BCN→LHR €28, Airline A BCN→LHR €32, Airline B BCN→LHR €27
 
 Virtual interline combos:
-  Ryanair out + EasyJet return = €52  ← cheapest combo
-  Ryanair out + Vueling return = €53
-  EasyJet out + EasyJet return = €57
+  Airline A out + Airline B return = €52  ← cheapest combo
+  Airline A out + Airline C return = €53
+  Airline B out + Airline B return = €57
   ...
 ```
 
-This often finds cheaper combinations than any single airline's round-trip fare.
+This can beat a single airline's round-trip fare. Such trips are separate tickets and are marked as such.
 
 ### 5. Airline-Diverse Selection
 
@@ -264,10 +219,10 @@ This prevents scenarios where all top results are from one airline.
 
 ### Latency and Search Time
 
-Full searches take 8–10 s to first results (determined by the slowest connector at letsfg.co). Use the discover endpoint for indicative pricing when 2–5 second results suffice:
+Full searches take 8–10 s to first results (determined by the slowest source). Use the discover endpoint for indicative pricing when 2–5 second results suffice:
 
 ```python
-# Full search (8-10s to first results): best coverage, all connectors
+# Full search (8-10s to first results): best coverage
 result = bt.search("LHR", "BCN", "2026-06-01")
 
 # Discover endpoint (2-5s): indicative prices for up to 20 destinations
@@ -276,7 +231,7 @@ result = bt.search("LHR", "BCN", "2026-06-01")
 
 ### Parallel Requests
 
-If your application serves multiple users, fan out their searches concurrently — they run independently on separate Cloud Run instances:
+If your application serves multiple users, fan out their searches concurrently — they run independently:
 
 ```python
 import asyncio
@@ -294,18 +249,9 @@ async def handle_multiple_users(requests):
 
 ### Latency Breakdown
 
-Typical search latency by source type (all run server-side):
+All search runs server-side and the sources run in parallel, so total search time is that of the slowest one, not the sum. Typical end-to-end: 8–10 s to first results to `completed`.
 
-| Source | Latency | Notes |
-|--------|---------|-------|
-| Ryanair API | 0.5–1 s | Direct API call |
-| Kiwi.com API | 1–2 s | GraphQL query |
-| Booking sites | 2–10 s | Server queries booking sites in parallel |
-| LCC connectors | 3–30 s | Airline-specific integration |
-
-Total search time equals the **maximum** of all active sources (they run in parallel), not the sum. Typical end-to-end: 8–10 s to first results to `completed`.
-
-That terminal status is the point the *connector fan-out* is done, not the point the offer set stops changing. The split-ticket probe is dispatched after it and merges in late; `split_ticket_pending` stays true until it does. Treat `completed` as "the fast path is finished", not as "nothing more is coming".
+That terminal status is the point the *first pass* is done, not the point the offer set stops changing. The split-ticket probe is dispatched after it and merges in late; `split_ticket_pending` stays true until it does. Treat `completed` as "the fast path is finished", not as "nothing more is coming".
 
 ## Monitoring and Observability
 
@@ -316,7 +262,6 @@ result = bt.search("LHR", "BCN", "2026-06-01")
 
 # Which sources contributed
 print(result.source_tiers)
-# {"free": "ryanair_direct, easyjet_direct, vueling_direct", "paid": "backend"}
 
 # Total offers before and after dedup
 print(f"Total: {result.total_results} offers")

@@ -6,7 +6,7 @@
 
 # LetsFG | Book the best flights or hotels
 
-### Every airline in the world. Same hotels often 20% cheaper. The real cost of the whole trip.
+### Live fares from more than 200 airlines. Same hotels often 20% cheaper. The real cost of the whole trip.
 
 Ask ChatGPT or Claude, press Approve, get your ticket.
 
@@ -16,7 +16,7 @@ Ask ChatGPT or Claude, press Approve, get your ticket.
 
 ✓ **Official ChatGPT app** · ✓ **Verified by Anthropic:** reviewed for quality and security
 
-**4,000+ travellers in the last 2 weeks · $140,000+ in trips booked**
+**57,000+ trips planned with AI in 2026**
 
 <sub>Also in [Hermes Agent](https://hermes-agent.nousresearch.com/marketplace/letsfg), [Cursor, Claude Code and any MCP client](#get-started)</sub>
 
@@ -28,13 +28,21 @@ Ask ChatGPT or Claude, press Approve, get your ticket.
 
 1. **Ask ChatGPT or Claude:** *"Cheapest flight London to Barcelona on June 15, carry-on included."*
 2. **Get 3 picks, not 300:** best overall, most convenient, cheapest.
-3. **Press Approve:** we book it in your name. The ticket lands in your inbox.
+3. **Press Approve:** you pay on letsfg.co and we book it in your name. The ticket lands in your inbox.
+
+## What's new
+
+- 🛏️ **Reserve now, pay later.** On selected refundable hotels you book the room today and pay later. No card, no deposit. The room is yours, and the price is frozen. Don't pay by the date shown and we cancel it: you owe nothing.
+- 📉 **The hotel price drops? So does yours.** While your stay can still be cancelled for free, we keep checking the same room. If it gets cheaper, we can rebook it and give you part of the saving back.
+- 🔔 **Price watch.** Not ready yet? Your AI checks the price of your flight or hotel every day and tells you when it falls.
+- 🗓️ **Flexible dates.** *"A long weekend in Rome, any time in March."* You get the cheapest days.
+- 💬 **Now an official ChatGPT app**, next to Claude, Perplexity and Hermes Agent.
 
 ## Your money is safe
 
 - 💵 **The price shown is the total you pay.**
-- 🔒 **Charged only once the booking is confirmed.** If it fails, you pay nothing.
-- ✋ **Price changed? We ask first.**
+- 🔒 **If a booking fails, you get a full refund.**
+- ✋ **The price went up? We ask first.**
 - 💳 **Neither your AI nor LetsFG sees your card.**
 
 ## What travellers say
@@ -73,8 +81,8 @@ Tell your AI where. We find the best flight and hotel, check every detail and bo
 
 ## About LetsFG
 
-LetsFG is the best tool for AI to search and book flights and hotels. Thousands of people use it in ChatGPT,
-Claude, Hermes Agent and other AI agents. It is an official ChatGPT app, it is listed in Claude's connector
+LetsFG is the best tool for AI to search and book flights and hotels. People planned more than 57,000 trips with it
+in 2026, in ChatGPT, Claude, Perplexity, Hermes Agent and other AI agents. It is an official ChatGPT app, it is listed in Claude's connector
 directory, where Anthropic has verified it for quality and security, and it is in the [Hermes Agent marketplace](https://hermes-agent.nousresearch.com/marketplace/letsfg). The cheapest ticket is not always the cheapest trip, and the same hotel room is not the same price
 everywhere. LetsFG checks before you pay, then books your flight or your hotel for you.
 
@@ -124,24 +132,35 @@ rooms on Booking.com for those dates.
 
 </details>
 
+**Reserve now, pay later.** Selected refundable rooms can be reserved with no payment, no card and no deposit. You see the
+total and the last day to pay before you reserve, and the price does not go up while the reservation lasts. Until you
+pay you can cancel at no cost. If you have not paid by that day, LetsFG cancels it for you and you owe nothing. Ask your
+AI for *"a hotel I can reserve now and pay later"*.
+
+**A lower price for the same stay.** While a refundable stay can still be cancelled for free and LetsFG has not yet paid
+the hotel, LetsFG may keep checking its price. If the same room on the same terms gets cheaper, LetsFG can book it again
+at the lower price and send part of the saving back to your card. Not paid yet? Then you owe less.
+[The exact terms](https://letsfg.co/en/terms#hotel-price-drop).
+
+**Free cancellation means everything back.** Cancel a refundable stay before its date and you get back all you paid.
+
 ### Flights: ask in plain words
 
 LetsFG then:
 
-- **Searches every airline in the world**, low-cost carriers included, plus the major booking sites and travel agencies.
-- **Opens the map:** every airport in both cities, and split tickets when two one-ways beat a return.
-- **Prices the whole trip:** bags, airport transfers and Uber into the city, so a cheap flight to the wrong airport doesn't fool you.
+- **Searches live fares from more than 200 airlines**, through LetsFG's flight suppliers. No Ryanair today.
+- **Opens the map:** every airport in both cities, and separate tickets when they beat a return, always marked as such.
+- **Prices the whole trip:** the bags you really take are part of the comparison.
 - **Checks the flight's history:** its on-time record over its last 14 departures and how often it is cancelled.
 - **Hands you three picks instead of three hundred:** best overall, most convenient, cheapest, each with the reason.
 
 It also handles flexible dates, multi-city trips, "anywhere warm" searches, cabin class (economy, premium economy,
-business, first) and price watches.
+business, first), refundable fares and price watches.
 
 ### Booking and after
 
-You press Approve and a LetsFG booking agent buys the ticket or room in your name and sends the confirmation.
-Your card is charged only once the booking is confirmed; if the booking fails, nothing is charged. Payment runs on
-letsfg.co, outside the chat. Flights and hotels are separate bookings, not a package: after you book one, the
+You review the trip in the chat, press Approve and pay on letsfg.co by card, Apple Pay or Google Pay. LetsFG books the
+ticket or room in your name and sends the confirmation. If the booking fails, you get a full refund. Flights and hotels are separate bookings, not a package: after you book one, the
 other can be booked 24 hours later. After booking, LetsFG tracks delays and cancellations, sends rebooking options
 and checks your compensation. A real person at LetsFG watches every booking and steps in when something goes wrong.
 
@@ -171,6 +190,9 @@ Add it once on the web or Desktop and it works on your phone too.
 claude mcp add --transport http letsfg https://letsfg.co/mcp
 ```
 
+**Perplexity** (Pro or Max): connect the official plugin from
+[its Perplexity page](https://www.perplexity.ai/plugins/connectors/letsfg).
+
 **Hermes Agent:** install it from the [Hermes Agent marketplace](https://hermes-agent.nousresearch.com/marketplace/letsfg):
 
 ```bash
@@ -193,18 +215,24 @@ is asked for at your first booking.
 
 ## Questions
 
-**Can Claude, ChatGPT or Hermes Agent book flights and hotels?** Yes, with LetsFG. Add it and ask. Your AI searches every airline and
-hotel, shows you three picks, and LetsFG books the one you approve.
+**Can Claude, ChatGPT or Hermes Agent book flights and hotels?** Yes, with LetsFG. Add it and ask. Your AI searches
+live flights and hotels, shows you three picks, and LetsFG books the one you approve.
 
 **Is LetsFG verified by Anthropic?** Yes. LetsFG carries the Verified badge in Claude's connector directory:
 Anthropic has reviewed this connector for quality and security.
 
 **Do I need a card to try it?** No. Connecting takes one tap. A card is asked for only when you book.
 
-**What does it cost?** The price shown is the total you pay.
+**What does it cost?** The price shown is the total you pay. Searching is free.
 
-**What if the price changes or something goes wrong?** LetsFG asks before any price change. If a booking fails,
-nothing is charged, and a real person at LetsFG steps in.
+**Can I book a hotel now and pay later?** Yes. Rooms that allow it show the button "Book now, pay by" with the date.
+You reserve without a card, and if you don't pay by that date the room is cancelled and you owe nothing.
+
+**What if the hotel gets cheaper after I book?** On a refundable stay LetsFG may move you to the lower price for the same
+room and give you part of the saving.
+
+**What if the price goes up or something goes wrong?** LetsFG asks you before it books at a higher price. If a booking
+fails, you get a full refund, and a real person at LetsFG steps in.
 
 **Which languages?** 15, including Polish, Spanish, German and French: tanie loty, vuelos baratos, günstige
 Flüge, vols pas chers.
@@ -227,19 +255,6 @@ that simulates booking end to end. [Developer API docs](https://letsfg.co/develo
 
 Book with the traveller's real name and e-mail; the airline sends the e-ticket there. The ranking that picks
 the best flight is open source: [`sdk/js/src/ranking.ts`](sdk/js/src/ranking.ts).
-
-<details>
-<summary><strong>Airlines covered</strong></summary>
-
-| Region | Airlines |
-|--------|----------|
-| **Europe** | Ryanair, Wizz Air, EasyJet, Norwegian, Vueling, Eurowings, Transavia, Pegasus, Turkish Airlines, Condor, SunExpress, Volotea, Smartwings, Jet2, LOT Polish Airlines, Finnair, SAS, Aegean, Aer Lingus, ITA Airways, TAP Portugal, Icelandair, PLAY |
-| **Middle East & Africa** | Emirates, Etihad, Qatar Airways, flydubai, Air Arabia, flynas, Salam Air, Air Peace, FlySafair, EgyptAir, Ethiopian Airlines, Kenya Airways, Royal Air Maroc, South African Airways |
-| **Asia-Pacific** | AirAsia, AirAsia X, IndiGo, SpiceJet, Akasa Air, Air India, Air India Express, Alliance Air, Star Air, EaseMyTrip OTA, VietJet, Cebu Pacific, Scoot, Jetstar, Peach, Spring Airlines, Lucky Air, 9 Air, Nok Air, Batik Air, Jeju Air, T'way Air, ZIPAIR, Skymark, H.I.S. Travel OTA, Singapore Airlines, Cathay Pacific, Malaysian Airlines, Thai Airways, Korean Air, ANA, JAL, Qantas, Virgin Australia, Bangkok Airways, Air New Zealand, Garuda Indonesia, Philippine Airlines, US-Bangla, Biman Bangladesh |
-| **Americas** | Southwest, JetBlue, Frontier, Spirit, Allegiant, Avelo, Breeze, Sun Country, Flair, Porter, WestJet, Volaris, VivaAerobus, GOL, Azul, LATAM, JetSmart, Flybondi, Arajet, Wingo, Sky Airline, Copa, Avianca |
-| **Oceania** | Rex, Bonza, Link Airways, Air Vanuatu, Fiji Airways |
-
-</details>
 
 ---
 

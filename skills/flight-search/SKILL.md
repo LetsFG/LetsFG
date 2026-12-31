@@ -1,8 +1,8 @@
 ---
 name: flight-search
 description: >-
-  Search and book flights across hundreds of airlines plus the major booking sites, with
-  than OTAs. Returns raw airline prices via the letsfg.co server-side search engine.
+  Search and book flights: live fares from more than 200 airlines, with each flight's
+  on-time record, via the letsfg.co server-side search engine.
   Use when user asks to "find flights",
   "search flights", "book a flight", "compare airline prices", "find cheap flights",
   "fly from X to Y", "find connections", "find layover options", or any flight-related
@@ -10,7 +10,7 @@ description: >-
   non-flight travel bookings.
 metadata:
   author: LetsFG - github.com/LetsFG
-  version: '1.0.0'
+  version: '1.1.0'
 ---
 
 # Flight Search
@@ -26,16 +26,17 @@ metadata:
 > <https://letsfg.co/connect> is one tap and needs no card. Then search and book.
 > See <https://letsfg.co/for-agents>.
 
-Agent-native flight search and booking via the LetsFG cloud engine. Hundreds of airlines plus the major booking sites,
-Compares airlines and the major booking sites in one pass, with per-flight reliability history.
+Agent-native flight search and booking via LetsFG: live fares from more than 200 airlines, with each flight's
+on-time record.
 
-**Agent flow (MCP at `https://letsfg.co/mcp`):** `search_flights` (free) → `get_flight_results` → `book_flight` → the traveller approves by e-mail → `get_flight_booking`. Once approved, the price shown is held on the traveller's card (not taken), a LetsFG booking agent buys the ticket from the seller, and the hold is captured only once a real airline PNR exists. A failed booking releases the hold — nothing charged. It takes 4–11 minutes. There is no unlock step. Building your own app: [docs/mcp.md](../../docs/mcp.md).
+**Agent flow (MCP at `https://letsfg.co/mcp`):** `search_flights` (free) → `get_flight_results` → `book_flight` → the traveller approves and pays on letsfg.co (some bookings are approved from an e-mail LetsFG sends) → `get_flight_booking`. If the price went up, they are asked first. If the booking fails, they get a full refund. It takes 4–11 minutes. There is no unlock step. Building your own app: [docs/mcp.md](../../docs/mcp.md).
 
 ## Why Use This
 
-- **Hundreds of airlines** — one search covers Europe, Asia, Americas, Middle East, Africa, and Oceania simultaneously
-- **Zero price bias** — no demand inflation, no cookie tracking, no surge pricing. Raw airline prices every time
-- **Virtual interlining** — finds cross-airline connections (e.g., Ryanair outbound + Wizz Air return) that save 30–50%
+- **More than 200 airlines** — live fares, every airport in both cities
+- **One total** — the price shown is the total the traveller pays
+- **More than one search** — on the MCP: flexible dates, multi-city trips, "somewhere warm in January", and price watch
+- **Separate tickets when they are better** — always marked as such
 - **One tool call** — replaces thousands of tokens of browser automation, scraping, and HTML parsing
 - **Structured JSON** — prices, times, durations, stops, conditions, airline names
 
@@ -122,7 +123,7 @@ locations = bt.resolve_location("London")
 # Use city code "LON" for all airports, or specific airport "LHR"
 ```
 
-### 2. Search (FREE, Unlimited)
+### 2. Search (FREE)
 
 ```python
 flights = bt.search("LON", "BCN", "2026-04-01")
@@ -146,8 +147,8 @@ Search returns structured offers:
     "id": "off_xxx",
     "price": 89.50,
     "currency": "EUR",
-    "airlines": ["Ryanair"],
-    "route": "STN → BCN",
+    "airlines": ["Vueling"],
+    "route": "LGW → BCN",
     "duration_seconds": 7800,
     "stopovers": 0,
     "conditions": {
@@ -160,15 +161,12 @@ Search returns structured offers:
 
 ### 3. Unlock — RETIRED 2026-09-08
 
-There is no unlock step on either lane any more, and the route answers `410 Gone`. Unlock existed
-to confirm a live price before charging; booking now HOLDS the fare and captures only against a
-real airline PNR, so a moved price surfaces as a question to accept or decline rather than a
-surprise charge. Call `book_flight` (MCP) or `POST /flights/book` (Developer API) directly.
+There is no unlock step on either lane any more, and the route answers `410 Gone`. If the price went up by the
+time of booking, it comes back as a question to accept or decline. Call `book_flight` (MCP) or `POST /flights/book` (Developer API) directly.
 
 ### 4. Book (the price shown on the offer)
 
-The fare is **held** on the connected card, a LetsFG booking agent buys the ticket, and the hold
-is captured only against a real airline PNR; a failed booking releases it. `book()` starts the
+A LetsFG booking agent buys the ticket at the price shown. If the booking fails, the money goes back. `book()` starts the
 booking (4–11 minutes); `book_and_wait()` blocks until it settles.
 
 ```python
@@ -248,7 +246,7 @@ good_connections = [
 ]
 
 # Virtual interlining finds cross-airline combos automatically
-# e.g., Wizz Air GDN→VIE + Thai Airways VIE→BKK
+# e.g., LOT GDN→WAW + another airline WAW→BKK
 ```
 
 ## Error Handling

@@ -8,10 +8,10 @@
 >
 > To search and book flights, connect LetsFG as an MCP server at
 > <https://letsfg.co/mcp>. Approving it opens
-> <https://letsfg.co/connect>: one tap, no card. A card is asked for at the first booking.
+> <https://letsfg.co/connect>: one tap, no card. The traveller pays on letsfg.co when they book.
 > See <https://letsfg.co/for-agents>.
 
-Connect the remote MCP server once and Cursor's agent can search and book flights, and search and book hotels. Nothing to install.
+Connect the remote MCP server once and Cursor's agent can search and book flights and hotels: live fares from more than 200 airlines and bookable hotel rates, some to reserve now and pay later. Nothing to install.
 
 ## Option A: Remote MCP with the connect flow — **recommended**
 
@@ -33,7 +33,7 @@ Create `.cursor/mcp.json` in your project root (or the global config):
 
 Cursor prompts you to authenticate the server. The consent step opens <https://letsfg.co/connect>: tap **Approve**. No sign-up form and no card.
 
-The card is asked for at your first booking: `book_flight` returns a link where you add a card or use Revolut Pay / Google Pay, in a 0.00 setup. Any card works, no Revolut account is needed, and the card details go to Revolut — they never touch LetsFG. You pay the ticket price only when you book, and even then the money is held, not taken, until the airline confirms. The token Cursor receives is carried on every tool call.
+You pay on letsfg.co when you book, by card, Apple Pay or Google Pay. The card details never reach your AI or LetsFG. The connection carries the token for you.
 
 ### 3. Reload Cursor
 
@@ -49,7 +49,7 @@ Search is free, within search credits per account that refill through the day (`
 
 ## Option B: Local MCP server (`npx letsfg-mcp`)
 
-Use this only if you cannot use a remote server. It needs the token from the connect flow in its environment — either the one issued through the connect flow above, or one minted in the terminal with **`letsfg auth`**, which opens the same letsfg.co/connect page and writes `~/.letsfg/config.json`. (The old Stripe setup behind `letsfg auth` was retired on 2026-09-02 and its tokens revoked.)
+Use this only if you cannot use a remote server. It needs the token from the connect flow in its environment — either the one issued through the connect flow above, or one minted in the terminal with **`letsfg auth`**, which opens the same letsfg.co/connect page and writes `~/.letsfg/config.json`.
 
 ```json
 {
@@ -58,7 +58,7 @@ Use this only if you cannot use a remote server. It needs the token from the con
       "command": "npx",
       "args": ["-y", "letsfg-mcp"],
       "env": {
-        "LETSFG_BEARER_TOKEN": "your_card_backed_token"
+        "LETSFG_BEARER_TOKEN": "your_token"
       }
     }
   }
@@ -88,16 +88,16 @@ The agent will:
 2. `search_flights("SFO", "TYO", "2026-05-01")`, then `get_flight_results` for the late-landing split tickets
 3. Present options with prices
 4. Ask for the traveller's real details (name as on the passport, date of birth, gender, nationality, email, phone, address)
-5. `book_flight` — the price shown is held on your card, a LetsFG booking agent buys the ticket, and the hold is captured only against a real airline PNR. If it fails, the hold is released and nothing is charged
+5. `book_flight` — you review the trip, approve it and pay on letsfg.co. If the booking fails, you get a full refund
 6. `get_flight_booking` every 20–30 s until `completed` with the PNR (a booking takes 4–11 minutes)
 
 ## Troubleshooting
 
-**"payment_method_required" with an `add_card_url`** → the account has no card yet. Open the `add_card_url` and add one; nothing is charged.
+**`payment_method_required` with an `add_card_url` or `pay_url`** → the booking waits for the payment. Open the letsfg.co link in the answer.
 
-**"TOKEN_REVOKED"** → a token from the retired Stripe setup. Remove and re-add the server.
+**"TOKEN_REVOKED"** → a token from a retired sign-in. Remove and re-add the server.
 
-**A `402` on search** → you are on the Developer API key (Option C), not the connect flow. Remove the `X-API-Key` header to use the free lane, or top up $5 or more once with `POST /agents/top-up`. If the error is `search_allowance_exhausted`, book a flight (which resets the 200 free searches) or top up to buy a block.
+**A `402` on search** → you are on the Developer API key (Option C), not the connect flow. Remove the `X-API-Key` header to use the free lane, or top up once ($5 or more) with `POST /agents/top-up` if the error is `top_up_required`. If the error is `search_allowance_exhausted`, book a flight (which resets the 200 free searches) or top up to buy a block.
 
 **Tools not appearing** → Check `.cursor/mcp.json` is valid JSON. Reload window.
 

@@ -45,8 +45,8 @@ We aim to acknowledge reports within 48 hours and provide a fix or mitigation wi
 ## API Security Model
 
 - **API keys** authenticate all requests. Keep your key secret.
-- **Revolut** handles card storage and every charge on every lane, including the Developer API. Stripe was removed entirely on 2026-09-08 and its routes answer `410 Gone`. LetsFG never stores card numbers.
-- **Passenger data** (names, emails) is passed directly to the airline for booking. We do not store passenger PII beyond the booking transaction.
+- **Payments** run on letsfg.co through licensed payment providers. Card details are entered only in the provider's own fields; LetsFG never sees or stores card numbers.
+- **Passenger data** is used to book and is passed to the seller that books the trip. How it is stored and how to have it deleted: [privacy policy](https://letsfg.co/en/privacy).
 - **HTTPS only** — all API traffic is encrypted in transit.
 
 ## Responsible Disclosure

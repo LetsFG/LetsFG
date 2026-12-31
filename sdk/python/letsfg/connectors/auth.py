@@ -2,9 +2,7 @@
 Authentication for LetsFG Programmatic Flight Search (PFS).
 
 Connecting is one tap at letsfg.co/connect and needs no card; the token
-searches at once. The card is asked for only at the first booking: the booking
-returns an add_card_url for a 0.00 Revolut setup, nothing charged. You pay the
-fare only when you book, and it is held, not taken, until the airline confirms.
+searches at once. You pay on letsfg.co when you book.
 
 This is a normal OAuth 2.1 + PKCE authorization-code flow. LetsFG advertises
 authorization_endpoint = https://letsfg.co/connect and leaves /oauth/register
@@ -522,8 +520,7 @@ def connect_auth(open_browser: bool = True) -> str:
         ))
 
         print("\n  LetsFG needs you to approve this CLI once at letsfg.co/connect.")
-        print("  Nothing is charged now - a card is asked for at your first booking,")
-        print("  and the fare is held, not taken, until the airline confirms.\n")
+        print("  No card is needed now - you pay on letsfg.co when you book.\n")
         print("  Open this and approve:\n")
         print(f"     {auth_url}\n")
         print("  If this stops waiting before you approve, copy the address your browser")

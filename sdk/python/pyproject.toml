@@ -4,8 +4,8 @@ build-backend = "hatchling.build"
 
 [project]
 name = "letsfg"
-version = "2026.5.107"
-description = "Flights and hotels for AI agents. Server-side engine covers hundreds of airlines; hotels are real bookable inventory with pay-later terms, and every rate says whether it is refundable. Free flight search via Bearer token or prepaid Developer API."
+version = "2026.5.108"
+description = "Flights and hotels for AI agents: live fares from more than 200 airlines and bookable hotel rates, refundable and non-refundable. Free flight search with a one-tap sign-in, or a prepaid Developer API."
 readme = "README.md"
 license = {text = "MIT"}
 requires-python = ">=3.10"

@@ -1,9 +1,9 @@
 """
 LetsFG — Agent-native flight search & booking SDK.
 
-Search hundreds of airlines via the LetsFG cloud engine. Connect once at
-letsfg.co/connect -- one tap, no card -- then search instantly. The card is
-asked for at your first booking (a 0.00 Revolut setup, nothing charged).
+Live fares from more than 200 airlines, searched server-side. Connect once at
+letsfg.co/connect -- one tap, no card -- then search instantly. You pay on
+letsfg.co when you book.
 
 Quick start (CLI):
     letsfg auth               # one-time connect (one tap, no card), opens a browser
@@ -46,7 +46,7 @@ from letsfg.models import (
 )
 from letsfg.models.flights import PublicFlightOffer, to_public_offer
 
-__version__ = "2026.5.107"
+__version__ = "2026.5.108"
 __all__ = [
     "LetsFG",
     "LetsFGError",

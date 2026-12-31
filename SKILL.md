@@ -1,6 +1,6 @@
 ---
 name: letsfg
-description: "LetsFG — Agent-native flight and hotel search and booking API. Every airline in the world plus the major booking sites (Google Flights, Skyscanner, Kiwi, Kayak, Momondo), with per-flight reliability history and instant booking. Plus real bookable hotel rates, refundable and non-refundable: the price is held on the connected card and charged only once the hotel confirms. letsfg.co"
+description: "LetsFG — the best tool for AI agents to search and book flights and hotels. Live fares from more than 200 airlines with each flight's on-time record, bookable hotel rates with free cancellation, rooms to reserve now and pay later with no card, hotel price drops, price watch, flexible dates and multi-city trips. The traveller approves and pays on letsfg.co. letsfg.co"
 ---
 
 # SKILL.md — LetsFG Capabilities
@@ -22,7 +22,8 @@ description: "LetsFG — Agent-native flight and hotel search and booking API. E
 - **Name:** LetsFG
 - **Type:** API + SDK + MCP Server + CLI
 - **Purpose:** Agent-native flight and hotel search and booking
-- **Compatible agents:** ChatGPT, Claude, Perplexity, OpenClaw, Claude Desktop, Cursor, Windsurf, and any MCP-compatible client
+- **Compatible agents:** ChatGPT (official app), Claude (in its directory, verified by Anthropic), Perplexity (official plugin), Hermes Agent, OpenClaw, Grok, Cursor, Windsurf, and any MCP-compatible client
+- **Used for:** more than 57,000 trips planned with AI in 2026
 - **API Base URL:** `https://letsfg.co/developers/api/v1`
 - **MCP Endpoint:** `https://letsfg.co/mcp` (Streamable HTTP)
 - **Packages:** PyPI `letsfg` · npm `letsfg` · npm `letsfg-mcp`
@@ -38,7 +39,7 @@ description: "LetsFG — Agent-native flight and hotel search and booking API. E
 ## Skills
 
 ### search_flights
-Search every airline in the world AND the major booking sites (Google Flights, Skyscanner, Kiwi, Kayak, Momondo) in one call. Returns real-time prices plus per-flight reliability history.
+Search live fares from more than 200 airlines in one call. Returns real-time prices plus each flight's on-time record. On the MCP, `search_flights_flexible_dates`, `search_multi_city_flights` and `explore_destinations` cover open dates, several cities and open destinations.
 - **Cost:** FREE, within search credits per account that refill through the day
 - **Input:** origin (IATA), destination (IATA), date_from, optional: date_to, return_from, return_to, adults, children, infants, cabin_class (M/W/C/F), max_stopovers, currency, sort, limit
 - **Output:** List of flight offers with price, airlines, times, segments, conditions, passenger_ids
@@ -47,16 +48,15 @@ Search every airline in the world AND the major booking sites (Google Flights, S
 
 ### resolve_hotel_city
 Resolve a place name to the supplier city id that hotel search needs.
-- **Cost:** FREE (a card must still be on file)
+- **Cost:** FREE
 - **Endpoint:** `POST /api/v1/hotels/destinations`
 - **Input:** text (place name, e.g. "Warsaw")
 - **Output:** Matches, best first. Use `Id` as city_id and `Name` as city_name.
 
 ### search_hotels
 Search real, bookable hotel inventory.
-- **Cost:** FREE. Searching needs no card; an account with no card on file gets a daily number of
-  hotel searches. Booking needs a payment method on file and returns HTTP 402 without one.
-- **Auth:** Either a Developer API key (`X-API-Key`) or the OAuth token from the connect flow (MCP). The same card authorises flights and hotels.
+- **Cost:** FREE. A Developer API key needs one top-up of $5 or more first (`402 top_up_required`).
+- **Auth:** Either a Developer API key (`X-API-Key`) or the OAuth token from the connect flow (MCP).
 - **Endpoint:** `POST /api/v1/hotels/search`
 - **Input:** city_id, city_name, check_in, check_out, adults, children, child_ages, nationality, currency (USD by default), limit
 - **Output:** hotels[] each with offers[] carrying `price` (the all-in total the guest pays, in
@@ -65,20 +65,15 @@ Search real, bookable hotel inventory.
 - **Note:** Every rate type is sold, refundable and non-refundable — show `refundable` and
   `free_cancellation_until` before booking. Keep the chosen offer's `session_id` and
   `combination_id_v2`; booking needs both. `price` is what the guest pays.
+- **Reserve now, pay later (MCP only):** `reserve_now_pay_later: true` keeps rooms that can be reserved with no
+  payment, no card and no deposit. Their offers carry `pay_later_until`. Guide: [docs/mcp.md](docs/mcp.md#reserve-now-pay-later).
 - **Allowance:** 1,000 hotel searches free after every hotel booking, then blocks of 1,000 for
   $5.00 from prepaid balance.
 
-### search_transfers
-Search ground transfers — private cars, taxis, shared shuttles, airport express.
+### watch_price / check_price
+Follow the price of a flight trip or a hotel stay (MCP only).
 - **Cost:** FREE
-- **Input:** origin, destination, date, passengers
-- **Output:** Transfer options with prices and vehicle types
-
-### search_activities
-Search activities — tours, tickets, day trips (limited supplier coverage).
-- **Cost:** FREE
-- **Input:** location, date_from, date_to
-- **Output:** Activity options with prices, descriptions, availability
+- **How:** `watch_price` starts it. LetsFG sends no e-mail and does not check on its own: call `check_price` once a day from a scheduled task; it says when a price got cheaper.
 
 ### resolve_location
 Resolve city names to IATA airport/city codes.
@@ -88,43 +83,41 @@ Resolve city names to IATA airport/city codes.
 
 ### unlock_flight_offer
 **RETIRED 2026-09-08 — the route answers `410 Gone`.**
-- There is no unlock step on either lane. Booking holds the fare and captures only against a real PNR, which is what unlock existed to protect against. Call `book_flight` (MCP) or `POST /flights/book` (Developer API) instead.
+- There is no unlock step on either lane. Call `book_flight` (MCP) or `POST /flights/book` (Developer API) instead.
 - **Endpoint:** `POST /api/v1/bookings/unlock` — answers `410 Gone`, and the SDKs' `unlock()` fails the same way.
 
 ### book_flight
 Book an offer.
 - **MCP (`https://letsfg.co/mcp`):** `book_flight` with `search_id`, `offer_id` and `passengers`
-  (real details: full name, date of birth, gender, nationality, e-mail, phone, address, passport; a
-  traveller saved on the account can be booked by name). It answers `confirmation_required` and e-mails
-  the traveller an **Approve** button; nothing is held until they press it. Then the price shown is
-  **held** on their card (not taken), a LetsFG booking agent buys the ticket, and the hold is captured
-  only once a real airline PNR exists. If the booking fails the hold is released.
+  (real details: full name, date of birth, gender, nationality, e-mail, phone, address; a
+  traveller saved on the account can be booked by name). It answers `confirmation_required`; then
+  the traveller reviews the booking, approves it and pays on letsfg.co (some bookings are approved from an e-mail LetsFG sends).
+  A passport, when the trip needs one, is asked for on letsfg.co after paying. If a booking fails, they get a full refund.
   - Other answers: `setup_required` / `missing_fields` (with `still_needed`), `invalid_fields`,
-    `payment_method_required` (with `add_card_url`). Nothing is charged on any of them.
+    `payment_method_required` (with a letsfg.co link to pay).
   - Never call it twice for the same trip while one is in progress.
   - Guide: [docs/mcp.md](docs/mcp.md).
 - **Developer API:** `POST /api/v1/flights/book`. The same flow with no unlock step: the fare is held
-  on your card or reserved from your balance, a LetsFG booking agent buys the ticket, and the hold is captured
+  on your card or reserved from your balance, a LetsFG booking agent buys the ticket, and the money is taken
   only against a real airline PNR. No booking fee, no transaction fee.
   - **Prerequisite:** one paid top-up of $5 or more (`POST /api/v1/agents/top-up`); the money stays on the balance.
   - **Input:** search_id, offer_id, passengers (given_name, family_name, born_on, gender, email, phone_number, nationality, ...), contact_email, idempotency_key
-  - **Output:** `202` with `booking_id`, `held`, `charged: 0` and `poll_url`. Poll `GET /api/v1/flights/bookings/{booking_id}` until `terminal`: `completed` (`pnr`, `charged_amount`) | `failed` (hold released, nothing charged) | `needs_attention`.
+  - **Output:** `202` with `booking_id`, `held`, `charged: 0` and `poll_url`. Poll `GET /api/v1/flights/bookings/{booking_id}` until `terminal`: `completed` (`pnr`, `charged_amount`) | `failed` (the hold is released) | `needs_attention`.
 - **CRITICAL (both paths):** Use real passenger names (must match passport/ID) and real email (airline sends e-ticket there).
 
 ### get_flight_booking
-Where a booking started by `book_flight` has got to, by its `booking_ref`. `awaiting_approval` until the traveller presses Approve in the e-mail.
+Where a booking started by `book_flight` has got to, by its `booking_ref`. `awaiting_approval` until the traveller has approved and paid.
 - **Cost:** FREE. Poll every 20–30 s.
 - **States:** `booking_in_progress` (the agent is at the seller's checkout — keep waiting) →
-  `completed` (`pnr`, `charged_amount`, `currency` — booked) | `failed` (`failure_reason`; the hold was
-  released, nothing charged) | `needs_attention` (a human at LetsFG is checking it — do NOT book again;
+  `completed` (`pnr`, `charged_amount`, `currency` — booked) | `failed` (`failure_reason`; the
+  money goes back) | `needs_attention` (a human at LetsFG is checking it — do NOT book again;
   the traveller will be emailed). `updated_at_ms` says when it last moved.
 - Only `completed` with a PNR means booked.
 
 ### book_hotel
 Start a hotel booking. Returns a job, NOT a booking.
-- **Cost:** the offer's `price`. It is **held** on the connected card (not taken), LetsFG books the
-  room and pays the supplier, and the hold is captured only once the hotel confirms. A failed
-  booking releases the hold. No reservation fee, no deposit, no pay link.
+- **Cost:** the offer's `price`. On the MCP the guest approves and pays on letsfg.co. With a Developer API
+  key the price is held and taken once the hotel confirms. A failed booking is refunded in full.
 - **Endpoint:** `POST /api/v1/hotels/book`
 - **Input:** session_id (the chosen offer's), hotel_code, combination_id_v2, expected_price,
   expected_cost, currency, fx_rate, city_id, city_name, check_in, check_out, adults,
@@ -152,7 +145,7 @@ Collect the result of a booking started with `book_hotel`.
 - **Endpoint:** `GET /api/v1/hotels/booking/{booking_job_id}`
 - **Output:** status — `in_progress`, then `succeeded` (confirmation, total_price + currency = what
   the guest is charged, refundable, free_cancellation_until, terms with the full cancellation
-  ladder) | `failed` (`error`; the hold was released, nothing charged) | `attention` (`error`; a
+  ladder) | `failed` (`error`; the money goes back) | `attention` (`error`; a
   person at LetsFG is confirming the outcome with the supplier, the hold is kept — do NOT book again)
 - **Note:** the guest is e-mailed however the booking ends.
 
@@ -181,10 +174,8 @@ Get current agent's profile, usage stats, and payment status.
 ## Authentication
 
 **MCP (recommended — almost every agent):** a Bearer token from the connect flow.
-Connecting needs no card and nothing is charged. The card is asked for at the
-first booking, in a 0.00 Revolut setup at <https://letsfg.co/connect> (any card, or Revolut Pay / Google Pay; no Revolut
-account needed; card details never touch LetsFG). Search, flight booking and
-hotels all work with it.
+Connecting needs no card. The traveller pays on letsfg.co when they book, by card, Apple Pay or Google Pay; the card details never reach your agent or LetsFG.
+Search, flight booking and hotels all work with it.
 
 ```
 Authorization: Bearer eyJ...
@@ -218,8 +209,8 @@ Then top up $5 or more with `POST /api/v1/agents/top-up` and pay at the returned
 ### Flight and hotel booking — MCP (`https://letsfg.co/mcp`)
 
 ```
-Flights: search_flights → get_flight_results → book_flight → (traveller approves by e-mail) → get_flight_booking
-Hotels:  search_hotels  → get_hotel_results  → book_hotel  → (guest approves by e-mail)     → get_hotel_booking
+Flights: search_flights → get_flight_results → book_flight → (traveller approves and pays on letsfg.co) → get_flight_booking
+Hotels:  search_hotels  → get_hotel_results  → book_hotel  → (guest approves and pays on letsfg.co) → get_hotel_booking
 ```
 
 ### Flight Booking — Developer API (5 API calls)
@@ -235,7 +226,7 @@ Hotels:  search_hotels  → get_hotel_results  → book_hotel  → (guest approv
 ### Hotel Booking (MCP or Developer API key)
 
 ```
-1. MCP: a card is asked for at the first booking; Developer API: top up once (POST /api/v1/agents/top-up)
+1. MCP: nothing to do first; Developer API: top up once (POST /api/v1/agents/top-up)
 2. POST /api/v1/hotels/destinations        → Place name → city_id
 3. POST /api/v1/hotels/search              → Bookable rates (1,000 free after every hotel booking)
 4. POST /api/v1/hotels/book                → Holds the price; returns booking_job_id — NOT a booking
@@ -244,8 +235,8 @@ Hotels:  search_hotels  → get_hotel_results  → book_hotel  → (guest approv
 6. POST /api/v1/hotels/cancel              → Optional; free on a refundable rate before free_cancellation_until
 ```
 
-The full price is held on the card at step 4 and captured only once the hotel confirms; a failed
-booking releases the hold. There is no reservation fee, no deposit and no pay link. Never repeat
+The full price is held at step 4 and taken once the hotel confirms; a failed
+booking releases the hold. Never repeat
 step 4 while its job is running — poll it.
 
 ## CLI Usage
@@ -290,8 +281,7 @@ results = bt.search("LHR", "JFK", "2026-04-15")
 for offer in results.offers:
     print(f"{offer.price} {offer.currency} — {', '.join(offer.airlines)}")
 
-# Book — price shown on the offer, no unlock step. Holds the fare on the
-# connected card; a LetsFG agent buys the ticket; captured only on a real PNR.
+# Book — price shown on the offer, no unlock step. A LetsFG agent buys the ticket.
 result = bt.book(
     offer_id=results.offers[0].id,
     passengers=[{
@@ -355,14 +345,14 @@ The local server also accepts `LETSFG_API_KEY` instead, for the Developer API.
 
 | Tool | Description | Cost |
 |------|-------------|------|
-| `search_flights` | Search every airline in the world via server-side engine | FREE |
+| `search_flights` | Live fares from more than 200 airlines, with each flight's on-time record | FREE |
 | `resolve_location` | City name → IATA code | FREE |
-| `book_flight` | Start a booking. MCP: the traveller approves by e-mail, then the fare is held on their card; returns `booking_ref`. Developer API key: the same call, no unlock step | Price shown on the offer, no separate LetsFG fee |
-| `get_flight_booking` | Poll a booking every 20–30 s: `awaiting_approval` → `booking_in_progress` → `completed` (PNR) / `failed` (hold released) / `needs_attention` | FREE |
+| `book_flight` | Start a booking. MCP: the traveller approves and pays on letsfg.co; returns `booking_ref`. Developer API key: the same call, no unlock step | The price shown on the offer |
+| `get_flight_booking` | Poll a booking every 20–30 s: `awaiting_approval` → `booking_in_progress` → `completed` (PNR) / `failed` (the money goes back) / `needs_attention` | FREE |
 | `unlock_flight_offer` | **RETIRED 2026-09-08** — answers `410 Gone`. Call `book_flight` directly | — |
 | `resolve_hotel_city` | Place name → supplier city id for `search_hotels` | FREE |
 | `search_hotels` | Bookable hotel rates, refundable and non-refundable | FREE (1,000 per hotel booking) |
-| `book_hotel` | Start a hotel booking: the price is held, captured once the hotel confirms. Returns `booking_job_id` | The price on the offer |
+| `book_hotel` | Start a hotel booking, or reserve a room now and pay later (MCP). Returns `booking_job_id` | The price on the offer |
 | `get_hotel_booking` | Poll until `succeeded` / `failed` / `attention` | FREE |
 | `cancel_hotel_booking` | Cancel a refundable booking before `free_cancellation_until` (the refund is shown on the rate) | FREE |
 | `get_agent_profile` | View usage stats | FREE |
@@ -464,26 +454,26 @@ def search_with_retry(bt, origin, dest, date, max_retries=3):
 
 | Action | Cost |
 |--------|------|
-| Search (flights, transfers, activities) | **Free** |
+| Search flights | **Free** |
 | Resolve locations | **Free** |
 | Register agent | **Free** |
-| Connect a payment method | **Free** — nothing is charged to connect |
+| Connect | **Free**, no card |
 | View profile | **Free** |
-| Book flight (MCP, no unlock needed) | **The price shown on the offer** — held on the connected card, captured only on a real PNR; no separate LetsFG fee |
-| Book flight (Developer API) | **The price shown on the offer** — held, captured only on a real PNR; no booking fee, no transaction fee |
+| Book flight (MCP) | **The price shown on the offer**, paid on letsfg.co |
+| Book flight (Developer API) | **The price shown on the offer** — held, taken only on a real PNR; no booking fee, no transaction fee |
 | Hotel search | Free up to 1,000 searches after every hotel booking, then 1,000 for $5.00 |
-| Hotel booking | **The price shown on the offer** — held on the connected card, captured only once the hotel confirms. No reservation fee |
-| Hotel cancellation | A refundable rate can be cancelled before `free_cancellation_until`; the refund is shown on the rate. Otherwise refused |
+| Hotel booking | **The price shown on the offer** |
+| Reserve a hotel now (MCP) | **$0 today** on selected refundable rooms; pay by the date shown, or it is cancelled and nothing is owed |
+| Hotel cancellation | Free on a refundable rate before `free_cancellation_until`: everything paid goes back. Otherwise refused |
 
 ## Key Facts
 
-- Every airline in the world via server-side engine
-- Hotels via a wholesale hotel partner
-- No cookie tracking — the same search returns the same prices
-- Typically cheaper than booking through a single OTA, because it compares airlines and the major booking sites in one pass
+- Live fares from more than 200 airlines (no Ryanair today)
+- Bookable hotel rates, refundable and non-refundable; some to reserve now and pay later
+- If a refundable stay gets cheaper while it can still be cancelled for free, LetsFG may move it to the lower price and give part of the saving back
 - Real airline PNR codes and hotel confirmations
 - E-tickets sent directly to passenger email
 - Search is free, within search credits per account that refill through the day
-- MCP: book directly, no unlock step — once the traveller approves by e-mail, the fare is held on the connected card, a LetsFG booking agent buys the ticket, captured only once a real PNR exists; failed booking = hold released, nothing charged
+- MCP: book directly, no unlock step: the traveller reviews the booking, approves it and pays on letsfg.co (some bookings are approved from an e-mail LetsFG sends). If a booking fails, they get a full refund.
 - Developer API: `POST /flights/book` — the same hold-then-capture flow, then poll `GET /flights/bookings/{id}`. Search there is look-to-book (200 free after every booking) and there is no booking or transaction fee
 - API designed for machines, not browsers

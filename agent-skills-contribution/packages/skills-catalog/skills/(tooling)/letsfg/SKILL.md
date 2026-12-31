@@ -1,12 +1,11 @@
 ---
 name: letsfg
 description: >-
-  Agent-native flight and hotel search and booking via the letsfg.co server-side engine. Returns raw
-  prices from airlines and the major booking sites, with per-flight reliability history. Use when user asks to
+  Agent-native flight and hotel search and booking via the letsfg.co server-side engine. Live
+  fares from more than 200 airlines with each flight's on-time record, and bookable hotels. Use when user asks to
   "find flights", "search flights", "book a flight", "compare airline prices",
   "find cheap flights", "fly from X to Y", or any flight-related travel query.
-  Hotels search with no card and need one on file to book; either credential
-  reaches them. Do NOT use for car rentals or non-flight, non-hotel travel bookings.
+  Also for hotels, including rooms to reserve now and pay later. Do NOT use for car rentals or non-flight, non-hotel travel bookings.
 license: MIT
 metadata:
   author: LetsFG - github.com/LetsFG
@@ -15,15 +14,16 @@ metadata:
 
 # LetsFG
 
-Agent-native flight search and booking. Hundreds of airlines plus the major booking sites,
-Compares airlines and the major booking sites in one pass, with per-flight reliability history.
+Agent-native flight and hotel search and booking: live fares from more than 200 airlines, with each flight's on-time
+record, and bookable hotel rates. For a person, use the MCP at `https://letsfg.co/mcp`: it also has reserve now and
+pay later, hotel price drops and price watch.
 
-**Two-step flow:** Search (free) → Book (the price on the offer — held, and captured only against a real PNR)
+**Two-step flow:** Search (free) → Book (the price on the offer; the traveller pays on letsfg.co)
 
 ## Why Use This
 
-- **Hundreds of airlines in parallel** — Ryanair, EasyJet, Wizz Air, Southwest, AirAsia, Norwegian, Qantas, LATAM, Spirit, Frontier, IndiGo, VietJet, and more
-- **Zero price bias** — no demand inflation, no cookie tracking, no surge pricing. Raw airline prices every time
+- **More than 200 airlines** — live fares, every airport in both cities
+- **One total** — the price shown is the total the traveller pays
 - **One tool call** — replaces thousands of tokens of browser automation, scraping, and HTML parsing
 - **Structured JSON** — prices, times, durations, stops, conditions, airline names
 
@@ -108,7 +108,7 @@ locations = bt.resolve_location("London")
 # Use city code "LON" for all airports, or specific airport "LHR"
 ```
 
-### 2. Search (FREE, Unlimited)
+### 2. Search (FREE)
 
 ```python
 flights = bt.search("LON", "BCN", "2026-04-01")
@@ -132,8 +132,8 @@ Search returns structured offers:
     "id": "off_xxx",
     "price": 89.50,
     "currency": "EUR",
-    "airlines": ["Ryanair"],
-    "route": "STN → BCN",
+    "airlines": ["Vueling"],
+    "route": "LGW → BCN",
     "duration_seconds": 7800,
     "stopovers": 0,
     "conditions": {
@@ -273,7 +273,7 @@ except PaymentRequiredError:
 | `search` | Free | Yes | Yes |
 | `resolve_location` | Free | Yes | Yes |
 | `unlock` | **RETIRED 2026-09-08** — answers `410 Gone` | — | — |
-| `book` | The price on the offer — held, captured only on a real PNR | Only with `idempotency_key` | With key: yes |
+| `book` | The price on the offer | Only with `idempotency_key` | With key: yes |
 
 ## Reference Files
 

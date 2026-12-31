@@ -1,6 +1,6 @@
 site_name: LetsFG Docs
 site_url: https://letsfg.co/developers/docs
-site_description: Agent-native flight search and booking API. Every airline in the world plus the major booking sites, per-flight reliability history, instant booking. No Playwright.
+site_description: Search and book flights and hotels from any AI agent. Live fares from more than 200 airlines, hotels to reserve now and pay later, price watch. MCP, Python and JS SDKs, and a Developer API.
 site_author: LetsFG
 
 repo_url: https://github.com/LetsFG/LetsFG

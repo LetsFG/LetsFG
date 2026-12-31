@@ -3,14 +3,15 @@ info:
   title: LetsFG API
   version: 0.2.16
   description: |
-    Agent-native flight and hotel booking API. Hundreds of airlines with virtual interlining,
+    Agent-native flight and hotel booking API. Live fares from more than 200 airlines,
     plus real bookable hotel inventory — built for AI agents (ChatGPT, Claude, OpenClaw, Perplexity
     Computer, Cursor, Windsurf) and developers.
 
-    Hotels accept either a Developer API key (X-API-Key) or the free PFS token — the same card
-    authorises both. Searching needs no card; booking needs one on file. Booking holds
-    the full price on the connected card and captures it only once the hotel confirms; a failed
-    booking releases the hold. There is no reservation fee, no deposit and no pay link.
+    Hotels accept either a Developer API key (X-API-Key) or the free PFS token — one
+    credential reaches flights and hotels. A failed booking releases the hold.
+
+    Building for a traveller in a chat? Use the MCP at `https://letsfg.co/mcp` instead: it also has
+    reserve now and pay later, hotel price drops and price watch. See `docs/mcp.md`.
 
     ## How It Works
     1. **Register** — `POST /agents/register` returns your API key. No card needed.
@@ -36,7 +37,7 @@ info:
     Two paths:
 
     **PFS Bearer token** (free search + booking): one tap at <https://letsfg.co/connect>, no card.
-    The card is asked for at the first booking — a zero-amount Revolut setup, nothing charged. Obtained by
+    The traveller pays on letsfg.co when they book. Obtained by
     connecting the MCP server at `https://letsfg.co/mcp`, or via `letsfg auth`.
 
     **Developer API key** (look-to-book search, direct booking, hotels):
@@ -45,7 +46,7 @@ info:
     letsfg register --name my-agent --email you@example.com
     ```
 
-    > **Stripe was retired on 2026-09-08.** `/agents/setup-payment`, `/agents/hosted-checkout`,
+    > **Retired on 2026-09-08:** `/agents/setup-payment`, `/agents/hosted-checkout`,
     > `/agents/billing-portal` and the whole `/bookings/*` unlock-then-book lane now answer
     > `410 Gone` naming their replacement. Top up with
     > `POST /agents/top-up` and book with `POST /flights/book`.
@@ -180,7 +181,7 @@ components:
           items:
             type: string
           description: "Airlines operating the flights"
-          example: ["Ryanair"]
+          example: ["Vueling"]
         owner_airline:
           type: string
           description: "Primary operating airline"
@@ -238,7 +239,7 @@ components:
           description: "Whether this offer has been unlocked"
         source:
           type: string
-          description: "Data source (e.g. ryanair, amadeus, duffel)"
+          description: "Data source of the fare"
 
     FlightRoute:
       type: object
@@ -430,7 +431,7 @@ components:
               type: string
             type:
               type: string
-              description: "card | revolut_pay"
+              description: "The payment method used, e.g. card"
         developer_api:
           type: object
           properties:
@@ -733,7 +734,7 @@ paths:
       deprecated: true
       summary: "RETIRED — use POST /agents/top-up"
       description: |
-        Retired on 2026-09-08 together with Stripe. Answers `410 Gone` with the replacement path.
+        Retired on 2026-09-08. Answers `410 Gone` with the replacement path.
         Kept in the spec so an older integration is told what to call instead of getting a 404.
       tags: [Authentication]
       responses:
@@ -745,7 +746,7 @@ paths:
       operationId: searchFlights
       summary: Search flights
       description: |
-        Search hundreds of airlines. City codes (LON, NYC, PAR) expand to every airport in
+        Live fares from more than 200 airlines. City codes (LON, NYC, PAR) expand to every airport in
         that city.
 
         **Billing is look-to-book**: 200 searches free after every booking, then blocks of 500
@@ -944,8 +945,7 @@ paths:
         and, on a refundable rate, `free_cancellation_until`.
 
         `price` is the all-in total the guest pays, in `currency` (USD unless requested otherwise):
-        the supplier's cost plus 6.4% for Revolut Pay or an EEA-issued card, 8.3% for a card issued
-        elsewhere (`markup_rate`). `expected_cost` is the supplier's own figure, there only to be
+        the supplier's cost plus `markup_rate`. `expected_cost` is the supplier's own figure, there only to be
         sent back to booking. Keep the chosen offer's `session_id` and `combination_id_v2` —
         together they identify that exact rate, and booking needs both.
 
@@ -995,10 +995,8 @@ paths:
       operationId: bookHotel
       summary: Start a hotel booking (asynchronous)
       description: |
-        Returns a `booking_job_id`, **not** a booking. The full price is **held** on the connected
-        card (not taken), LetsFG books the room and pays the supplier, and the hold is captured
-        only once the hotel confirms. A failed booking releases the hold. There is no reservation
-        fee, no deposit and no pay link.
+        Returns a `booking_job_id`, **not** a booking. The full price is **held**, LetsFG books the room and pays the supplier, and the hold is captured
+        only once the hotel confirms. A failed booking releases the hold.
 
         A real booking takes minutes. Poll `GET /api/v1/hotels/booking/{booking_job_id}` until
         `status` is `succeeded`, `failed` or `attention`.
@@ -1182,7 +1180,7 @@ paths:
       deprecated: true
       summary: "RETIRED — use POST /flights/book"
       description: |
-        Retired on 2026-09-08 together with Stripe and answers `410 Gone`. Use
+        Retired on 2026-09-08 and answers `410 Gone`. Use
         `POST /flights/book`, which takes the `search_id` alongside the offer id, charges the
         payment method, and returns `202` with a `booking_id` to poll.
       tags: [Bookings]

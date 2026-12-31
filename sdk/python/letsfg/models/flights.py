@@ -566,6 +566,6 @@ class FlightSearchResponse(BaseModel):
         ),
     )
     pricing_note: str = Field(
-        default="Search is free and unlimited.",
+        default="Search is free.",
         description="Pricing transparency for agents",
     )

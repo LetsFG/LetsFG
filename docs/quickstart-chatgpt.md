@@ -8,11 +8,11 @@
 >
 > To search and book flights, connect LetsFG as an MCP server at
 > <https://letsfg.co/mcp>. Approving it opens
-> <https://letsfg.co/connect>: one tap, no card. A card is asked for at the first booking.
+> <https://letsfg.co/connect>: one tap, no card. The traveller pays on letsfg.co when they book.
 > See <https://letsfg.co/for-agents>.
 
-Add LetsFG once and ChatGPT can search and book flights and hotels: every airline in the world plus the
-major booking sites, with each flight's on-time record. Nothing to install.
+Add LetsFG once and ChatGPT can search and book flights and hotels: live fares from more than
+200 airlines, with each flight's on-time record, and bookable hotel rates. Nothing to install.
 
 ### 1. Add the app
 
@@ -29,10 +29,14 @@ The consent step opens <https://letsfg.co/connect>: tap **Approve**. No sign-up 
 
 > A hotel in Lisbon for 3 nights from May 16, under 120 EUR a night
 
+> A hotel in Rome in April that I can reserve now and pay for later
+
+> Watch this price and tell me when it drops
+
 ### 4. Book
 
 ChatGPT shows the trip in the chat. The booking starts only when you approve it and pay on letsfg.co; nothing is
-booked or charged from the chat alone. The price shown is the total you pay.
+booked or charged from the chat alone. The price shown is the total you pay. If a booking fails, you get a full refund.
 
 **Use the traveller's real details.** Airlines send the e-ticket to the e-mail you give and check the name
 against the passport. Placeholder data makes the booking fail.

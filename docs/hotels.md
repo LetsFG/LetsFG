@@ -1,13 +1,16 @@
 # Hotels
 
-Hotels are live. Your agent can search real bookable inventory — every rate type,
+Hotels are live. This page is the **Developer API** contract. For an agent, a chat app or an app with its own
+users, use [hotels over the MCP](mcp.md#hotels): it also has
+[reserve now, pay later](mcp.md#reserve-now-pay-later) and [price drops](mcp.md#when-the-price-drops).
+
+Your agent can search real bookable inventory — every rate type,
 refundable and non-refundable — and book a room with the same Developer API key it
 uses for flights.
 
 !!! note "One credential covers flights and hotels"
-    The same token you use for programmatic flight search reaches every hotel
-    endpoint too — a Developer API key also works. Searching needs no card;
-    booking asks for one, the same way a first flight booking does.
+    The Developer API key you use for flight search reaches every hotel endpoint too.
+    It needs one top-up of $5 or more first, for search and booking alike.
 
 !!! warning "Update your SDK before booking hotels"
     Hotel booking needs **letsfg 2026.5.101** or later (Python), **letsfg 2026.5.74** or later
@@ -19,23 +22,21 @@ uses for flights.
 
 ## How you pay
 
-**Exactly like a flight: held, then captured when the hotel confirms.**
+**Exactly like a flight: held, then taken when the hotel confirms.**
 
 At booking the full `price` is **held** (on the card, or reserved from the balance, by the
-set-up you chose) — not taken. LetsFG pays the supplier with its own card, and the hold is captured only
-once the hotel has confirmed the reservation. If the booking fails for any reason
+set-up you chose) — not taken. LetsFG pays the supplier itself, and the money is taken once the hotel has
+confirmed the reservation. If the booking fails for any reason
 (the rate is gone, the price moved, the supplier declined) the hold is released
-(or the money goes back to the balance) and nothing is charged.
+(or the money goes back to the balance).
 
-`price` is the all-in total. Nothing is added at checkout for your guest — unlike
-a typical ~3% OTA booking fee.
+`price` is the all-in total. Nothing is added at checkout for your guest.
 
 ## Two things that surprise people
 
-**Searching needs no card.** A hotel search opens a real session at
-the supplier, so an account with no payment method on file gets a daily number of
-hotel searches. Booking returns `402` until you have chosen how bookings are paid
-(`POST /agents/payment-setup`).
+**A Developer API key needs one top-up first.** Search and booking answer
+`402 top_up_required` until the account has topped up $5 or more
+(`POST /agents/top-up`). The money stays on its balance.
 
 **Non-refundable rates are sold, and they mean it.** Every offer carries
 `refundable` and, when it is refundable, `free_cancellation_until`. A

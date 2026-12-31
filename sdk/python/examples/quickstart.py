@@ -1,8 +1,8 @@
 """
 LetsFG Programmatic Flight Search — quickstart.
 
-Auth is free (a zero-amount card setup — nothing is charged) and lasts 90 days.
-Once authenticated, searches run via the LetsFG cloud engine across hundreds of airlines.
+Auth is free: one tap at letsfg.co/connect, no card.
+Once authenticated, searches run via the LetsFG cloud engine across more than 200 airlines.
 
 Run:
     pip install letsfg
@@ -21,7 +21,7 @@ def ensure_auth() -> None:
     try:
         get_bearer_token()
     except BearerTokenError:
-        print("No token found — starting payment-token auth (nothing is charged)...")
+        print("No token found — starting the one-tap sign-in...")
         payment_auth()
 
 

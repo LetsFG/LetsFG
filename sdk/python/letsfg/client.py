@@ -1,7 +1,7 @@
 """
 LetsFG Python SDK — agent-native flight search & booking.
 
-Zero-config, zero-browser, zero price bias. Built for autonomous agents.
+Zero-config, zero-browser. Built for autonomous agents.
 Search is free. Booking adds no booking fee and no transaction fee: our margin is
 already included in the price on every offer, so the amount you were shown is the
 amount charged.
@@ -354,7 +354,8 @@ class LetsFG:
       - Developer API key (look-to-book search, plus hotels): set LETSFG_API_KEY or pass api_key=.
 
     Pricing:
-      - Search: FREE (unlimited, requires Bearer token or API key)
+      - Search: free with the Bearer token (search credits refill through the day);
+        look-to-book with an API key (200 free after every booking)
       - Unlock: Developer API only, legacy. Not part of the agent flow.
       - Book: the price is held on the payment method and captured only
         once the booking is confirmed; a failed booking releases the hold. Developer API only.
@@ -901,9 +902,7 @@ class LetsFG:
             ``free_cancellation_until`` (refundable rates only),
             ``cancellation_policy`` and its own ``session_id``.
 
-            ``price`` is the supplier's cost plus ``markup_rate`` (6.4% for
-            Revolut Pay or an EEA-issued card, 8.3% for a card issued outside
-            the EEA); nothing is added at booking. Keep the chosen offer whole:
+            ``price`` is the supplier's cost plus ``markup_rate``; nothing is added at booking. Keep the chosen offer whole:
             :meth:`book_hotel` needs its ``session_id``, ``combination_id_v2``,
             ``price``, ``expected_cost``, ``currency`` and ``fx_rate``.
         """

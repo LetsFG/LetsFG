@@ -11,7 +11,7 @@
     {
       "name": "letsfg",
       "source": "./integrations/cursor",
-      "description": "Search and book flights and hotels from Cursor: every airline in the world, bag prices and on-time records, plus live hotel rates with the total price."
+      "description": "Search and book flights and hotels from Cursor: live fares from more than 200 airlines, bag prices and on-time records, hotels to reserve now and pay later, and price watch."
     }
   ]
 }

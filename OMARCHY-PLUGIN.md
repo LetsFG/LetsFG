@@ -4,13 +4,12 @@
 > `Panel.qml` and `Model.js` are at the root, which is where Omarchy's
 > `plugin add` looks. Every path below is relative to the repository root.
 
-Search every airline in the world from the Omarchy bar. Type two airport codes and a
+Search live fares from more than 200 airlines from the Omarchy bar. Type two airport codes and a
 date, press Search, and click an offer to open it in your browser.
 
 Search runs server-side at [letsfg.co](https://letsfg.co) — the same engine
-behind the LetsFG CLI and MCP server — covering low-cost carriers (Ryanair,
-Wizz Air, easyJet, Southwest, AirAsia…) alongside GDS/NDC feeds, including
-cross-airline round-trips that no single carrier sells.
+behind the LetsFG CLI and MCP server — including cross-airline round-trips
+that no single carrier sells, always marked as separate tickets.
 
 **The plugin bundles no API keys.** It uses a token you create yourself with
 the official LetsFG CLI, so every request is yours, rate-limited to you, and
@@ -43,11 +42,8 @@ Then add **LetsFG Flights** to a bar section in the Omarchy bar settings.
 
 **How a token is issued.** Since 2026-09-02 LetsFG issues tokens
 through one flow: an OAuth 2.1 + PKCE grant whose consent step is
-letsfg.co/connect: one tap, no card. The card is asked for at the first
-booking, in a 0.00 Revolut setup — nothing is charged to connect. `letsfg auth` drives it from a terminal, and the panel's
-**Connect at letsfg.co** button drives the same flow from the bar. (The
-Stripe enrolment both used to drive was retired that day and its tokens
-revoked.)
+letsfg.co/connect: one tap, no card. `letsfg auth` drives it from a terminal, and the panel's
+**Connect at letsfg.co** button drives the same flow from the bar.
 
 **Connecting from the panel.** Press **Connect at letsfg.co**. The panel
 registers itself as an OAuth client, opens letsfg.co/connect in your
@@ -175,8 +171,8 @@ timer, and it never starts a search when it completes — you press Search.)
 
 That is a deliberate constraint, for three reasons that all point the same way:
 
-1. **A search costs LetsFG real money upstream.** Every search fans out to live
-   airline and meta-search sources. A widget that quietly re-priced a route
+1. **A search costs LetsFG real money upstream.** Every search asks live
+   flight suppliers. A widget that quietly re-priced a route
    every five minutes across every install would be an expensive outage
    wearing a feature's clothes.
 2. **The shell is one long-running process that reloads plugins on file
@@ -336,7 +332,7 @@ one specific case, and nothing anywhere else.
 - Bundle a shared or embedded API key. Every install authenticates as its own
   user, so a misbehaving install can only spend its own quota.
 - **Ask for card details.** Cards are only ever entered on the payment
-  provider's own page in your browser (today: Revolut, at letsfg.co/connect).
+  provider's own fields, on letsfg.co in your browser.
   The plugin has no card fields, and the connect page it opens is built from
   a fixed origin rather than taken from a response — an open redirect there
   would be a phishing vector for exactly the data this flow must never touch.

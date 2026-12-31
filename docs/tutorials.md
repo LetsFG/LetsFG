@@ -8,14 +8,14 @@
 >
 > To search and book flights, connect LetsFG as an MCP server at
 > <https://letsfg.co/mcp>. Approving it opens
-> <https://letsfg.co/connect>: one tap, no card. A card is asked for at the first booking.
+> <https://letsfg.co/connect>: one tap, no card. The traveller pays on letsfg.co when they book.
 > See <https://letsfg.co/for-agents>.
 
 Practical guides for building travel applications with LetsFG in Python and JavaScript/TypeScript.
 
 ## Python: Concurrent Multi-Route Search
 
-Search multiple routes simultaneously using `asyncio.gather`. The server-side engine already searches all airlines in parallel, but you can also parallelize across different routes at the application level.
+Search multiple routes simultaneously using `asyncio.gather`. LetsFG already asks its flight suppliers in parallel, but you can also parallelize across different routes at the application level.
 
 ### Search Multiple Routes in Parallel
 
@@ -172,10 +172,8 @@ class TravelAssistant:
         Written against the REST endpoints directly so every step is visible: the start, the
         poll and the question. The SDK wraps the same calls in book() and book_and_wait().
 
-        The fare is HELD on the payment method, never taken up front, and captured only
-        once a real airline PNR exists - so a fare that moved cannot become a charge for a ticket
-        you did not get. The offer price already includes LetsFG's margin: no booking fee, no
-        transaction fee.
+        The fare is HELD and taken only once a real airline PNR exists.
+        The offer price is the total: no booking fee, no transaction fee.
         """
         import httpx
 
@@ -192,7 +190,7 @@ class TravelAssistant:
             })).json()
 
             if not started.get("ok"):
-                # Nothing was charged. `error` says which condition failed; `missing_fields`
+                # The booking did not start. `error` says which condition failed; `missing_fields`
                 # names exactly what an airline checkout still needs from the traveller.
                 return started
 
@@ -253,7 +251,7 @@ for (const offer of result.offers) {
 
 ### Searching Multiple Sources in Parallel
 
-LetsFG's backend already queries airlines and the major booking sites in parallel. A single `search()` call covers all sources. However, you can parallelize **multiple searches** at the application level:
+LetsFG already asks its flight suppliers in parallel. A single `search()` call covers them all. However, you can parallelize **multiple searches** at the application level:
 
 ```typescript
 import LetsFG from "letsfg";
@@ -290,14 +288,7 @@ for (let i = 0; i < routes.length; i++) {
 
 ### Where results come from
 
-LetsFG searches two kinds of source, all server-side at letsfg.co:
-
-| Source type | What it is | Examples |
-|------------|------------|-----------------|
-| **Booking sites** | Online travel agencies and meta-search | Skyscanner, Kayak, Momondo, Google Flights |
-| **Airline sites** | LetsFG's own airline connectors | Ryanair, EasyJet, Spirit, Southwest, Qatar, LATAM, and more |
-
-A single `search()` call queries **all available sources** and returns merged, deduplicated results. You don't need to specify which source to query.
+LetsFG returns live fares from its flight suppliers, from more than 200 airlines. All search runs server-side at letsfg.co. A single `search()` call returns merged, deduplicated results. You don't need to specify a source.
 
 ### Building a TypeScript Travel Agent
 
@@ -411,10 +402,10 @@ Once configured, the AI agent gets access to these tools:
 
 | Tool | Description |
 |------|-------------|
-| `search_flights` | Search flights across all sources |
+| `search_flights` | Search live fares from more than 200 airlines |
 | `resolve_location` | Convert city/airport names to IATA codes |
 | `unlock_flight_offer` | **RETIRED 2026-09-08** — answers `410 Gone`; call `book_flight` directly |
-| `book_flight` | Start the booking: fare held on the connected card, a LetsFG agent buys the ticket, hold captured only against a real PNR. Returns `booking_ref` |
+| `book_flight` | Start the booking at the price shown. Returns `booking_ref`; open the letsfg.co link in the answer to pay, if there is one |
 | `get_flight_booking` | Poll a booking every 20–30 s until `completed` / `failed` / `needs_attention` (4–11 min) |
 | `get_agent_profile` | Check agent capabilities and limits |
 
@@ -529,8 +520,7 @@ async def resilient_book(origin, dest, date, passengers, max_search_retries=2):
     best = search["offers"][0]
 
     # Step 2: Book (not retryable — payment involved). There is no unlock step:
-    # the fare is HELD and captured only against a real airline PNR, so a price that
-    # moved surfaces as a question rather than a surprise charge. On a Bearer token
+    # a price that went up comes back as a question. On a Bearer token
     # this STARTS the booking and returns booking_ref; poll `booking_status(booking_ref)` (CLI: `letsfg booking <booking_ref>`)
     # every 20-30 s until completed / failed / needs_attention.
     try:

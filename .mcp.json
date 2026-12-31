@@ -8,7 +8,7 @@
     "env": {
       "LETSFG_BEARER_TOKEN": "${LETSFG_BEARER_TOKEN}"
     },
-    "description": "Flight and hotel search & booking for AI agents. Server-side engine covers every airline in the world with per-flight reliability history, plus real bookable hotel rates, refundable and non-refundable. Flights book for real: the fare is held on the connected card, a LetsFG booking agent buys the ticket, and the hold is captured only against a real PNR. ONE credential covers both: the token from the connect flow (put it in LETSFG_BEARER_TOKEN) or a Developer API key. Connect through the hosted MCP at https://letsfg.co/mcp: the consent step opens letsfg.co/connect: one tap, no card (the card is asked for at the first booking, in a 0.00 Revolut setup, nothing charged). The token searches at once and books once the card is added. Hotels use the same card: booking one holds the price and captures it only once the hotel confirms.",
+    "description": "Search and book flights and hotels for AI agents: live fares from more than 200 airlines with each flight's on-time record, and bookable hotel rates, refundable and non-refundable. ONE credential covers both: the token from the connect flow (LETSFG_BEARER_TOKEN) or a Developer API key. The hosted MCP at https://letsfg.co/mcp needs no token in a file and adds reserve now, pay later, hotel price drops and price watch. Connecting is one tap at letsfg.co/connect, no card; the traveller pays on letsfg.co when they book.",
     "homepage": "https://letsfg.co",
     "repository": "https://github.com/LetsFG/LetsFG"
   }

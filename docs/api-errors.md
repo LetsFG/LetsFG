@@ -8,7 +8,7 @@
 >
 > To search and book flights, connect LetsFG as an MCP server at
 > <https://letsfg.co/mcp>. Approving it opens
-> <https://letsfg.co/connect>: one tap, no card. A card is asked for at the first booking.
+> <https://letsfg.co/connect>: one tap, no card. The traveller pays on letsfg.co when they book.
 > See <https://letsfg.co/for-agents>.
 
 <div class="docs-callout">
@@ -27,7 +27,7 @@
 | `402` | `payment_setup_needed` | Choose how bookings are paid on the portal (`portal_url`) |
 | `402` | `search_allowance_exhausted` — the look-to-book allowance is used up | Book a flight (resets it to 200) or top up to buy a block of 500 |
 | `402` | `payment_declined` on a booking — the bank refused the hold | Read `decline_reason`; nothing was charged |
-| `410` | A Stripe-era route (`setup-payment`, `hosted-checkout`, `billing-portal`, `bookings/unlock`, `bookings/book`) | The body names the replacement path |
+| `410` | A retired route (`setup-payment`, `hosted-checkout`, `billing-portal`, `bookings/unlock`, `bookings/book`) | The body names the replacement path |
 | `403` | Search access still disabled for the key | Check `agents/me`, then top up or finish onboarding |
 | `409` | Billing setup conflict, often around top-up state | Re-read account state before retrying |
 | `409` | `package_blocked` on a booking: a traveller on it already has the other type (flight or stay) from the last 24h | Don't retry for that traveller. The check is per traveller, never per API key. See [One service per traveller](api-booking.md#one-service-per-traveller-flights-and-stays-24-hours-apart) |

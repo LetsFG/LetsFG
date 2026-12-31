@@ -9,7 +9,7 @@
 >
 > To search and book flights, connect LetsFG as an MCP server at
 > <https://letsfg.co/mcp>. Approving it opens
-> <https://letsfg.co/connect>: one tap, no card. A card is asked for at the first booking.
+> <https://letsfg.co/connect>: one tap, no card. The traveller pays on letsfg.co when they book.
 > See <https://letsfg.co/for-agents>.
 
 <div class="docs-callout">
@@ -168,7 +168,7 @@ curl -X POST https://letsfg.co/developers/api/v1/agents/rotate-key \
 Update every client after key rotation. Old keys should be treated as revoked
 immediately.
 
-## Retired on 2026-09-08 with Stripe
+## Retired on 2026-09-08
 
 These still answer, with `410 Gone` and the replacement path, so an older
 integration is told what to do rather than getting a bare 404:
@@ -192,4 +192,4 @@ integration is told what to do rather than getting a bare 404:
 | `402 approval_needed` | The bank wants the card holder for this payment | Open `approve_url` |
 | `402 payment_setup_needed` | The old silent card charge has ended for this account | Choose a set-up on the portal |
 | `402 search_allowance_exhausted` | Used the free allowance since your last booking | Book a flight (resets it) or top up to buy a block |
-| `410` on `setup-payment` / `hosted-checkout` / `billing-portal` | Stripe lane, retired | Use `POST /agents/top-up` |
+| `410` on `setup-payment` / `hosted-checkout` / `billing-portal` | Retired | Use `POST /agents/top-up` |

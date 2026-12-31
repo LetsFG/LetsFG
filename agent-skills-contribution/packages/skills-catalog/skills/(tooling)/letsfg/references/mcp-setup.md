@@ -144,7 +144,7 @@ export LETSFG_API_KEY=trav_your_api_key
 
 | Tool | Description |
 |------|-------------|
-| `search_flights` | Search hundreds of airlines for flights |
+| `search_flights` | Live fares from more than 200 airlines |
 | `resolve_location` | Convert city names to IATA codes |
 | `unlock_flight_offer` | **RETIRED 2026-09-08** — answers `410 Gone`; call `book_flight` directly |
 | `book_flight` | Book with passenger details |
@@ -155,7 +155,7 @@ export LETSFG_API_KEY=trav_your_api_key
 |------|-------------|
 | `resolve_hotel_city` | Resolve a place name to the supplier city id. Call this first |
 | `search_hotels` | Search bookable rates, refundable and non-refundable. Each offer says `refundable` / `free_cancellation_until`. |
-| `book_hotel` | Book one rate. The full price is held on the connected card and captured only once the hotel confirms; a failed booking releases the hold. `guests` needs one name per person in the room, children included (adults first). Returns a `booking_job_id` |
+| `book_hotel` | Book one rate. If the booking fails, the money goes back. `guests` needs one name per person in the room, children included (adults first). Returns a `booking_job_id` |
 | `get_hotel_booking` | Poll the job until `succeeded`, `failed` or `attention` (a person is confirming it; the hold is kept — do not book again). Never re-book while a job is running |
 | `cancel_hotel_booking` | Cancel a refundable booking before `free_cancellation_until` — refunded in full |
 

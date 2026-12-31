@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "letsfg",
-  "version": "1.1.2",
-  "description": "Search and book flights and hotels through the hosted LetsFG MCP server, with the letsfg travel-booking workflow skill bundled.",
+  "version": "1.2.0",
+  "description": "Search and book flights and hotels: live fares from more than 200 airlines, hotels to reserve now and pay later, and price watch, through the hosted LetsFG MCP server, with the letsfg travel-booking workflow skill bundled.",
   "author": {
     "name": "LetsFG",
     "email": "contact@letsfg.co",

@@ -1,7 +1,7 @@
 {
   "name": "letsfg",
-  "version": "1.0.0",
-  "description": "Search and book real flights and hotels: every airline and the major travel sites, split tickets and bag prices. A booking starts only when you press Approve in an e-mail from LetsFG.",
+  "version": "1.1.0",
+  "description": "Search and book real flights and hotels: live fares from more than 200 airlines, bag prices, on-time records, hotels to reserve now and pay later, and price watch. You approve and pay on letsfg.co.",
   "author": {
     "name": "LetsFG",
     "email": "contact@letsfg.co",

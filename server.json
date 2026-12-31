@@ -2,32 +2,32 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.LetsFG/letsfg",
   "title": "LetsFG — Flights & Hotels",
-  "description": "Search and book flights and hotels: hundreds of airlines, plus bookable hotel rates.",
+  "description": "Search and book flights and hotels: 200+ airlines, and rooms to reserve now and pay later.",
   "websiteUrl": "https://letsfg.co",
   "repository": {
     "url": "https://github.com/LetsFG/LetsFG",
     "source": "github"
   },
-  "version": "2026.5.80",
+  "version": "2026.5.81",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "letsfg-mcp",
-      "version": "2026.5.80",
+      "version": "2026.5.81",
       "transport": {
         "type": "stdio"
       },
       "environmentVariables": [
         {
           "name": "LETSFG_BEARER_TOKEN",
-          "description": "Token from the connect flow: add https://letsfg.co/mcp as a remote MCP and approve it; consent is one tap and asks for no card. The card is asked for at the first booking, in a 0.00 Revolut setup (nothing charged). Reaches both flights and hotels, and books once the card is added.",
+          "description": "Token from the connect flow: add https://letsfg.co/mcp as a remote MCP and approve it; consent is one tap and asks for no card. Reaches both flights and hotels. The traveller pays on letsfg.co when they book.",
           "isRequired": false,
           "format": "string",
           "isSecret": true
         },
         {
           "name": "LETSFG_API_KEY",
-          "description": "Developer API key (prepaid credits) from letsfg.co/developers. Also reaches both flights and hotels; required for the account and payment tools.",
+          "description": "Developer API key (prepaid balance) from letsfg.co/developers. Also reaches both flights and hotels; required for the account and payment tools.",
           "isRequired": false,
           "format": "string",
           "isSecret": true

@@ -58,8 +58,7 @@ Under the hood, the `letsfg auth` path calls letsfg.co's own routes (listed at t
 Those routes are internal to the CLI/SDK. Never document them as an integration path: integrators use
 the MCP.
 
-The card is asked for at the first booking, in a **0.00 Revolut setup**: nothing is charged, no Revolut
-account is needed, and card details never touch LetsFG.
+The traveller pays on letsfg.co when they book, by card, Apple Pay or Google Pay; the card details never reach your agent or LetsFG.
 
 ## Repository Structure
 
@@ -107,20 +106,19 @@ LetsFG/
 Agents and apps integrate over the MCP at `https://letsfg.co/mcp` with an OAuth token per user, for flights
 and hotels: `search_flights` → `get_flight_results` → `book_flight` → `get_flight_booking`, and
 `search_hotels` → `get_hotel_results` → `book_hotel` → `get_hotel_booking`. The traveller approves each
-booking by e-mail. Guide: `docs/mcp.md`. Point integrators there, not at the routes below.
+booking and pays on letsfg.co. Guide: `docs/mcp.md`. Point integrators there, not at the routes below.
 
 ### What the CLI / SDK do under the hood (internal, signed in with `letsfg auth`)
 1. **Search** (free) → `POST /api/search` with Bearer token → `search_id`; poll `GET /api/results/<search_id>` immediately, then every 2 s. `completed` is not the end — keep polling while `split_ticket_pending` or `gf_enrich_pending` is true
 2. **Book** → `POST /api/agent-book` with `search_id`, `offer_id`, `contact_email` and the
    lead traveller's real details (name, date of birth, gender, nationality, phone + country,
    residence address; passport optional); a party is the same call, everyone else in
-   `additional_passengers`, and the hold is per-seat `price` × the seats. Exactly what the website checkout does: the price shown is **held** on the connected card, a LetsFG booking agent buys the
-   ticket, and the hold is captured only once a real airline PNR exists. Returns
+   `additional_passengers`, and the total is per-seat `price` × the seats. LetsFG buys the ticket. If the answer carries a letsfg.co link (`add_card_url` / `pay_url`), the traveller opens it to pay. Returns
    `{ booking_ref }` within seconds; the booking takes 4–11 minutes.
 3. **Wait** → `POST /api/agent-book/status { booking_ref }` every 20–30 s. `completed`
-   carries `pnr` and `charged_amount`; `failed` means the hold was released and nothing was
-   charged; `needs_attention` means a human at LetsFG is checking it — do not book again.
-   Never start a second booking for the same trip while one is in progress (second hold).
+   carries `pnr` and `charged_amount`; `failed` means it was not booked and the money goes
+   back; `needs_attention` means a human at LetsFG is checking it — do not book again.
+   Never start a second booking for the same trip while one is in progress (second payment).
    A missing detail returns `missing_fields` and charges nothing. Over the MCP these are
    `book_flight` and `get_flight_booking`. There is no unlock step and no booking-link
    fallback on this lane.
@@ -135,17 +133,17 @@ Auth flow (one-time):
 Add https://letsfg.co/mcp as an MCP server → approve
   → consent opens https://letsfg.co/connect → one tap, no card
   → token (carried by the MCP; Authorization: Bearer over raw HTTP)
-  → first booking asks for the card (0.00 setup, nothing charged)
+  → the traveller pays on letsfg.co when they book
 POST /api/agent-access/request → 402 { error: "payment_method_required", message,
     add_card_url: "https://letsfg.co/connect", how: [...], retired, mpp }
     (the instructions as JSON: Option A = add the connector, Option B = self-register
-     over OAuth; connecting needs no card, the first booking asks for it)
+     over OAuth; connecting needs no card)
 ```
 
 ### Open-Source Ranking Engine
 `sdk/js/src/ranking.ts` is the exact scoring algorithm used at letsfg.co to pick
 the best flight from search results. It scores offers across 9 dimensions (price,
-stops, duration, departure time, arrival time, baggage, savings vs Google Flights,
+stops, duration, departure time, arrival time, baggage, savings vs a reference price,
 comfort hours, layover quality) with 12 weight profiles that shift by trip context
 and purpose. Import directly or use via the `letsfg` npm package.
 
@@ -153,13 +151,14 @@ Companion modules in `sdk/js/src/`:
 - `offer-details.ts` — extracts meal, Wi-Fi, refundability signals from fare text
 - `trip-purpose.ts` — `TripPurpose` type and normalization helpers
 
-### Zero Price Bias
-The API returns live prices with no demand-based inflation, cookie tracking, or surge
-pricing. This is a core product principle.
+### What LetsFG offers (keep every text in step with this)
+Live fares from more than 200 airlines (no Ryanair today); bookable hotels; reserve now, pay later on selected
+refundable rooms (MCP); hotel price drops; price watch; flexible dates; multi-city. Official ChatGPT app, Claude
+directory (verified by Anthropic), official Perplexity plugin, Hermes, OpenClaw, Cursor. Full descriptions: `docs/mcp.md`.
 
 ### Free Search
 Search over the MCP (and the CLI/SDK signed in with `letsfg auth`) is free, within search credits per
-account, as is authentication (one tap, no card; the card comes at the first booking, in a zero-amount setup). The prepaid Developer API is a
+account, as is authentication (one tap, no card). The prepaid Developer API is a
 separate paid product — do not send agents there by default.
 
 ### Real Passenger Details Required
@@ -218,7 +217,7 @@ npm publish
 ## Conventions
 
 - Keep SDK READMEs in sync with the root README for pricing, flow descriptions, and warnings.
-- All agent-facing text should include the coverage messaging (airlines PLUS the major booking sites), the reliability data, and the passenger details warning. Never state or deny a markup or a LetsFG fee anywhere: say "the price shown is the total you pay".
+- All agent-facing text should include the coverage messaging ("live fares from more than 200 airlines", never "every airline" or a list of websites), the on-time record, and the passenger details warning. Never state or deny a markup or a LetsFG fee anywhere: say "the price shown is the total you pay".
 - Python SDK client (`client.py`) uses stdlib `urllib` for HTTP — zero external dependencies.
 - Python SDK auth uses stdlib `urllib` and `json` only (no playwright or scrapers).
 - JS/TS SDK uses native `fetch`, TypeScript strict mode.
@@ -230,10 +229,10 @@ npm publish
 | Method | Path | Description |
 |--------|------|-------------|
 | `POST` | `/api/agent-access/request` | Always 402 → `{ error: "payment_method_required", message, add_card_url: "https://letsfg.co/connect", how, retired, mpp }`: the connect instructions as JSON. It mints nothing; the token comes from the OAuth connect flow (one tap, no card) |
-| `POST` | `/api/agent-access/verify` | MPP wallet lane only (`Authorization: Payment`); 410 for a Stripe credential |
+| `POST` | `/api/agent-access/verify` | MPP wallet lane only (`Authorization: Payment`); 410 otherwise |
 | `POST` | `/api/search` | Start search → `{ search_id }` (Authorization: Bearer token) |
 | `GET`  | `/api/results/<search_id>` | Poll results (send the Bearer token) |
-| `POST` | `/api/agent-book` | Book an offer → `{ booking_ref }`; fare held on the card, LetsFG agent buys the ticket |
+| `POST` | `/api/agent-book` | Book an offer → `{ booking_ref }`; LetsFG buys the ticket |
 | `POST` | `/api/agent-book/status` | Poll `{ booking_ref }` → `booking_in_progress` / `completed` (PNR) / `failed` / `needs_attention` |
 
 ### Developer API (look-to-book search)

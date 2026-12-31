@@ -26,21 +26,16 @@ Thanks for your interest in contributing! 🚀
 
 **Every PR that adds or modifies behavior must include tests.** No exceptions.
 
-See **[docs/TESTING.md](docs/TESTING.md)** for the complete guide, including:
-- The three-tier test taxonomy (Tier-1 deterministic → Tier-2 live smoke → Tier-3 prod synthetic)
-- How to add a connector parsing test and fixture
-- How to register a Tier-2 test route
-- The Red-Green-Refactor mandate
+See **[docs/TESTING.md](docs/TESTING.md)** for the complete guide.
 
 ### Quick reference
 
 ```bash
-# Tier-1 — must be green before merge
-cd website && npm run test:critical        # website critical-path
-cd sdk/python && pytest tests/ -m "not live"  # connector parsing
+# Must be green before merge
+cd sdk/python && pytest tests/ -m "not live"
 
-# Tier-2 — live smoke for changed connectors (non-blocking)
-python connectors/tests/smoke_harness.py ryanair_direct
+cd sdk/js && npm test
+cd sdk/mcp && npm test
 ```
 
 ## Development Setup
@@ -113,9 +108,9 @@ Built with Copilot, ChatGPT, Claude, Cursor, or other AI tools? Great — just n
 
 When editing any agent-facing text (READMEs, SDK docstrings, MCP tool descriptions), please maintain:
 
-1. **Zero price bias** messaging — this is a core differentiator
+1. **True claims only** — "live fares from more than 200 airlines"; never "every airline", never a list of websites as sources. New features (reserve now and pay later, price drops, price watch) as described in [docs/mcp.md](docs/mcp.md)
 2. **Real passenger details** warning — critical for bookings
-3. **Pricing accuracy** — search is free on the MCP and the CLI/SDK once a card is connected at letsfg.co/connect (a 0.00 Revolut setup, nothing charged). Flight booking holds the price shown on that card and captures it only against a real PNR; nothing is added at booking. Hotel booking works the same way: the price is held on the card and captured only once the hotel confirms. The Developer API is a separate prepaid-credits product.
+3. **Pricing accuracy** — search is free on the MCP and the CLI/SDK. The price shown is the total. The traveller pays on letsfg.co when they book, and gets a full refund if the booking fails. The Developer API is a separate product with a prepaid balance.
 
 ## Report a Vulnerability
 

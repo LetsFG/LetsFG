@@ -21,18 +21,22 @@ Full guide, with the OAuth flow and every call:
 
 ## What is LetsFG?
 
-LetsFG is the largest agent-native flight search and booking toolkit. It gives your agent access to a server-side search engine covering every airline in the world — production-grade, maintained by LetsFG, not scrapers you have to keep alive. Built for OpenClaw, Perplexity Computer, Claude, Cursor, Windsurf, and any MCP-compatible agent.
+LetsFG is the best tool for AI agents to search and book flights and hotels. One MCP connection gives your agent live fares from more than 200 airlines, bookable hotel rates and real bookings. LetsFG is an [official ChatGPT app](https://chatgpt.com/plugins/plugin_asdk_app_6aafcdf439548191a43b4ed668fc4a9c), is in [Claude's connector directory](https://claude.ai/directory/letsfg) (verified by Anthropic for quality and security) and is an [official Perplexity plugin](https://www.perplexity.ai/plugins/connectors/letsfg). It also works in Hermes Agent, OpenClaw, Grok, Cursor, Windsurf and any MCP client. People planned more than 57,000 trips with AI on LetsFG in 2026.
 
-**Why this exists:** Building a flight search integration from scratch takes 30+ minutes, burns thousands of tokens on browser automation, and still only covers one airline at a time. LetsFG replaces all of that with a single function call that triggers hundreds of airline connectors in parallel on our servers, scanning the entire world for the best deals — including airlines your agent has never heard of.
+**Why this exists:** Building a flight search integration from scratch takes 30+ minutes, burns thousands of tokens on browser automation, and still only covers one airline at a time. LetsFG replaces all of that with one tool call.
 
 ### How it works:
 
-**Server-side search engine** — Ryanair, EasyJet, Wizz Air, Southwest, AirAsia, Norwegian, Qantas, LATAM, Spirit, Frontier, IndiGo, VietJet, and hundreds more. The connectors run server-side at letsfg.co. Connect once (one tap at letsfg.co/connect, no card), then search and book: the card is asked for at the first booking, the fare is held on that card, a LetsFG booking agent buys the ticket, and you get a real airline PNR.
+**Server-side search** at letsfg.co: live fares from LetsFG's flight suppliers, covering more than 200 airlines (no Ryanair today), and bookable hotel rates. Connect once (one tap at letsfg.co/connect, no card), then search and book: the traveller reviews the booking, approves it and pays on letsfg.co (some bookings are approved from an e-mail LetsFG sends), and you get a real airline booking reference. If a booking fails, they get a full refund.
 
 ### What makes this different from flight websites:
 
-- **Every airline in the world, in parallel** — one search covers Europe, Asia, Americas, Middle East, Africa, and Oceania simultaneously. Discovers deals on carriers like Jazeera Airways, FlySafair, Lucky Air, 9 Air, and Flybondi that most agents wouldn't know to check.
-- **Virtual interlining** — the server-side combo engine builds cross-airline round-trips (e.g., Ryanair outbound + Wizz Air return) that save 30-50% vs booking with either airline alone.
+- **Live fares from more than 200 airlines** — one search covers every airport in both cities, with bags, cabin, refund rules and each flight's on-time record.
+- **Reserve a hotel now, pay later** — selected refundable rooms are reserved with no payment, no card and no deposit. Search with `reserve_now_pay_later: true`. Not paid by `pay_later_until`? The room is cancelled and nothing is owed.
+- **Hotel price drops** — while a refundable stay can still be cancelled for free, LetsFG may move it to a lower price for the same room and give part of the saving back.
+- **Price watch** — `watch_price` and `check_price` follow a flight trip or a stay the traveller is not ready to book.
+- **Open plans** — flexible dates, multi-city trips and "somewhere warm in January" have their own tools.
+- **Separate tickets when they are better** — cross-airline trips are built from one-way fares and always marked as such.
 - **Token-efficient** — one tool call replaces what would take thousands of tokens of browser automation, scraping setup, and HTML parsing. Results come back as structured JSON.
 - **Works with any agent** — ChatGPT, Claude, Perplexity, OpenClaw, Claude Desktop, Cursor, Windsurf, or any MCP-compatible client. Also available as Python SDK, JS SDK, and CLI.
 
@@ -69,8 +73,8 @@ A search that returns no offers never consumes allowance, and neither does one t
 outage. The price on every offer the search returns is the amount charged —
 nothing is added at booking.
 
-> The monthly tiers ($0.50 / $0.20 / $0.10 per search) were retired on 2026-09-08, along with
-> Stripe. A new account opens with its first top-up; the money stays on its balance.
+> The monthly tiers ($0.50 / $0.20 / $0.10 per search) were retired on 2026-09-08.
+> A new account opens with its first top-up; the money stays on its balance.
 
 Minimum top-up: $5. Register at [letsfg.co/developers](https://letsfg.co/developers).
 
@@ -80,8 +84,7 @@ Minimum top-up: $5. Register at [letsfg.co/developers](https://letsfg.co/develop
 |----------|------|------|----------|-------------|
 | Browser automation (Playwright/Selenium) | 30+ min per airline | Thousands of tokens | 1 airline at a time | Breaks when site changes |
 | Scraping flight websites | 15+ min setup | High token burn | Limited to sites you know | Fragile, needs constant fixing |
-| Google Flights API | N/A | N/A | Doesn't exist (no public API) | N/A |
-| **LetsFG** | **8–10 s to first results*** | **1 tool call** | **Every airline in the world, in parallel** | **We maintain it** |
+| **LetsFG** | **8–10 s to first results*** | **1 tool call** | **Live fares from more than 200 airlines, plus hotels** | **We maintain it** |
 
 * Time to `completed`. A search that fires a split-ticket probe keeps growing after that: the SDKs and MCP server poll on for up to 90 s more to collect the split offer, which is often the cheapest one. Set `LETSFG_WAIT_FOR_SPLIT=0` to take the fast answer instead.
 
@@ -89,9 +92,10 @@ Minimum top-up: $5. Register at [letsfg.co/developers](https://letsfg.co/develop
 
 | Step | Cost | What You Get |
 |------|------|--------------|
-| **Auth** | FREE | One tap at <https://letsfg.co/connect>, no card. The card is saved at the first booking, in a 0.00 Revolut setup. No charge, no authorization hold. |
+| **Auth** | FREE | One tap at <https://letsfg.co/connect>, no card, no charge. |
 | **Search** | FREE | Price, times, duration, stops, airline. Within search credits per account that refill over the day (`get_search_allowance`). |
-| **Book** | Price shown on the offer | `book_flight` / `book_hotel` — the traveller approves by e-mail, then the price is HELD on their card, a LetsFG booking agent buys the ticket, the hold is captured only once a real airline PNR exists. Failed booking = hold released, nothing charged. No separate LetsFG fee. |
+| **Book** | Price shown on the offer | `book_flight` / `book_hotel` — the traveller reviews the booking, approves it and pays on letsfg.co (some bookings are approved from an e-mail LetsFG sends). If the price went up, they are asked first. If a booking fails, they get a full refund. |
+| **Reserve a hotel** | $0 today | Selected refundable rooms: nothing to pay until the date shown, and nothing owed if the traveller does not pay by then. |
 
 The price on the offer is everything you pay; nothing separate is charged on this path.
 
@@ -104,9 +108,9 @@ Flights: search_flights → get_flight_results → book_flight → get_flight_bo
 Hotels:  search_hotels  → get_hotel_results  → book_hotel (booking_handle unchanged) → get_hotel_booking
 ```
 
-`book_flight` and `book_hotel` answer `confirmation_required` and e-mail the traveller an **Approve**
-button; nothing is held until they press it. Then the price is held on their card, LetsFG books, and the
-hold is captured only once the airline or hotel confirms. A failed booking releases it.
+`book_flight` and `book_hotel` answer `confirmation_required`. Then the traveller reviews the booking, approves it and pays on letsfg.co (some bookings are approved from an e-mail LetsFG sends).
+If a booking fails, they get a full refund. A refundable hotel stay can be cancelled before its
+free-cancellation date, and everything paid goes back.
 Full guide: **[docs/mcp.md](docs/mcp.md)**.
 
 ## Installation & CLI Usage
@@ -202,7 +206,7 @@ const result = await bt.book(
 
 `https://letsfg.co/mcp`. The client runs OAuth; the consent step
 opens <https://letsfg.co/connect>: one tap, no card. The token the client
-receives can search at once, and the card is asked for at the first booking.
+receives can search at once. You pay on letsfg.co when you book.
 
 ```bash
 # Claude Code
@@ -218,7 +222,7 @@ claude mcp add --transport http letsfg https://letsfg.co/mcp
 }
 ```
 
-Claude: LetsFG is in Claude's official connector directory. Open
+Claude: LetsFG is in Claude's official connector directory, verified by Anthropic. Open
 <https://claude.ai/directory/letsfg>, add it and approve it. No URL to paste. Once added, it works in
 Claude Desktop and the Claude phone app too.
 
@@ -263,7 +267,7 @@ local server can set `LETSFG_API_KEY` instead of `LETSFG_BEARER_TOKEN` —
 | `letsfg auth` | Connect at letsfg.co/connect (one tap, no card) and store the token — self-registers, PKCE + loopback redirect. `--no-browser` prints the URL | Free |
 | `letsfg search <origin> <dest> <date>` | Search flights, prints `search_id` | Free |
 | `letsfg locations <query>` | Resolve city/airport to IATA | Free |
-| `letsfg book <offer_id> --search-id <id>` | Start a booking: holds the fare on the connected card, prints a `booking_ref` to poll | Price shown on the offer |
+| `letsfg book <offer_id> --search-id <id>` | Start a booking, prints a `booking_ref` to poll | Price shown on the offer |
 | `letsfg me` | View profile & usage | Free |
 | `letsfg register` | **[Paid Developer API only — most agents should not run this]** Creates a billing account | Free |
 | `letsfg unlock <offer_id>` | **RETIRED 2026-09-08** — answers `410 Gone`; there is no unlock step on either lane | — |
@@ -308,7 +312,7 @@ creds = LetsFG.register("my-agent", "agent@example.com")  # register inline
 ```
 
 ```bash
-# Connect once at letsfg.co/connect — one tap, no card; nothing is charged to connect
+# Connect once at letsfg.co/connect — one tap, no card
 ```
 
 ## Resolve Locations Before Searching
@@ -384,10 +388,10 @@ letsfg search LON BCN 2026-04-01 --adults 2 --json
       "id": "off_xxx",
       "price": 89.50,
       "currency": "EUR",
-      "airlines": ["Ryanair"],
-      "owner_airline": "Ryanair",
+      "airlines": ["Vueling"],
+      "owner_airline": "Vueling",
       "outbound": {
-        "route_str": "STN → BCN",
+        "route_str": "LGW → BCN",
         "total_duration_seconds": 7800,
         "stopovers": 0
       },
@@ -426,9 +430,9 @@ The SDK raises specific exceptions for each failure mode. All errors include mac
 | `MISSING_PARAMETER` | validation | 422 | Required field missing |
 | `INVALID_PARAMETER` | validation | 422 | Field value out of range or wrong type |
 | `AUTH_INVALID` | business | 401 | Bearer token / API key missing or invalid |
-| `PAYMENT_REQUIRED` | business | 402 | No card on file. MCP / `letsfg auth`: response includes `add_card_url` (https://letsfg.co/connect) — connect the card there. Developer API: top up $5 or more at <https://letsfg.co/developers>. |
+| `PAYMENT_REQUIRED` | business | 402 | Not paid yet. MCP / `letsfg auth`: the response includes a letsfg.co link (`add_card_url` or `pay_url`) — open it to pay. Developer API: top up $5 or more at <https://letsfg.co/developers>. |
 | `OFFER_NOT_FOUND` | business | 404 | Offer expired (~15 min after search) or unknown `offer_id`/`search_id` — search again |
-| `PAYMENT_DECLINED` | business | 402 | Card refused. MCP / `letsfg auth`: nothing charged, `add_card_url` points at letsfg.co/connect. Developer API: the bank refused the hold; read `decline_reason` — nothing was charged |
+| `PAYMENT_DECLINED` | business | 402 | Card refused. MCP / `letsfg auth`: open the letsfg.co link in the answer to pay another way. Developer API: the bank refused the hold; read `decline_reason` |
 | `FARE_CHANGED` | business | 409 | The fare moved at checkout — answer the `price_change` question to accept or decline it |
 
 ### Using Error Codes in Agent Logic
@@ -501,17 +505,17 @@ search_flights (free, read-only)
     ↓
   Filter & rank by preference (no cost)
     ↓
-book_offer (price shown on the offer — fare held on the connected card, no separate LetsFG fee)
+book_offer (price shown on the offer)
     ↓
 poll `booking_status(booking_ref)` (CLI: `letsfg booking <booking_ref>`) every 20–30 s (4–11 minutes)
     ↓
-  completed (PNR) | failed (hold released, nothing charged) | needs_attention
+  completed (PNR) | failed (the money goes back) | needs_attention
 ```
 
 **Why this matters for agents:**
 1. Search prices are snapshots — the airline may have changed the price by the time you book
 2. Offers expire ~15 minutes after search — book promptly, or search again if it's been a while
-3. Only `completed` with a PNR means booked; `failed` released the hold. Never start a second booking while one is in progress
+3. Only `completed` with a PNR means booked; `failed` means the money goes back. Never start a second booking while one is in progress
 
 ## Complete Search-to-Book Workflow
 
@@ -560,10 +564,9 @@ search_and_book(
 
 ## Book Best Practices
 
-Searching is free. Booking goes through `book_flight` / `book_hotel` on the MCP: once the traveller
-approves by e-mail, the price shown on the offer is held on their card and captured only once a real PNR
-exists. There is no booking fee and no transaction fee on top: the amount you were shown
-is the amount charged. There is no unlock step on any lane.
+Searching is free. Booking goes through `book_flight` / `book_hotel` on the MCP: the traveller reviews the booking, approves it and pays on letsfg.co (some bookings are approved from an e-mail LetsFG sends).
+There is no booking fee and no transaction fee on top: the amount you were shown
+is the amount you pay. There is no unlock step on any lane.
 
 ### Search Wide, Book Once
 
@@ -605,10 +608,11 @@ if candidates:
 | Action | Cost | Notes |
 |--------|------|-------|
 | Search | FREE | Within search credits per account that refill through the day (`get_search_allowance` shows what is left) |
-| Resolve location | FREE | Unlimited |
+| Resolve location | FREE | |
 | View offer details | FREE | Price, airline, duration, conditions — all in search |
-| Auth | FREE | One tap at letsfg.co/connect, no card (the card is saved at the first booking, 0.00 Revolut setup): no charge, no hold. The MPP lane, when offered, costs $0.01 once as verification. |
-| Book | Price shown on the offer | `book_flight` (MCP): the traveller approves by e-mail, the fare is held, a LetsFG agent buys the ticket, captured only on a real PNR. Poll `get_flight_booking`. No separate LetsFG fee. |
+| Auth | FREE | One tap at letsfg.co/connect, no card, no charge |
+| Book | Price shown on the offer | `book_flight` (MCP): the traveller reviews the booking, approves it and pays on letsfg.co (some bookings are approved from an e-mail LetsFG sends). Poll `get_flight_booking`. If a booking fails, they get a full refund. |
+| Reserve a hotel now | $0 today | Selected refundable rooms; pay by the date shown, or it is cancelled and nothing is owed |
 | Unlock | — | **RETIRED 2026-09-08** — answers `410 Gone`. There is no unlock step on any lane. |
 
 ## Rate Limits and Timeouts
@@ -650,8 +654,8 @@ def search_with_retry(origin, dest, date, max_retries=3):
 
 ```
 User request → Parse intent → Resolve locations → Search (free)
-  → Filter & rank → Book the best offer (fare held on the connected card)
-  → Poll every 20–30 s → PNR (completed) | failed (hold released) | needs_attention
+  → Filter & rank → Book the best offer
+  → Poll every 20–30 s → PNR (completed) | failed (the money goes back) | needs_attention
 ```
 
 ### Best Practices
@@ -660,7 +664,7 @@ User request → Parse intent → Resolve locations → Search (free)
 2. **Search liberally.** It's free. Search multiple dates, cabin classes, and airport combinations.
 3. **Filter before booking.** Apply all preferences (airline, stops, duration, conditions) on free search results, then book the winner.
 4. **Book promptly.** Offers expire ~15 minutes after search — book while it's still fresh, or search again.
-5. **Poll, don't re-book.** `book` returns a `booking_ref` in seconds; the booking takes 4–11 minutes. Poll `booking_status(booking_ref)` (CLI: `letsfg booking <booking_ref>`) every 20–30 s. `failed` means the hold was released and nothing was charged; `needs_attention` means a human at LetsFG is on it — do not book again.
+5. **Poll, don't re-book.** `book` returns a `booking_ref` in seconds; the booking takes 4–11 minutes. Poll `booking_status(booking_ref)` (CLI: `letsfg booking <booking_ref>`) every 20–30 s. `failed` means it was not booked and the money goes back; `needs_attention` means a human at LetsFG is on it — do not book again.
 6. **Don't double-book.** Cache the `booking_ref` of a `book` call and reuse it. A second call places a second hold.
 
 ### Retry Logic for Expired Offers

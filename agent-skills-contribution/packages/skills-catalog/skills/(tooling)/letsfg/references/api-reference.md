@@ -256,7 +256,7 @@ replacement. There is no unlock step on either lane any more.
 | `UNSUPPORTED_ROUTE` | 422 | validation | No providers for route |
 | `AUTH_INVALID` | 401 | business | Bad API key |
 | `PAYMENT_REQUIRED` | 402 | business | No payment method |
-| `PAYMENT_DECLINED` | 402 | business | The payment method declined; `decline_reason` says why. Nothing was charged |
+| `PAYMENT_DECLINED` | 402 | business | The payment method declined; `decline_reason` says why. |
 | `OFFER_EXPIRED` | 410 | business | Seats sold — search again |
 | `FARE_CHANGED` | 409 | business | The fare moved at checkout — answer the `price_change` question |
 | `ALREADY_BOOKED` | 409 | business | Duplicate (idempotency match) |

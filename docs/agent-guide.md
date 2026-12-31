@@ -8,12 +8,10 @@
 >
 > To search and book flights, connect LetsFG as an MCP server at
 > <https://letsfg.co/mcp>. Approving it opens
-> <https://letsfg.co/connect>: one tap, no card. A card is asked for at the first booking.
+> <https://letsfg.co/connect>: one tap, no card. The traveller pays on letsfg.co when they book.
 > See <https://letsfg.co/for-agents>.
 
 Guidelines for building autonomous AI agents that search, evaluate, and book flights. Works with ChatGPT, Claude, Perplexity, OpenClaw, Cursor, Windsurf, and any MCP-compatible agent framework.
-
-> 🎬 **[Watch the demo](https://github.com/LetsFG/LetsFG#demo-lfg-vs-default-agent-search)** — side-by-side comparison of default agent search vs LetsFG.
 
 ## Search
 
@@ -30,20 +28,24 @@ bt = LetsFG(api_key="letsfg_...")
 result = bt.search("LHR", "JFK", "2026-06-01")
 ```
 
-**When to use the MCP (the token from the connect flow):** This is the agent and app path — search and booking, flights and hotels. Guide: [MCP: connect an app or agent](mcp.md). Connect LetsFG as an MCP server at `https://letsfg.co/mcp`; approving it opens <https://letsfg.co/connect>: one tap, no card. The card is asked for at the first booking, in a 0.00 Revolut setup (any card, or Revolut Pay / Google Pay — no Revolut account needed). Nothing is charged until a booking is made. 8–10 s to first results per search. The SDK and CLI read the same token from `LETSFG_BEARER_TOKEN`.
+**When to use the MCP (the token from the connect flow):** This is the agent and app path — search and booking, flights and hotels. Guide: [MCP: connect an app or agent](mcp.md). Connect LetsFG as an MCP server at `https://letsfg.co/mcp`; approving it opens <https://letsfg.co/connect>: one tap, no card. The traveller pays on letsfg.co when they book, by card, Apple Pay or Google Pay; the card details never reach your agent or LetsFG. 8–10 s to first results per search. The SDK and CLI read the same token from `LETSFG_BEARER_TOKEN`.
 
 **When to use Developer API:** Managed cloud search, billing controls, volume usage, and booking through `POST /flights/book`. Register at [letsfg.co/developers](https://letsfg.co/developers), then top up $5 or more: the first top-up opens the account. Flight search is look-to-book: 200 searches free after every booking, then blocks of 500 for $5.00. No booking fee and no transaction fee on top of the price you saw.
 
 ### Hotels
 
-Hotels are on the same MCP connection and the same token: `search_hotels` → `get_hotel_results` (about a minute) → `book_hotel` with the chosen rate's `booking_handle`, unchanged → `get_hotel_booking`. Searching needs no card. Booking works like a flight: the guest approves by e-mail, the full price is held on their card, and it is captured only once the hotel confirms; a failed booking releases it. Each rate says whether it is refundable and until when; show that before booking a non-refundable rate. See [MCP: hotels](mcp.md#hotels).
+Hotels are on the same MCP connection and the same token: `search_hotels` → `get_hotel_results` (about a minute) → `book_hotel` with the chosen rate's `booking_handle`, unchanged → `get_hotel_booking`. Booking works like a flight: the guest reviews the booking in the chat, approves it and pays on letsfg.co (some bookings are approved from an e-mail LetsFG sends). If a booking fails, they get a full refund. Each rate says whether it is refundable and until when; show that before booking a non-refundable rate. See [MCP: hotels](mcp.md#hotels).
+
+**Offer the choice to pay later.** If the guest is not sure yet, search with `reserve_now_pay_later: true`: those rooms are reserved with no card and no deposit, and cost nothing if the guest does not pay by `pay_later_until`. See [Reserve now, pay later](mcp.md#reserve-now-pay-later).
+
+**Not ready to book?** `watch_price` follows the price of a flight trip or a stay, and `check_price` says when it got cheaper. Run it from a daily scheduled task.
 
 ## Architecture
 
 ```
 User request → Agent parses intent → Resolve locations → Search (MCP, free)
     → Filter & rank offers → Present to user → Book
-        (MCP: book_flight / book_hotel — the traveller approves by e-mail, the price is held on the card;
+        (MCP: book_flight / book_hotel — the traveller approves and pays on letsfg.co;
          Developer API: POST /flights/book, then poll)
 ```
 
@@ -55,7 +57,7 @@ User request → Agent parses intent → Resolve locations → Search (MCP, free
 
 3. **Book promptly.** On the MCP, offers expire ~15 minutes after search — book while it's still fresh, or search again. On the Developer API a search stays bookable for 6 hours, but fares move, so a stale offer is more likely to come back as a `price_change` question.
 
-4. **Handle price changes gracefully.** Search prices are real-time snapshots. On BOTH lanes the fare is only *held* on the card; the hold is captured once a real PNR exists and released if the booking fails, so a moved price never turns into a surprise charge. If the fare moves at checkout you get a `price_change` question to accept or decline — the MCP reports it through `get_flight_booking`, the Developer API through `GET /flights/bookings/{id}` and `POST /flights/bookings/{id}/answer`. There is no unlock step on either lane any more.
+4. **Handle price changes gracefully.** Search prices are real-time snapshots. LetsFG never books at a higher price without asking. If the fare moves at checkout you get a `price_change` question to accept or decline — the MCP reports it through `get_flight_booking`, the Developer API through `GET /flights/bookings/{id}` and `POST /flights/bookings/{id}/answer`. There is no unlock step on either lane any more.
 
 5. **Map passenger IDs correctly.** Search returns `passenger_ids` (e.g., `["pas_0", "pas_1"]`). When booking with multiple passengers, each passenger dict must include the correct `id` from this list. The first adult gets `pas_0`, second gets `pas_1`, etc.
 
@@ -63,7 +65,7 @@ User request → Agent parses intent → Resolve locations → Search (MCP, free
 
 7. **Search is async, and `completed` is not the end.** The engine returns in 8–10 s to first results. Poll `get_flight_results` immediately and then every 2 s — do not sleep before the first poll, or you put a floor under a search that is already faster than it.
 
-   A search reports `status: "completed"` **before its offer set stops growing**. The split-ticket probe runs two extra connector fan-outs and merges its result in afterwards, so the cheapest itinerary on the search is often one that does not exist yet at the moment the status turns terminal. The response carries `split_ticket_pending` (and `gf_enrich_pending` for the Google Flights enrich) while that is still inbound.
+   A search reports `status: "completed"` **before its offer set stops growing**. The split-ticket probe runs two extra connector fan-outs and merges its result in afterwards, so the cheapest itinerary on the search is often one that does not exist yet at the moment the status turns terminal. The response carries `split_ticket_pending` (and `gf_enrich_pending` for the price comparison pass) while that is still inbound.
 
    **Keep polling while either flag is true.** Stopping at `completed` is how you silently discard the cheapest offer. Bound the wait — a flag that never clears must not hang your agent — and take whatever has landed when the bound expires. The official SDKs and the MCP server do this for you. Most searches never fire the probe at all, so the flags are usually already false on the first poll and this costs nothing.
 

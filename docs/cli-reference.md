@@ -8,7 +8,7 @@
 >
 > To search and book flights, connect LetsFG as an MCP server at
 > <https://letsfg.co/mcp>. Approving it opens
-> <https://letsfg.co/connect>: one tap, no card. A card is asked for at the first booking.
+> <https://letsfg.co/connect>: one tap, no card. The traveller pays on letsfg.co when they book.
 > See <https://letsfg.co/for-agents>.
 
 The `letsfg` CLI is available via both Python and JavaScript. Same commands, same interface.
@@ -33,11 +33,11 @@ The `letsfg` CLI is available via both Python and JavaScript. Same commands, sam
 |---------|-------------|
 | `letsfg register` | **[Developer API only]** Create a Developer API account + API key. Most agents want the token from the connect flow instead |
 | `letsfg recover --email <email>` | Recover lost API key via email verification |
-| `letsfg auth` | Connect at `letsfg.co/connect` (one tap, no card) and store the token. Registers itself as an OAuth client (PKCE + loopback redirect), opens a browser for a person to approve, writes `~/.letsfg/config.json`. `--no-browser` prints the URL. The old Stripe setup was retired 2026-09-02 and its tokens revoked |
+| `letsfg auth` | Connect at `letsfg.co/connect` (one tap, no card) and store the token. Registers itself as an OAuth client (PKCE + loopback redirect), opens a browser for a person to approve, writes `~/.letsfg/config.json`. `--no-browser` prints the URL. |
 | `letsfg search <origin> <dest> <date>` | Search flights via the letsfg.co server-side engine (free with Bearer token) |
 | `letsfg locations <query>` | Resolve city/airport to IATA codes |
-| `letsfg unlock <offer_id>` | **RETIRED 2026-09-08.** The server answers `410 Gone`; there is no unlock step on either lane. Book directly — the fare is held, not taken, and captured only against a real PNR |
-| `letsfg book <offer_id>` | Book the flight. No unlock step on either lane. The fare is HELD on the connected card and captured only against a real PNR; the command returns the started booking's reference to poll (4–11 min). Signed in with `letsfg auth`, check it with `letsfg booking <booking_ref>`; a Developer API key polls `GET /flights/bookings/{booking_id}` |
+| `letsfg unlock <offer_id>` | **RETIRED 2026-09-08.** The server answers `410 Gone`; there is no unlock step on either lane. Book directly |
+| `letsfg book <offer_id>` | Book the flight. No unlock step on either lane. The command returns the started booking's reference to poll (4–11 min). Signed in with `letsfg auth`, check it with `letsfg booking <booking_ref>`; a Developer API key polls `GET /flights/bookings/{booking_id}` |
 | `letsfg me` | View profile & usage stats |
 
 All commands accept `--json` for structured output and `--api-key` to override the environment variable.

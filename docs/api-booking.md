@@ -261,7 +261,7 @@ travellers, not you:
   way when you send `date_of_birth` (optional, never sent to the hotel).
   Without a date of birth, a guest is matched by first and last name, and only
   when the stay overlaps that traveller's flight dates.
-- **Never matched:** your API key, your connected card or balance, and the
+- **Never matched:** your API key, your card or balance, and the
   contact e-mail you send. Booking a flight for one customer and a stay for
   another customer a minute later is fine, even with the same e-mail address.
 

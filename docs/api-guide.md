@@ -8,7 +8,7 @@
 >
 > To search and book flights, connect LetsFG as an MCP server at
 > <https://letsfg.co/mcp>. Approving it opens
-> <https://letsfg.co/connect>: one tap, no card. A card is asked for at the first booking.
+> <https://letsfg.co/connect>: one tap, no card. The traveller pays on letsfg.co when they book.
 > See <https://letsfg.co/for-agents>.
 
 <div class="docs-callout">
@@ -57,7 +57,7 @@ after every booking you make, and booking resets the counter. A booking your use
 letsfg.co through an offer's `booking_url` counts too. Balance buys extra blocks of
 search past that allowance, and pays bookings if you choose that set-up.
 
-> **Stripe was retired on 2026-09-08.** `setup-payment`, `hosted-checkout`, `billing-portal` and the
+> **Retired on 2026-09-08:** `setup-payment`, `hosted-checkout`, `billing-portal` and the
 > whole `/bookings/*` unlock-then-book lane answer `410 Gone` naming their replacement.
 
 ## What the public contract currently covers

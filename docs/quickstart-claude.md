@@ -8,18 +8,19 @@
 >
 > To search and book flights, connect LetsFG as an MCP server at
 > <https://letsfg.co/mcp>. Approving it opens
-> <https://letsfg.co/connect>: one tap, no card. A card is asked for at the first booking.
+> <https://letsfg.co/connect>: one tap, no card. The traveller pays on letsfg.co when they book.
 > See <https://letsfg.co/for-agents>.
 
-Add LetsFG once and Claude can search and book flights, and search and book hotels. Nothing to install.
+Add LetsFG once and Claude can search and book flights and hotels: live fares from more than 200 airlines, with each
+flight's on-time record, and bookable hotel rates. Nothing to install.
 
 ## Option A: Claude's connector directory — **recommended**
 
 ### 1. Add the connector
 
-**claude.ai / Claude Desktop:** LetsFG is in Claude's official connector directory. Open
-**[claude.ai/directory/letsfg](https://claude.ai/directory/letsfg)** and add it. No URL to paste. Once added, it works in
-the Claude phone app too.
+**claude.ai / Claude Desktop:** LetsFG is in Claude's official connector directory, verified by Anthropic for
+quality and security. Open **[claude.ai/directory/letsfg](https://claude.ai/directory/letsfg)** and add it. No URL to paste.
+Once added, it works in the Claude phone app too.
 
 **Claude Code:**
 
@@ -31,25 +32,29 @@ claude mcp add --transport http letsfg https://letsfg.co/mcp
 
 Click **Connect**. The consent step opens <https://letsfg.co/connect>: tap **Approve**. No sign-up form and no card.
 
-The card is asked for at your first booking: `book_flight` returns a link where you add a card or use Revolut Pay / Google Pay, in a 0.00 setup. Any card works, no Revolut account is needed, and the card details go to Revolut — they never touch LetsFG. You pay the ticket price only when you book, and even then the money is held, not taken, until the airline confirms. The token is carried on every tool call for you.
+You pay on letsfg.co when you book, by card, Apple Pay or Google Pay. The card details never reach your AI or LetsFG. The connection carries the token for you.
 
 ### 3. Search
 
 > Find me the cheapest flight from London to Barcelona next Friday
 
+> A hotel in Rome in April that I can reserve now and pay for later
+
+> Watch this price and tell me when it drops
+
 Search is free, within search credits per account that refill through the day (`get_search_allowance` shows what is left).
 
 ### 4. Book
 
-> Book the 06:25 Ryanair one for Ada Lovelace
+> Book the 06:25 one for Ada Lovelace
 
-Claude asks for the traveller's real details (name as on the passport, date of birth, gender, nationality, email, phone, address), then calls `book_flight`. The price shown is **held** on your card, a LetsFG booking agent buys the ticket from the seller, and the hold is captured only once a real airline PNR exists. If it fails, the hold is released and nothing is charged. A booking takes 4–11 minutes; Claude polls `get_flight_booking` until it reports `completed` with the PNR.
+Claude asks for the traveller's real details (name as on the passport, date of birth, gender, nationality, email, phone, address), then calls `book_flight` and shows you the trip to review. You approve it and pay on letsfg.co. If the price went up, you are asked first; if the booking fails, you get a full refund. A booking takes 4–11 minutes; Claude polls `get_flight_booking` until it reports `completed` with the airline's booking reference.
 
 ---
 
 ## Option B: Local MCP server (`npx letsfg-mcp`)
 
-Use this only if your client cannot connect to a remote MCP server. It needs the token from the connect flow in its environment — either the one issued through the connect flow above, or one minted in the terminal with **`letsfg auth`**, which opens the same letsfg.co/connect page and writes `~/.letsfg/config.json`. (The old Stripe setup behind `letsfg auth` was retired on 2026-09-02 and its tokens revoked.)
+Use this only if your client cannot connect to a remote MCP server. It needs the token from the connect flow in its environment — either the one issued through the connect flow above, or one minted in the terminal with **`letsfg auth`**, which opens the same letsfg.co/connect page and writes `~/.letsfg/config.json`.
 
 Open `Settings → Developer → Edit Config` or edit the file directly:
 
@@ -63,7 +68,7 @@ Open `Settings → Developer → Edit Config` or edit the file directly:
       "command": "npx",
       "args": ["-y", "letsfg-mcp"],
       "env": {
-        "LETSFG_BEARER_TOKEN": "your_card_backed_token"
+        "LETSFG_BEARER_TOKEN": "your_token"
       }
     }
   }
@@ -88,17 +93,19 @@ The same remote URL also accepts a Developer API key (`X-API-Key` header) from t
 |----------|-------------|
 | "Find flights from London to Barcelona next Friday" | `search_flights` → offers with prices; `get_flight_results` collects the late-landing split tickets |
 | "What's the cheapest way to get from NYC to Tokyo?" | `find_airports` → `search_flights` |
-| "Book the Ryanair one for Ada Lovelace" | `book_flight` (Approve e-mail, then the fare is held on the card and an agent buys the ticket) → `get_flight_booking` until `completed` with a PNR |
-| "Search hotels in Barcelona for Apr 1-5" | `resolve_hotel_city` → `search_hotels` → rooms + prices. Searching needs no card; booking asks for one. |
-| "Am I connected?" | `get_traveller_profile` → saved travellers and payment status |
+| "Book the first one for Ada Lovelace" | `book_flight` → you review, approve and pay on letsfg.co → `get_flight_booking` until `completed` with a PNR |
+| "Search hotels in Barcelona for Apr 1-5" | `search_hotels` → `get_hotel_results` → rooms + prices |
+| "A hotel I can reserve now and pay later" | `search_hotels` with `reserve_now_pay_later` → rooms with a last day to pay. No card to reserve |
+| "Watch this price" | `watch_price`, then `check_price` from a daily scheduled task |
+| "Am I connected?" | `get_traveller_profile` → saved travellers |
 
 ## Troubleshooting
 
-**"payment_method_required" with an `add_card_url`** → the account has no card yet. Open the `add_card_url` and add one; nothing is charged.
+**`payment_method_required` with an `add_card_url` or `pay_url`** → the booking waits for the payment. Open the letsfg.co link in the answer.
 
-**"TOKEN_REVOKED"** → a token from the retired Stripe setup. Disconnect and reconnect the connector.
+**"TOKEN_REVOKED"** → a token from a retired sign-in. Disconnect and reconnect the connector.
 
-**A `402` on search** → you are on the Developer API key (Option C), not the connect flow. Remove the `X-API-Key` header to use the free lane, or top up $5 or more once with `POST /agents/top-up`. If the error is `search_allowance_exhausted`, book a flight (which resets the 200 free searches) or top up to buy a block.
+**A `402` on search** → you are on the Developer API key (Option C), not the connect flow. Remove the `X-API-Key` header to use the free lane, or top up once ($5 or more) with `POST /agents/top-up` if the error is `top_up_required`. If the error is `search_allowance_exhausted`, book a flight (which resets the 200 free searches) or top up to buy a block.
 
 **"Cannot start Python"** -> the local server needs Node (`npx`); the remote MCP URL needs nothing installed
 

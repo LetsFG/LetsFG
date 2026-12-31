@@ -2,33 +2,38 @@
 name: hotel-search
 description: >-
   Search and book real hotel rooms through LetsFG. Returns bookable rates from live supplier
-  inventory, refundable and non-refundable, with the price the guest actually pays. Use when
+  inventory, refundable and non-refundable, with the price the guest actually pays. Some rooms can be reserved now and paid
+  later. Use when
   the user asks to "find a hotel", "book a hotel", "find a room", "where should I stay in X",
-  "hotels near Y", "cancel my hotel", or any accommodation query.
+  "hotels near Y", "book now, pay later", "cancel my hotel", or any accommodation query.
   Do NOT use for flights (use the flight-search skill), car rentals, or activities.
 metadata:
   author: LetsFG - github.com/LetsFG
-  version: '1.1.0'
+  version: '1.2.0'
 ---
 
 # Hotel Search and Booking
 
-Real, bookable hotel inventory through LetsFG. Booking works like a flight: the full price is
-**held** on the connected card and charged only once the hotel confirms.
+Real, bookable hotel inventory through LetsFG. For a person, use the MCP at
+`https://letsfg.co/mcp`: the guest approves and pays on letsfg.co.
+
+**Reserve now, pay later (MCP).** Search with `reserve_now_pay_later: true` to keep the refundable rooms that
+can be reserved with no payment, no card and no deposit. Their offers carry `pay_later_until`, the last day to
+pay. Not paid by then? LetsFG cancels the room and nothing is owed. Say the total and that day before booking.
+
+**Price drops (MCP).** While a refundable stay can still be cancelled for free and LetsFG has not yet paid the
+hotel, LetsFG may move it to a lower price for the same room and give part of the saving back.
+
+Guide: [docs/mcp.md](../../docs/mcp.md#hotels). The rest of this page is the SDK / Developer API path.
 
 ## Read this before your first call
 
-**The same card authorises flights and hotels.** The token from `letsfg auth` (from
-connecting the MCP server — consent is one tap and asks for no card; the card is added at
-<https://letsfg.co/connect> when it is first needed) is
-accepted by the hotel endpoints, and so is a **Developer API key** (`X-API-Key`). Use whichever
-you already hold. If you hold neither, do not register a billing account on someone's behalf
+**One credential covers flights and hotels.** The token from `letsfg auth` (one tap, no card) and a
+**Developer API key** (`X-API-Key`) are both accepted. Use whichever you already hold. If you hold neither, do not register a billing account on someone's behalf
 and do not fall back to scraping a hotel site — say so plainly to whoever asked.
 
-**Searching needs no card; booking does.** A hotel search opens a real session at the
-supplier, so an account with no card on file gets a daily number of hotel searches. Booking
-returns `402` without a payment method; over the MCP, `book_hotel` returns a link to add the
-card, as `book_flight` does.
+**A Developer API key needs one top-up first.** Search and booking answer `402 top_up_required` until the
+account has topped up $5 or more. The money stays on its balance.
 
 **Every rate type is sold, refundable and non-refundable.** Each offer carries `refundable`
 and, when it is refundable, `free_cancellation_until`. A non-refundable rate cannot be
@@ -40,18 +45,14 @@ you book — non-refundable rates are usually the cheapest, and that is the trad
 | Step | What happens | Charged |
 |------|--------------|---------|
 | Search | Nothing is held | Nothing |
-| Book | The full `price` is **held** on the connected card, not taken. LetsFG books the room and pays the supplier itself | Nothing yet |
-| Hotel confirms | The hold is captured | The `price` |
+| Book | The full `price` is **held**. LetsFG books the room and pays the supplier itself | Nothing yet |
+| Hotel confirms | The money is taken | The `price` |
 | Booking fails | The hold is released | Nothing |
 
-There is no reservation fee, no deposit and no pay link: once a booking succeeds the guest owes
-the hotel nothing further. (The 5% fee and supplier pay link belonged to the process retired on
-2026-09-11; a booking made before that date keeps its original terms.)
+Once a booking succeeds the guest owes the hotel nothing further.
 
 `price` is the all-in total in the `currency` you searched in — USD unless you ask for another.
-It is the supplier's cost plus 6.4% (our margin and payment processing) for Revolut Pay or a
-card issued in the EEA, and 8.3% for a card issued elsewhere; `markup_rate` says which. Nothing
-is added at booking.
+Nothing is added at booking.
 
 ## Workflow
 
@@ -110,9 +111,9 @@ MCP tools, in call order: `resolve_hotel_city` → `search_hotels` → `book_hot
    `get_hotel_booking` every ~20s until `status` is final:
    - `succeeded` — booked and paid: `confirmation`, `total_price` + `currency` (what the guest
      is charged), `refundable`, `free_cancellation_until`, `terms`.
-   - `failed` — nothing was booked, the hold is released and nothing was charged. Read `error`.
+   - `failed` — nothing was booked and the hold is released. Read `error`.
    - `attention` — the result could not be confirmed automatically and a person at LetsFG is
-     checking it with the supplier. The hold is kept and nothing is charged. **Do not book
+     checking it with the supplier. **Do not book
      again** and stop polling; the guest is e-mailed the outcome.
 3. **Send `expected_price`, `expected_cost`, `currency` and `fx_rate` back verbatim** from the
    chosen offer. The booking is refused (`400 price_mismatch`) if they don't match or the

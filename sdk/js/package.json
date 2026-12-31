@@ -1,7 +1,7 @@
 {
   "name": "letsfg",
-  "version": "2026.5.77",
-  "description": "Flights and hotels for AI agents. Server-side engine covers hundreds of airlines; hotels are real bookable inventory with pay-later terms, and every rate says whether it is refundable. Includes open-source ranking engine.",
+  "version": "2026.5.78",
+  "description": "Flights and hotels for AI agents: live fares from more than 200 airlines and bookable hotel rates, refundable and non-refundable. SDK, CLI and the open-source LetsFG ranking engine.",
   "main": "dist/index.js",
   "module": "dist/index.mjs",
   "types": "dist/index.d.ts",

@@ -168,9 +168,7 @@ async function cmdUnlock(_args: string[]) {
     '\n  letsfg unlock was retired on 2026-09-08 and the endpoint answers 410 Gone.\n' +
       '\n  There is no unlock step any more. Book directly:\n' +
       "    letsfg book <offer_id> --search-id <search_id> --passenger '{...}' --email you@example.com\n" +
-      '\n  The fare is HELD on your connected payment method and captured only once a real\n' +
-      '  airline PNR exists, which is what unlock existed to protect against. If the fare moves\n' +
-      '  at checkout you are asked to accept or decline it.\n',
+      '\n  If the fare moves at checkout you are asked to accept or decline it.\n',
   );
   process.exit(1);
 }
@@ -347,10 +345,9 @@ async function cmdMe(args: string[]) {
 const HELP = `
 LetsFG — Agent-native flight search & booking.
 
-Search hundreds of airlines via the LetsFG cloud engine.
+Search live fares from more than 200 airlines.
 Authenticate once with letsfg auth — it opens letsfg.co/connect: one tap, no
-card. The card is asked for at your first booking; you pay the fare only when
-you book, and it is held, not taken, until the airline confirms.
+card. You pay on letsfg.co when you book.
 
 Commands:
   auth                             Connect at letsfg.co/connect. One tap, no card

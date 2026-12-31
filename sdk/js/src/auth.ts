@@ -2,9 +2,7 @@
  * Authentication for LetsFG Programmatic Flight Search (PFS).
  *
  * Connecting is one tap at letsfg.co/connect and needs no card; the token
- * searches at once. The card is asked for only at the first booking (a 0.00
- * Revolut setup, nothing charged). You pay the ticket price only when you book,
- * and the money is HELD, not taken, until the airline confirms.
+ * searches at once. You pay on letsfg.co when you book.
  *
  * This is the SAME connect flow the hosted connector (letsfg.co/mcp, added in
  * Claude, ChatGPT, Grok) uses.
@@ -309,8 +307,7 @@ export async function connectAuth(openBrowserFlag = true): Promise<string> {
       `&state=${encodeURIComponent(state)}&scope=flights`;
 
     console.log('\n  LetsFG needs you to approve this CLI once at letsfg.co/connect.');
-    console.log('  Nothing is charged now - a card is asked for at your first booking,');
-    console.log('  and the fare is held, not taken, until the airline confirms.\n');
+    console.log('  No card is needed now - you pay on letsfg.co when you book.\n');
     console.log('  Open this and approve:\n');
     console.log(`     ${authUrl}\n`);
     if (openBrowserFlag) openBrowser(authUrl);

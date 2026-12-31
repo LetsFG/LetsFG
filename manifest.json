@@ -5,7 +5,7 @@
   "version": "1.1.0",
   "author": "LetsFG",
   "license": "MIT",
-  "description": "Search hundreds of airlines from the bar. Uses your own LetsFG token; no keys are bundled.",
+  "description": "Live fares from more than 200 airlines, from the bar. Uses your own LetsFG token; no keys are bundled.",
   "kinds": [
     "bar-widget"
   ],
