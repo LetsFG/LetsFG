@@ -40,12 +40,12 @@ The CLI and the Python / JS SDKs use the same OAuth connection (`letsfg auth`) f
 
 ---
 
-## LetsFG vs travel websites
+## What you get
 
-| | Travel websites | **LetsFG** |
+| | A typical flight search page | **LetsFG** |
 |---|---|---|
 | Price | Fees can appear at checkout | **One total price before you approve** |
-| Coverage | One site's results | **Live fares from more than 200 airlines, plus bookable hotels** |
+| Coverage | That page's results | **Live fares from more than 200 airlines, plus bookable hotels** |
 | Speed | 30 s+ (page loads, ads, redirects) | **MCP/CLI: 8–10 s to first results · API discover: 2–5 s** |
 | Works in AI agents? | No API | **MCP · CLI · SDK (connect once, free) · Developer API (prepaid)** |
 | Booking | You fill in every form | **Your agent books: real airline PNR, e-ticket to inbox** |

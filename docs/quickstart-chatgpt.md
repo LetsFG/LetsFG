@@ -11,8 +11,8 @@
 > <https://letsfg.co/connect>: one tap, no card. The traveller pays on letsfg.co when they book.
 > See <https://letsfg.co/for-agents>.
 
-Add LetsFG once and ChatGPT can search and book flights and hotels: live fares from more than
-200 airlines, with each flight's on-time record, and bookable hotel rates. Nothing to install.
+Add LetsFG once and ChatGPT can search and book flights and hotels: live fares
+from more than 200 airlines, with each flight's on-time record, and bookable hotel rates. Nothing to install.
 
 ### 1. Add the app
 

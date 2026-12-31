@@ -161,7 +161,7 @@ class FlightSearchCache:
 
 ## Result Processing Pipeline
 
-After all sources return, the engine processes results through several stages:
+Once the results are in, the engine processes results through several stages:
 
 ### 1. Merge
 
