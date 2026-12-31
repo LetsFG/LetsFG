@@ -176,10 +176,11 @@ Searching is free. Each account has search credits that refill over the day; `ge
 
 If your app brings its own users to LetsFG, you earn a share of what they book. It works through the same OAuth connection, with nothing extra in your calls:
 
-1. Register your app (step 1 above) with your real `redirect_uris`.
-2. E-mail **contact@letsfg.co** with your app's name, your `client_id` and your redirect URI host.
+1. [Join the affiliate program](https://letsfg.co/affiliates/join). It's free, and your own page arrives by e-mail straight away.
+2. Open your page and press **Connect your app**. Give it your app's name and your redirect URI.
+3. Use the `client_id` it shows you as your app's client (instead of registering one in step 1 above).
 
-From then on, every booking made with your users' tokens is credited to your app, flights and hotels alike.
+From then on, every booking made with your users' tokens is credited to your app, flights and hotels alike. A new domain? Connect it on the same page. Your own team's bookings don't count. What you earn and when it is paid: [Affiliate Terms](https://letsfg.co/affiliates/terms).
 
 ## Don't
 
