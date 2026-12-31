@@ -14,12 +14,12 @@ info:
 
     ## How It Works
     1. **Register** — `POST /agents/register` returns your API key. No card needed.
-    2. **Connect a card** — `POST /agents/connect-payment` returns a one-time `connect_url`.
-       Open it in a browser and save a card or Revolut Pay. **Nothing is charged to connect.**
+    2. **Top up** — `POST /agents/top-up` ($5 or more) returns a `checkout_url` to pay in a browser.
+       The first top-up opens search and booking; the money stays on your balance.
     3. **Search** — `POST /flights/search`. Every offer carries `booking_url` (a letsfg.co page
        for that exact offer) and `book_url` (the API route that books it).
     4. **Book** — `POST /flights/book` with the `search_id`, the offer `id` and your passengers.
-       The connected method is **held, not charged**; a LetsFG booking agent buys the ticket and
+       The price is **held, not charged**; a LetsFG booking agent buys the ticket and
        the hold is captured only against a real airline PNR. A failed booking releases the hold.
     5. **Poll** — `GET /flights/bookings/{booking_id}` until `terminal` is true (4–11 minutes).
 
@@ -47,8 +47,8 @@ info:
 
     > **Stripe was retired on 2026-09-08.** `/agents/setup-payment`, `/agents/hosted-checkout`,
     > `/agents/billing-portal` and the whole `/bookings/*` unlock-then-book lane now answer
-    > `410 Gone` naming their replacement. Connect a Revolut method with
-    > `POST /agents/connect-payment` and book with `POST /flights/book`.
+    > `410 Gone` naming their replacement. Top up with
+    > `POST /agents/top-up` and book with `POST /flights/book`.
 
   contact:
     name: LetsFG Support
@@ -393,7 +393,7 @@ components:
           description: "Your API key (prefix: trav_). Store securely — it is shown once."
         payment_ready:
           type: boolean
-          description: "False until a Revolut method is connected via POST /agents/connect-payment."
+          description: "Legacy. See developer_api.search_open in GET /agents/me: true once the account has topped up."
         tier:
           type: string
         message:
@@ -420,7 +420,7 @@ components:
           format: date-time
         payment:
           type: object
-          description: "The connected Revolut method."
+          description: "The payment method."
           properties:
             connected:
               type: boolean
@@ -461,26 +461,6 @@ components:
         block_price_cents:
           type: integer
           example: 500
-
-    ConnectPaymentResponse:
-      type: object
-      properties:
-        status:
-          type: string
-          example: "connect_required"
-        connect_url:
-          type: string
-          format: uri
-          description: "Open in a browser to save a card or Revolut Pay. Nothing is charged."
-          example: "https://letsfg.co/connect?dev=sess_abc123"
-        expires_in_seconds:
-          type: integer
-          example: 3600
-        payment:
-          type: object
-          description: "The currently connected method, if any."
-        message:
-          type: string
 
     DeveloperPassenger:
       type: object
@@ -736,54 +716,29 @@ paths:
 
   /api/v1/agents/connect-payment:
     post:
-      operationId: connectPayment
-      summary: Connect a Revolut payment method
+      operationId: connectPaymentRetired
+      deprecated: true
+      summary: "RETIRED — use POST /agents/top-up"
       description: |
-        Returns a one-time `connect_url`. Open it in a browser — yourself, or hand it to whoever
-        pays for this account — and save a card or Revolut Pay. The page saves the method for
-        merchant use with a zero-amount order: **nothing is charged to connect**.
-
-        The link is valid for one hour. `GET /agents/me` → `payment.connected` turns true once the
-        method is saved. Connecting again replaces the previous method.
-
-        A connected method is what opens flight search; it is also what bookings, top-ups and
-        auto-refills are charged to, customer not present.
+        Retired on 2026-12-31: an account no longer saves a card. Answers `410 Gone` and names
+        `POST /agents/top-up`, whose first payment opens search and booking.
       tags: [Authentication]
-      requestBody:
-        required: false
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                return_url:
-                  type: string
-                  format: uri
-                  description: "Where to send the browser after the method is saved."
       responses:
-        '200':
-          description: Connect link minted
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ConnectPaymentResponse'
-        '401':
-          description: Invalid or missing API key
-        '503':
-          description: Card connection temporarily unavailable
+        '410':
+          description: "Gone. Call POST /agents/top-up."
 
   /api/v1/agents/setup-payment:
     post:
       operationId: setupPaymentRetired
       deprecated: true
-      summary: "RETIRED — use POST /agents/connect-payment"
+      summary: "RETIRED — use POST /agents/top-up"
       description: |
         Retired on 2026-09-08 together with Stripe. Answers `410 Gone` with the replacement path.
         Kept in the spec so an older integration is told what to call instead of getting a 404.
       tags: [Authentication]
       responses:
         '410':
-          description: "Gone. Call POST /agents/connect-payment."
+          description: "Gone. Call POST /agents/top-up."
 
   /api/v1/flights/search:
     post:
@@ -795,8 +750,8 @@ paths:
 
         **Billing is look-to-book**: 200 searches free after every booking, then blocks of 500
         for $5.00 from prepaid balance. A search that returns no offers is never metered.
-        Requires a connected payment method (`POST /agents/connect-payment`) — a `402` names
-        which condition failed (`payment_method_required` or `search_allowance_exhausted`).
+        The account must have topped up once (`POST /agents/top-up`) — a `402` names
+        which condition failed (`top_up_required` or `search_allowance_exhausted`).
 
         **Prices already include LetsFG's margin**, so the amount shown is the amount charged.
         Every offer carries `booking_url` — a letsfg.co page for that exact offer, safe to hand
@@ -831,7 +786,7 @@ paths:
       operationId: bookFlightOffer
       summary: Book a flight offer
       description: |
-        Book one offer from one of your own searches, on the Revolut method connected to this key.
+        Book one offer from one of your own searches, on this account's payment method.
 
         The method is **held, not charged**, for the fare plus the payment markup. A LetsFG
         booking agent then buys the ticket from the seller and the hold is captured **only against
@@ -1229,7 +1184,7 @@ paths:
       description: |
         Retired on 2026-09-08 together with Stripe and answers `410 Gone`. Use
         `POST /flights/book`, which takes the `search_id` alongside the offer id, charges the
-        connected Revolut method, and returns `202` with a `booking_id` to poll.
+        payment method, and returns `202` with a `booking_id` to poll.
       tags: [Bookings]
       requestBody:
         required: true

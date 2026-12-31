@@ -225,7 +225,6 @@ To avoid unexpected updates (2026.5.77 or later: earlier versions cannot book ho
 | `book_flight` | Start a real booking: fare held on the connected card, a LetsFG agent buys the ticket, captured on a real PNR | The price shown | Places a hold, creates the booking |
 | `get_flight_booking` | Poll a booking started by `book_flight` until `completed` / `failed` / `needs_attention` | FREE | None (read-only) |
 | `unlock_flight_offer` | **RETIRED 2026-09-08** — the tool refuses locally and the route answers `410 Gone` | — | Call `book_flight` directly |
-| `connect_payment` | **Developer API only** — mint a link to connect a payment method to a paid prepaid account. Not how agents connect. Replaced `setup_payment` on 2026-09-08 with the Stripe lane | FREE | Returns `connect_url` |
 | `get_agent_profile` | Usage stats & payment status | FREE | None (read-only) |
 
 ### Booking Flow
@@ -255,7 +254,7 @@ place a second hold.
 **Developer API (look-to-book search, real booking, hotels):**
 
 The [Developer API](https://letsfg.co/developers) books flights itself: `POST /flights/book` holds
-the fare on a connected Revolut method and a LetsFG booking agent buys the ticket, exactly like
+the fare on the account's payment method and a LetsFG booking agent buys the ticket, exactly like
 this package does. Every offer carries a `booking_url` that points at a letsfg.co page for that
 offer — never a seller deep link. Search is 200 free after every booking, then $0.01. No booking
 fee, no transaction fee. Use this path for volume, account-level billing, or hotels.
@@ -346,7 +345,6 @@ All search and booking run server-side at letsfg.co. No local browsers or scrape
 | `resolve_location` | Your machine → letsfg.co | City/airport name |
 | `book_flight` | Your machine → letsfg.co → LetsFG booking agent → seller | Passenger name, DOB, nationality, email, phone, address; the hold goes to Revolut |
 | `get_flight_booking` | Your machine → letsfg.co | booking_ref |
-| `connect_payment` | Your machine → letsfg.co (Developer API only) | Nothing but your API key; the card is entered by a person on the returned page |
 
 ---
 
@@ -507,7 +505,7 @@ else:  # "attention": a person is checking it with the supplier, the hold is kep
 ### How you pay
 
 **The full price is held, and taken only once the hotel confirms.** Booking holds the offer's
-`price` on the Revolut payment method connected to your account — authorised, not charged.
+`price` on your account's payment method — authorised, not charged.
 LetsFG then books the room with the supplier and pays the supplier itself. The hold is captured
 only after the supplier has confirmed the booking; if the booking fails for any reason (the rate
 is gone, the price moved, the supplier declined, a guest detail was rejected), the hold is

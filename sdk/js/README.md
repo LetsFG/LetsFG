@@ -138,8 +138,7 @@ returns `booking_ref` — check it with `letsfg booking <booking_ref>`). `apiKey
 Developer API `book` (requires `searchId`, no unlock step, supports multiple
 passengers and `idempotencyKey`; returns a `booking_id` to poll).
 ### `bt.getBooking(bookingId)` / `bt.answerBooking(...)` / `bt.bookAndWait(...)` — Developer API only
-### `bt.connectPayment()` — Developer API only. Returns `connect_url`; nothing is charged
-### `bt.setupPayment()` / `bt.unlock()` — **retired 2026-09-08, both throw locally**
+### `bt.setupPayment()` / `bt.connectPayment()` / `bt.unlock()` — **retired, all throw locally**
 ### `bt.me()`
 ### `LetsFG.register(agentName, email, baseUrl?, ownerName?, description?)` — Developer API only, most agents don't need this
 
@@ -228,7 +227,7 @@ else:  # "attention": a person is checking it with the supplier, the hold is kep
 ### How you pay
 
 **The full price is held, and taken only once the hotel confirms.** Booking holds the offer's
-`price` on the Revolut payment method connected to your account — authorised, not charged.
+`price` on your account's payment method — authorised, not charged.
 LetsFG then books the room with the supplier and pays the supplier itself. The hold is captured
 only after the supplier has confirmed the booking; if the booking fails for any reason (the rate
 is gone, the price moved, the supplier declined, a guest detail was rejected), the hold is

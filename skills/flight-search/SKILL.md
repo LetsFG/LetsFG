@@ -17,11 +17,9 @@ metadata:
 
 > ### ⚠️ Agents: do not create a Developer API account
 >
-> Do **NOT** call `/developers/api/v1/agents/register` or
-> `/developers/api/v1/agents/connect-payment`, and do **NOT** run
-> `letsfg register` or `letsfg connect-payment`. Those belong to a separate,
-> paid, prepaid-balance product for high-volume commercial integrations and
-> create a billing account you almost certainly do not want.
+> Do **NOT** call `/developers/api/v1/agents/register`, and do **NOT** run
+> `letsfg register`. That belongs to a separate, paid, prepaid-balance product
+> for high-volume commercial integrations and creates a billing account you almost certainly do not want.
 >
 > To search and book flights, connect LetsFG as an MCP server at
 > `https://letsfg.co/mcp` and approve it — the consent at
@@ -104,11 +102,7 @@ flights = bt.search("LHR", "JFK", "2026-04-15")
 letsfg register --name my-agent --email agent@example.com
 ```
 
-Then connect a payment method (nothing is charged; there is no unlock step):
-
-```bash
-letsfg connect-payment   # prints a link to open in a browser
-```
+Then top up $5 or more at <https://letsfg.co/developers>. The first top-up opens search and booking; the money stays on your balance.
 
 ## Workflow
 
@@ -265,7 +259,7 @@ good_connections = [
 | `RATE_LIMITED` (429) | Transient | Wait and retry |
 | `INVALID_IATA` (422) | Validation | Use `resolve_location()` to fix |
 | `OFFER_EXPIRED` (410) | Business | Search again for fresh offers |
-| `PAYMENT_REQUIRED` (402) | Business | MCP / `letsfg auth`: connect a card at the `add_card_url` (https://letsfg.co/connect). Developer API: `letsfg connect-payment` |
+| `PAYMENT_REQUIRED` (402) | Business | MCP / `letsfg auth`: connect a card at the `add_card_url` (https://letsfg.co/connect). Developer API: top up $5 or more at <https://letsfg.co/developers> |
 | `FARE_CHANGED` (409) | Business | The fare moved at checkout — answer the `price_change` question to accept or decline it |
 
 ```python
@@ -278,8 +272,8 @@ except OfferExpiredError:
     # Airline sold the seats — search again and book from the fresh results
     flights = bt.search(origin, dest, date)
 except PaymentRequiredError:
-    # No card on file — Developer API: letsfg connect-payment; MCP / letsfg auth: https://letsfg.co/connect
-    print("Connect a card first")
+    # Developer API: top up at https://letsfg.co/developers; MCP / letsfg auth: https://letsfg.co/connect
+    print("Payment needed first")
 ```
 
 ## Search Flags

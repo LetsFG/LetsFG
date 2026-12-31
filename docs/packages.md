@@ -2,11 +2,9 @@
 
 > ### ⚠️ Agents: do not create a Developer API account
 >
-> Do **NOT** call `/developers/api/v1/agents/register` or
-> `/developers/api/v1/agents/connect-payment`, and do **NOT** run
-> `letsfg register` or `letsfg connect-payment`. Those belong to a separate,
-> paid, prepaid-balance product for high-volume commercial integrations and
-> create a billing account you almost certainly do not want.
+> Do **NOT** call `/developers/api/v1/agents/register`, and do **NOT** run
+> `letsfg register`. That belongs to a separate, paid, prepaid-balance product
+> for high-volume commercial integrations and creates a billing account you almost certainly do not want.
 >
 > To search and book flights, connect LetsFG as an MCP server at
 > <https://letsfg.co/mcp>. Approving it opens
@@ -163,7 +161,7 @@ claude mcp add --transport http letsfg https://letsfg.co/mcp
 |------|-------------|------|
 | `resolve_hotel_city` | Resolve a place name to the supplier city id `search_hotels` needs. Call this first | API key |
 | `search_hotels` | Search real, bookable rates, every rate type. Each offer says `refundable` / `free_cancellation_until`. Takes up to a few minutes | API key |
-| `book_hotel` | Book one rate. The **full price is held** on the connected Revolut method and captured only once the hotel confirms; a failed booking releases the hold. `guests` needs one name per person in the room, children included (adults first). Returns a `booking_job_id`, not a booking | API key + card |
+| `book_hotel` | Book one rate. The **full price is held** on the payment method and captured only once the hotel confirms; a failed booking releases the hold. `guests` needs one name per person in the room, children included (adults first). Returns a `booking_job_id`, not a booking | API key + card |
 | `get_hotel_booking` | Poll the booking job until `succeeded`, `failed` or `attention` (a person is confirming it; the hold is kept — do not book again). **Never call `book_hotel` again while a job is running** | API key |
 | `cancel_hotel_booking` | Cancel a refundable booking before `free_cancellation_until` (the refund is shown on the rate) | API key |
 
@@ -172,7 +170,6 @@ claude mcp add --transport http letsfg https://letsfg.co/mcp
 | Tool | Description | Auth |
 |------|-------------|------|
 | `authenticate` | Returns the current connect instructions and `add_card_url` (letsfg.co/connect). A person approves once in a browser; nothing is charged. The Stripe lanes it used to drive were retired on 2026-09-02 | none |
-| `connect_payment` | **[Developer API only]** Mint a one-time link to connect a payment method to the paid prepaid account (nothing is charged). Not how agents authenticate | API key |
 | `get_agent_profile` | View account info and usage stats | API key |
 | `load_resources` | Load the in-server usage guide | none |
 
@@ -192,7 +189,6 @@ Public REST integrations use the letsfg.co developer API:
 | Endpoint | Method | Description |
 |----------|--------|-------------|
 | `/agents/register` | POST | Create developer account, get API key |
-| `/agents/connect-payment` | POST | Mint a one-time `connect_url` to save a Revolut method. Nothing is charged to connect |
 | `/agents/top-up` | POST | Fund prepaid developer balance |
 | `/agents/me` | GET | Developer profile and balance |
 | `/flights/search` | POST | Search flights through the public API (consumes prepaid balance) |

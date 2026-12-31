@@ -11,9 +11,8 @@ amount charged.
 
     bt = LetsFG(api_key=os.environ["LETSFG_API_KEY"])
 
-    # One-time: connect a payment method. Nothing is charged to connect.
-    # (setup_payment() was retired with Stripe on 2026-09-08 and now raises.)
-    print(bt.connect_payment()["connect_url"])   # open this in a browser
+    # A new Developer API account opens with its first top-up: $5 or more at
+    # https://letsfg.co/developers. The money stays on the account's balance.
 
     # Search
     flights = bt.search("LON", "BCN", "2026-04-01")
@@ -240,6 +239,31 @@ _CODE_TO_CATEGORY = {
 }
 
 
+CARD_STEP_RETIRED = (
+    "Saving a card on a Developer API account was retired on 2026-12-31. "
+    "Top up $5 or more at https://letsfg.co/developers instead: the first top-up opens "
+    "search and booking, and the money stays on your balance."
+)
+
+
+def _error_text(err: Any, fallback: str) -> str:
+    """The sentence in an API error body. `detail` is a string, an object with `message`, or a list of field errors."""
+    if not isinstance(err, dict):
+        return fallback
+    detail = err.get("detail")
+    if isinstance(detail, str) and detail:
+        return detail
+    if isinstance(detail, dict):
+        text = detail.get("message") or detail.get("error")
+        return str(text) if text else json.dumps(detail)
+    if isinstance(detail, list) and detail:
+        return "; ".join(
+            f"{'.'.join(str(p) for p in d.get('loc', []))}: {d.get('msg', '')}" if isinstance(d, dict) else str(d)
+            for d in detail
+        )
+    return str(err.get("message") or err.get("error") or fallback)
+
+
 def _infer_error_code(status_code: int, detail: str) -> str:
     """Infer a machine-readable error code from HTTP status and detail text."""
     detail_lower = detail.lower()
@@ -332,7 +356,7 @@ class LetsFG:
     Pricing:
       - Search: FREE (unlimited, requires Bearer token or API key)
       - Unlock: Developer API only, legacy. Not part of the agent flow.
-      - Book: the price is held on the connected Revolut payment method and captured only
+      - Book: the price is held on the payment method and captured only
         once the booking is confirmed; a failed booking releases the hold. Developer API only.
     """
 
@@ -804,7 +828,7 @@ class LetsFG:
     # authorises flight booking authorises hotels; there is no separate enrolment.
     #
     # How a hotel is paid (since 2026-09-11): the full `price` is HELD on the
-    # connected Revolut method, LetsFG books and pays the supplier itself, and the
+    # payment method, LetsFG books and pays the supplier itself, and the
     # hold is captured only once the supplier has confirmed. A booking that fails
     # releases the hold. There is no reservation fee, no deposit and no pay link -
     # those belonged to the process retired on 2026-09-11. Every rate type is sold,
@@ -924,7 +948,7 @@ class LetsFG:
         Start a booking. Returns a job immediately — it does NOT book inline.
 
         What happens, in order: the offer's full ``price`` is HELD on the
-        Revolut payment method connected to this account (authorised, not
+        payment method of this account (authorised, not
         taken); LetsFG books the room with the supplier and pays the supplier
         itself; the hold is captured only once the supplier has confirmed. If
         the booking fails for any reason, the hold is released and nothing is
@@ -1093,29 +1117,11 @@ class LetsFG:
 
     def connect_payment(self) -> dict:
         """
-        [Developer API] Mint a one-time link for connecting a Revolut payment method.
+        RETIRED 2026-12-31. Raises instead of calling the server.
 
-        This replaced setup_payment on 2026-09-08. Nothing is charged to connect, and
-        card details never touch LetsFG: the returned ``connect_url`` opens a hosted
-        page where the developer saves a card, Revolut Pay or Google Pay.
-
-        A person must open that URL in a browser — there is no endpoint that takes card
-        details, so do not ask a user for a card number and do not try to automate it.
-
-        Returns:
-            Dict with ``status``, ``connect_url``, ``expires_in_seconds``, and ``payment``
-            (the currently connected method, if any).
-        """
-        self._require_api_key()
-        return self._post("/api/v1/agents/connect-payment", {})
-
-    def setup_payment(self, token: str = "") -> dict:
-        """
-        RETIRED 2026-09-08 with Stripe. Raises instead of calling the server.
-
-        ``/agents/setup-payment`` answers 410 Gone. Payment enrolment moved onto the same
-        Revolut rail the rest of the product uses: call :meth:`connect_payment` and open
-        the ``connect_url`` it returns.
+        A Developer API account no longer saves a card. Its first top-up ($5 or more, at
+        https://letsfg.co/developers) opens search and booking, and the money stays on
+        the balance.
 
         Kept as a method, and raising locally rather than making the request, for the same
         reason as :meth:`unlock` — an older caller gets one clear sentence at the line that
@@ -1124,13 +1130,11 @@ class LetsFG:
         Raises:
             LetsFGError: always.
         """
-        raise LetsFGError(
-            "setup_payment() was retired on 2026-09-08 with Stripe and the endpoint answers "
-            "410 Gone. Call connect_payment() instead and open the connect_url it returns; "
-            "nothing is charged to connect. "
-            "See https://letsfg.co/developers/api/docs",
-            410,
-        )
+        raise LetsFGError(CARD_STEP_RETIRED, 410)
+
+    def setup_payment(self, token: str = "") -> dict:
+        """RETIRED 2026-09-08. Raises like :meth:`connect_payment`, which has retired too."""
+        raise LetsFGError(CARD_STEP_RETIRED, 410)
 
     def start_checkout(
         self,
@@ -1225,7 +1229,7 @@ class LetsFG:
             except Exception:
                 err = {"detail": body_text}
             raise LetsFGError(
-                err.get("detail", f"Registration failed ({e.code})"),
+                _error_text(err, f"Registration failed ({e.code})"),
                 status_code=e.code,
                 response=err,
             ) from e
@@ -1265,8 +1269,8 @@ class LetsFG:
             except Exception:
                 err = {"detail": body_text}
 
-            detail = err.get("detail", f"API error ({e.code})")
-            code = err.get("error_code") or _infer_error_code(e.code, detail)
+            detail = _error_text(err, f"API error ({e.code})")
+            code = (err.get("error_code") if isinstance(err, dict) else None) or _infer_error_code(e.code, detail)
 
             if e.code == 401:
                 raise AuthenticationError(detail, status_code=401, response=err, error_code=code) from e

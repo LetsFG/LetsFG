@@ -374,7 +374,7 @@ const GUIDE_TEXT =
   'Run `letsfg auth`, or call the **authenticate** tool. A person approves once in a browser at https://letsfg.co/connect — one tap, no card. Search works straight away. The card is asked for only at the first booking: book_flight returns an add_card_url for a 0.00 Revolut setup, nothing charged. There is no endpoint that mints a token from card details. You pay the fare only when you book, and it is held, not taken, until the airline confirms.\n' +
   '\n' +
   '## DO NOT create a Developer API account\n' +
-  'Do NOT call /developers/api/v1/agents/register or /developers/api/v1/agents/connect-payment, and do NOT run `letsfg register` or `letsfg connect-payment`. Those belong to a SEPARATE paid, prepaid-balance product for high-volume commercial integrations, and they create a billing account you almost certainly do not want. Older versions of these docs pointed there by default; that was wrong. Use the auth above.\n' +
+  'Do NOT call /developers/api/v1/agents/register, and do NOT run `letsfg register`. That belongs to a SEPARATE paid, prepaid-balance product for high-volume commercial integrations, and it creates a billing account you almost certainly do not want. Older versions of these docs pointed there by default; that was wrong. Use the auth above.\n' +
   '\n' +
   '## Pricing\n' +
   '- Auth: FREE — one tap at letsfg.co/connect, no card\n' +
@@ -599,7 +599,7 @@ const TOOLS = [
   {
     name: 'book_hotel',
     description:
-      'Book one hotel rate. The offer\'s full price is HELD on the connected Revolut payment method ' +
+      'Book one hotel rate. The offer\'s full price is HELD on the payment method ' +
       '(authorised, not taken); LetsFG books and pays the supplier; the hold is captured only once the ' +
       'supplier has confirmed. If the booking fails for any reason the hold is released and nothing is ' +
       'charged. There is no reservation fee, no deposit and no pay link.\n\n' +
@@ -705,22 +705,7 @@ const TOOLS = [
       'one-tap approval at letsfg.co/connect.\n\n' +
       'RETIRED 2026-09-02: the Stripe lanes (setup_url, setup_session_id, payment_method_id, ' +
       'card_token) and every token they issued. Passing them now fails.\n\n' +
-      'This does NOT create a Developer API billing account. Do not use connect_payment for this.',
-    inputSchema: {
-      type: 'object',
-      properties: {},
-    },
-  },
-  {
-    name: 'connect_payment',
-    description:
-      '[Developer API only — you almost certainly want `authenticate` instead] Mints a one-time link ' +
-      'for connecting a payment method to a PAID prepaid Developer API account. Nothing is charged to ' +
-      'connect and card details never touch LetsFG: a PERSON opens the returned connect_url in a ' +
-      'browser and saves a card, Revolut Pay or Google Pay there. Do not ask a user for card numbers ' +
-      'and do not try to automate that step. Refuses to run unless LETSFG_API_KEY is set, because ' +
-      'agents kept calling this and creating billing accounts they did not need. Replaced setup_payment ' +
-      'on 2026-09-08, when the Stripe lane was retired.',
+      'This does NOT create a Developer API billing account.',
     inputSchema: {
       type: 'object',
       properties: {},
@@ -1129,35 +1114,17 @@ async function callTool(name: string, args: Record<string, unknown>): Promise<st
       return JSON.stringify(await readJson(resp, '/api/agent-access/request'), null, 2);
     }
 
-    // 'setup_payment' is no longer in the tool list; the case stays so an agent built against
-    // the old schema gets a sentence instead of an unknown-tool error or a bare 410.
+    // Neither is in the tool list any more; the cases stay so an agent built against an old
+    // schema gets a sentence instead of an unknown-tool error or a bare 410.
     case 'setup_payment':
-    case 'connect_payment': {
-      if (!API_KEY) {
-        return JSON.stringify({
-          error: 'wrong_tool',
-          detail:
-            'connect_payment attaches a payment method to a PAID Developer API account and is not how ' +
-            'agents authenticate. Use the `authenticate` tool instead — nothing is charged and no ' +
-            'billing account is created.',
-        }, null, 2);
-      }
-      if (name === 'setup_payment' || args.token || args.payment_method_id) {
-        // Say what changed rather than silently succeeding on a different lane: a caller
-        // that passed a Stripe token needs to know the token did nothing.
-        const result = await apiRequest('POST', '/developers/api/v1/agents/connect-payment', {});
-        return JSON.stringify({
-          note:
-            'setup_payment and its token / payment_method_id arguments were retired on 2026-09-08 with ' +
-            'Stripe; /agents/setup-payment answers 410 Gone. Anything you passed was ignored. This is ' +
-            'the replacement, connect_payment: open connect_url in a browser to save a card. Nothing ' +
-            'is charged.',
-          ...(result as Record<string, unknown>),
-        }, null, 2);
-      }
-      const result = await apiRequest('POST', '/developers/api/v1/agents/connect-payment', {});
-      return JSON.stringify(result, null, 2);
-    }
+    case 'connect_payment':
+      return JSON.stringify({
+        error: 'retired',
+        detail:
+          'Saving a card on a Developer API account was retired on 2026-12-31. To search and book as an ' +
+          'agent, use the `authenticate` tool. A Developer API account opens with its first top-up: $5 or ' +
+          'more at https://letsfg.co/developers, and the money stays on the balance.',
+      }, null, 2);
 
     case 'get_agent_profile': {
       // /agents/me is a Developer API concept (balance, usage, billing). A PFS

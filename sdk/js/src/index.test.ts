@@ -486,3 +486,29 @@ describe('book() on a declined card', () => {
     }
   });
 });
+
+// ── A Developer API account opens with its first top-up (2026-12-31) ────────
+describe('top-up first', () => {
+  const withFetch = async (status: number, body: unknown, run: () => Promise<unknown>) => {
+    const real = globalThis.fetch;
+    let calls = 0;
+    globalThis.fetch = (async () => { calls += 1; return new Response(JSON.stringify(body), { status }); }) as typeof fetch;
+    try { await run(); } finally { globalThis.fetch = real; }
+    return calls;
+  };
+
+  it('a refusal nested in detail reads as its sentence', async () => {
+    const body = { detail: { error: 'top_up_required', message: 'Top up this account first ($5 or more).' } };
+    await withFetch(402, body, () => assert.rejects(
+      () => new LetsFG({ apiKey: 'letsfg_x' }).me(), (e: Error) => e.message === 'Top up this account first ($5 or more).'));
+  });
+
+  it('the card methods throw without calling the server', async () => {
+    const client = new LetsFG({ apiKey: 'letsfg_x' });
+    const calls = await withFetch(200, {}, async () => {
+      await assert.rejects(() => client.connectPayment(), /Top up/);
+      await assert.rejects(() => client.setupPayment(), /Top up/);
+    });
+    assert.equal(calls, 0);
+  });
+});

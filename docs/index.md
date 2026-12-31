@@ -5,11 +5,9 @@ hide:
 
 > ### ⚠️ Agents: do not create a Developer API account
 >
-> Do **NOT** call `/developers/api/v1/agents/register` or
-> `/developers/api/v1/agents/connect-payment`, and do **NOT** run
-> `letsfg register` or `letsfg connect-payment`. Those belong to a separate,
-> paid, prepaid-balance product for high-volume commercial integrations and
-> create a billing account you almost certainly do not want.
+> Do **NOT** call `/developers/api/v1/agents/register`, and do **NOT** run
+> `letsfg register`. That belongs to a separate, paid, prepaid-balance product
+> for high-volume commercial integrations and creates a billing account you almost certainly do not want.
 >
 > To search and book flights, connect LetsFG as an MCP server at
 > <https://letsfg.co/mcp>. Approving it opens
@@ -44,7 +42,7 @@ LetsFG has two access paths — pick the one that matches your setup:
 | Path | How | Speed | Search cost | Booking |
 |------|-----|-------|-------------|---------|
 | **MCP / SDK** (connect at [letsfg.co/connect](https://letsfg.co/connect)) | Server-side search + booking; one-tap MCP consent, no card. The card is added at the first booking (0.00 setup) | 8–10 s to first results; longer to `completed`, longer again on a split | Free | Fare held on the card, captured only against a real PNR; no separate LetsFG fee |
-| **Developer API** ([letsfg.co/developers](https://letsfg.co/developers)) | Runs on our servers; connect a Revolut method | 2–5 s (discover) · 8–10 s to first results (full search) | Look-to-book: 200 free per booking, then $0.01 | `POST /flights/book` — fare held on the connected method, captured only against a real PNR. No booking fee, no transaction fee |
+| **Developer API** ([letsfg.co/developers](https://letsfg.co/developers)) | Runs on our servers; opens with a first top-up of $5 | 2–5 s (discover) · 8–10 s to first results (full search) | Look-to-book: 200 free per booking, then $0.01 | `POST /flights/book` — fare held, captured only against a real PNR. No booking fee, no transaction fee |
 
 **When to choose each:**
 - Use **MCP / SDK** if you want free search and booking — add `https://letsfg.co/mcp` to your assistant and approve it once. Building an app or an agent: **[MCP: connect an app or agent](mcp.md)**. Then search and book server-side for free. `book_flight` / `book_hotel` e-mail the traveller an Approve button, then hold the price on their card and a LetsFG booking agent buys the ticket — no unlock step, no booking fee and no transaction fee on top: the amount quoted is the amount charged.
@@ -73,7 +71,7 @@ LetsFG has two access paths — pick the one that matches your setup:
     <p>Use this when you want managed cloud search, billing controls, the public OpenAPI contract, or hosted onboarding through letsfg.co.</p>
     <ul class="docs-check-list">
       <li>Register first and keep the returned <code>X-API-Key</code></li>
-      <li>Connect a Revolut method with <code>POST /agents/connect-payment</code> — nothing is charged</li>
+      <li>Top up $5 or more with <code>POST /agents/top-up</code>: it opens the account and stays on your balance</li>
       <li>Search is look-to-book: 200 free after every booking, then blocks of 500 for $5.00</li>
     </ul>
     <a href="api-guide/" class="docs-text-link">Go to public API guide</a>
@@ -81,7 +79,7 @@ LetsFG has two access paths — pick the one that matches your setup:
 </div>
 
 <div class="docs-callout">
-  <strong>Important:</strong> the public developer API is not anonymous search. Search requests are rejected until the developer account has an API key and a connected Revolut payment method. Prepaid balance is only needed once the free look-to-book allowance runs out.
+  <strong>Important:</strong> the public developer API is not anonymous search. Search requests are rejected until the developer account has an API key and has topped up once ($5 or more). The money stays on the prepaid balance.
 </div>
 
 ## Public API onboarding
@@ -89,13 +87,11 @@ LetsFG has two access paths — pick the one that matches your setup:
 <div class="docs-step-strip">
   <span class="docs-step">1. Register</span>
   <span class="docs-step-arrow">/</span>
-  <span class="docs-step">2. Connect a Revolut method</span>
+  <span class="docs-step">2. Top up $5 or more</span>
   <span class="docs-step-arrow">/</span>
-  <span class="docs-step">3. Top up (only past the free allowance)</span>
+  <span class="docs-step">3. Search</span>
   <span class="docs-step-arrow">/</span>
-  <span class="docs-step">4. Search</span>
-  <span class="docs-step-arrow">/</span>
-  <span class="docs-step">5. Check account state</span>
+  <span class="docs-step">4. Check account state</span>
 </div>
 
 The canonical public surfaces are:
@@ -106,7 +102,7 @@ The canonical public surfaces are:
 
 ## Hotels
 
-Hotels are live: real bookable inventory, every rate type (refundable and non-refundable), booked exactly like a flight — the price is held on the connected Revolut method and captured only once the hotel confirms. Searching needs no card; booking asks for one — and either credential reaches them: the token from the connect step or a Developer API key. Start at [Hotels](hotels.md).
+Hotels are live: real bookable inventory, every rate type (refundable and non-refundable), booked exactly like a flight — the price is held on the payment method and captured only once the hotel confirms. Searching needs no card; booking asks for one — and either credential reaches them: the token from the connect step or a Developer API key. Start at [Hotels](hotels.md).
 
 ## Start from the right page
 
@@ -126,7 +122,7 @@ Hotels are live: real bookable inventory, every rate type (refundable and non-re
   <a class="docs-resource-card" href="api-onboarding/">
     <p class="docs-card-kicker">Billing</p>
     <h3>Onboarding and billing</h3>
-    <p>Register, connect a Revolut method, understand the look-to-book allowance, and rotate keys safely.</p>
+    <p>Register, top up to open the account, understand the look-to-book allowance, and rotate keys safely.</p>
   </a>
 
   <a class="docs-resource-card" href="api-search/">

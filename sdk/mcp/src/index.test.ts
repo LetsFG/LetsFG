@@ -319,6 +319,30 @@ describe('MCP server — retired unlock_flight_offer', () => {
   });
 });
 
+describe('MCP server — saving a card is retired', () => {
+  let proc: ChildProcessWithoutNullStreams;
+
+  before(() => { proc = spawnServer(); });
+  after(() => { proc.kill(); });
+
+  it('is not listed, and an old caller is told about the top-up', async () => {
+    sendMessage(proc, { jsonrpc: '2.0', id: 1, method: 'initialize', params: {
+      protocolVersion: '2024-11-05', capabilities: {}, clientInfo: { name: 'test', version: '1' },
+    }});
+    await readNextMessage(proc);
+
+    sendMessage(proc, { jsonrpc: '2.0', id: 2, method: 'tools/list', params: {} });
+    const listed = JSON.stringify((await readNextMessage(proc)).result);
+    assert.ok(!listed.includes('connect_payment') && !listed.includes('setup_payment'));
+
+    sendMessage(proc, { jsonrpc: '2.0', id: 3, method: 'tools/call', params: { name: 'connect_payment', arguments: {} }});
+    const result = (await readNextMessage(proc)).result as { content: Array<{ text: string }> };
+    const body = JSON.parse(result.content[0].text) as Record<string, string>;
+    assert.equal(body.error, 'retired');
+    assert.match(body.detail, /first top-up/);
+  });
+});
+
 describe('MCP server — resources/list', () => {
   let proc: ChildProcessWithoutNullStreams;
 

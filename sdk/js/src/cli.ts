@@ -14,6 +14,7 @@
  */
 
 import {
+  CARD_STEP_RETIRED,
   LetsFG,
   LetsFGError,
   offerSummary,
@@ -311,38 +312,8 @@ async function cmdRegister(args: string[]) {
   console.log(`    API Key:  ${result.api_key}`);
   console.log(`\n    Save your API key:`);
   console.log(`    export LETSFG_API_KEY=${result.api_key}`);
-  console.log(`\n    Next: letsfg search GDN BCN 2026-07-15\n`);
-}
-
-// Reached by `letsfg connect-payment` and by `letsfg setup-payment`, kept as an alias
-// because that name is in published READMEs and in people's scripts — a "command not
-// found" tells them nothing. --token was part of the Stripe enrolment, retired
-// 2026-09-08; it is accepted and ignored rather than erroring on an old invocation.
-async function cmdSetupPayment(args: string[]) {
-  const jsonOut = hasFlag(args, '--json') || hasFlag(args, '-j');
-  const apiKey = getFlag(args, '--api-key', '-k');
-  const baseUrl = getFlag(args, '--base-url');
-  if (getFlag(args, '--token', '-t')) {
-    console.log('\n  Note: --token was part of the Stripe enrolment, retired 2026-09-08. Ignoring it.');
-  }
-
-  const bt = new LetsFG({ apiKey, baseUrl });
-  const result = await bt.connectPayment();
-
-  if (jsonOut) {
-    console.log(JSON.stringify(result, null, 2));
-    return;
-  }
-
-  const url = result.connect_url as string | undefined;
-  if (url) {
-    console.log(`\n  Open this in a browser to connect a payment method:\n`);
-    console.log(`    ${url}\n`);
-    console.log(`    Nothing is charged. Run \`letsfg me\` afterwards to confirm it landed.\n`);
-  } else {
-    console.error(`  ✗ Could not mint a connect link: ${result.message || result.status}`);
-    process.exit(1);
-  }
+  console.log(`\n    Next: top up $5 or more at https://letsfg.co/developers - it opens search and booking.`);
+  console.log(`    The money stays on your balance.\n`);
 }
 
 async function cmdMe(args: string[]) {
@@ -391,8 +362,6 @@ Commands:
 Developer API only (a SEPARATE paid product — most agents should not use these;
 they create a billing account. Use auth above instead):
   register --name ... --email ... Create a paid Developer API account
-  connect-payment                 Print a link to connect a card to that paid account
-  setup-payment                   Alias of connect-payment (the Stripe lane retired 2026-09-08)
   unlock <offer_id>               RETIRED 2026-09-08 — no unlock step, book directly
 
 Options:
@@ -432,9 +401,8 @@ async function main() {
         await cmdRegister(args);
         break;
       case 'connect-payment':
-      case 'setup-payment':  // alias, kept: the old name is in published READMEs
-        await cmdSetupPayment(args);
-        break;
+      case 'setup-payment':  // retired and out of the help; an old script gets the sentence, not "unknown command"
+        throw new LetsFGError(CARD_STEP_RETIRED, 410);
       case 'me':
         await cmdMe(args);
         break;

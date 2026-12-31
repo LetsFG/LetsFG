@@ -87,11 +87,7 @@ flights = bt.search("LHR", "JFK", "2026-04-15")
 letsfg register --name my-agent --email agent@example.com
 ```
 
-Then connect a payment method (nothing is charged; there is no unlock step):
-
-```bash
-letsfg connect-payment   # prints a link to open in a browser
-```
+Then top up $5 or more at <https://letsfg.co/developers>. The first top-up opens search and booking; the money stays on your balance.
 
 ## Workflow
 
@@ -239,7 +235,7 @@ if candidates:
 | `RATE_LIMITED` (429) | Transient | Wait and retry |
 | `INVALID_IATA` (422) | Validation | Use `resolve_location()` to fix |
 | `OFFER_EXPIRED` (410) | Business | Search again for fresh offers |
-| `PAYMENT_REQUIRED` (402) | Business | Connect a card: `letsfg connect-payment` prints a link (or pay via MPP on the 402 challenge) |
+| `PAYMENT_REQUIRED` (402) | Business | Top up at <https://letsfg.co/developers> (or pay via MPP on the 402 challenge) |
 | `FARE_CHANGED` (409) | Business | The fare moved — answer the `price_change` question to accept or decline it |
 
 ```python
@@ -252,8 +248,8 @@ except OfferExpiredError:
     # Airline sold the seats — search again and book from the fresh results
     flights = bt.search(origin, dest, date)
 except PaymentRequiredError:
-    # No card on file — connect one (or pay via MPP crypto on the 402 challenge)
-    print("Connect a card:", bt.connect_payment()["connect_url"])
+    # The account never topped up, or used its free searches (or pay via MPP crypto on the 402 challenge)
+    print("Top up at https://letsfg.co/developers")
 ```
 
 ## Search Flags

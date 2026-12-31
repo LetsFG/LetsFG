@@ -242,7 +242,6 @@ Base: `https://letsfg.co/developers/api/v1`
 | Method | Path | Description | Billed? |
 |--------|------|-------------|---------|
 | `POST` | `/api/v1/agents/register` | Register for an API key | No |
-| `POST` | `/api/v1/agents/connect-payment` | Mint a one-time link to save a Revolut method | No |
 | `GET`  | `/api/v1/agents/me` | Agent profile, balance, and usage stats | No |
 | `POST` | `/api/v1/agents/top-up` | Fund prepaid balance | No |
 | `POST` | `/api/v1/flights/parse-query` | Parse natural language query → IATA codes, dates | **Free** |

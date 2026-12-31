@@ -32,9 +32,9 @@ The CLI and the Python / JS SDKs use the same OAuth connection (`letsfg auth`) f
 
 **Hotels = the price on the offer, held then captured, on every path.** Booking holds the full price on your card, LetsFG books and pays the hotel, and the hold is captured only once the hotel confirms; a failed booking releases it. There is no deposit and no pay link. Every rate type is sold, and each offer says whether it is refundable and until when. See [Hotels](#hotels-new-and-live) below.
 
-**Developer API = business use, look-to-book.** [letsfg.co/developers](https://letsfg.co/developers) books flights itself — `POST /flights/book` holds the fare on your connected Revolut method and a LetsFG booking agent buys the ticket, exactly like the other paths. Search is **not** priced per call: you get **200 free searches after every booking you make**, and booking resets the counter. Past that, blocks of 500 for $5.00 ($0.01 each). The amount the search returned is the amount charged. Minimum top-up: $5.
+**Developer API = business use, look-to-book.** [letsfg.co/developers](https://letsfg.co/developers) books flights itself — `POST /flights/book` holds the fare on your card or reserves it from your balance, and a LetsFG booking agent buys the ticket, exactly like the other paths. Search is **not** priced per call: you get **200 free searches after every booking you make**, and booking resets the counter. Past that, blocks of 500 for $5.00 ($0.01 each). The amount the search returned is the amount charged. Minimum top-up: $5.
 
-> The monthly per-search tiers ($0.50 / $0.20 / $0.10) were retired on 2026-09-08 along with Stripe. Payments are Revolut: `POST /agents/connect-payment` returns a one-time link that saves a card, and nothing is charged to connect.
+> The monthly per-search tiers ($0.50 / $0.20 / $0.10) were retired on 2026-09-08 along with Stripe. A new account opens with its first top-up ($5 or more, `POST /agents/top-up`), and the money stays on its balance.
 
 
 ---
@@ -472,7 +472,6 @@ affiliated with, sponsored by, or endorsed by Omarchy or 37signals.
 | `letsfg auth` | Connect at letsfg.co/connect (one tap, no card) and store the token (self-registers, PKCE + letsfg.co hand-off or loopback redirect, opens a browser). `--no-browser` prints the URL; `--finish '<address>'` ends a sign-in whose terminal stopped waiting |
 | `letsfg search <origin> <dest> <date>` | Search flights (free with the token from the connect flow) |
 | `letsfg register` | **[Developer API only]** Register an account for the paid, prepaid-credit product — not part of the agent flow |
-| `letsfg connect-payment` | **[Developer API only]** Print a one-time link to connect a card to the paid account; nothing is charged. `letsfg setup-payment` is kept as an alias — the Stripe route it once called was retired on 2026-09-08 and answers `410 Gone` |
 | `letsfg recover --email <email>` | Recover lost API key via email |
 | `letsfg locations <query>` | Resolve city/airport to IATA codes |
 | `letsfg unlock <offer_id>` | **RETIRED 2026-09-08** — the route answers `410 Gone`. There is no unlock step on either lane; use `letsfg book` |
@@ -528,7 +527,7 @@ the first poll and this costs nothing.
 ### Developer API — server-side search and booking
 
 ```
-Register → Connect a Revolut method → Search (200 free per booking) → POST /flights/book → poll to a PNR
+Register → Top up $5 or more → Search (200 free per booking) → POST /flights/book → poll to a PNR
 ```
 
 1. **Discover** — `POST /flights/discover` with up to 20 destinations, get indicative prices sorted cheapest-first. 1 credit, 2–5 s. Use to rank options before committing to a full search.
@@ -570,7 +569,7 @@ booking  (hold on card → LetsFG books → captured on confirmation; over the M
 **Developer API**
 ```
 Product / Team / Agent
-        │  API key + a connected Revolut method
+        │  API key of a topped-up account
         ▼
 letsfg.co/developers/api/v1
   ├─ /flights/discover      (indicative prices, 20 dest, 2–5 s)

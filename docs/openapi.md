@@ -2,11 +2,9 @@
 
 > ### ⚠️ Agents: do not create a Developer API account
 >
-> Do **NOT** call `/developers/api/v1/agents/register` or
-> `/developers/api/v1/agents/connect-payment`, and do **NOT** run
-> `letsfg register` or `letsfg connect-payment`. Those belong to a separate,
-> paid, prepaid-balance product for high-volume commercial integrations and
-> create a billing account you almost certainly do not want.
+> Do **NOT** call `/developers/api/v1/agents/register`, and do **NOT** run
+> `letsfg register`. That belongs to a separate, paid, prepaid-balance product
+> for high-volume commercial integrations and creates a billing account you almost certainly do not want.
 >
 > To search and book flights, connect LetsFG as an MCP server at
 > <https://letsfg.co/mcp>. Approving it opens
@@ -37,7 +35,6 @@
 The live public schema currently includes paths for:
 
 - `POST /agents/register`
-- `POST /agents/connect-payment`
 - `POST /agents/top-up`
 - `POST /agents/hosted-checkout` — **retired 2026-09-08**, answers `410 Gone`
 - `POST /agents/hosted-checkout/complete` — **retired 2026-09-08**, answers `410 Gone`
@@ -73,7 +70,7 @@ curl https://letsfg.co/developers/api/openapi.json | jq '.paths | keys'
 The public schema currently covers:
 
 - developer registration and hosted onboarding
-- Revolut payment connection for API-only onboarding (`/agents/connect-payment`)
+- the first top-up, which opens the account (`/agents/top-up`)
 - prepaid balance funding and billing settings
 - flight search, location resolution, and provider inspection
 
@@ -87,7 +84,7 @@ The public schema currently covers:
   <a class="docs-resource-card" href="api-onboarding/">
     <p class="docs-card-kicker">Billing</p>
     <h3>Onboarding and billing</h3>
-    <p>Map the schema to the real registration, connect-payment and top-up flow.</p>
+    <p>Map the schema to the real registration and top-up flow.</p>
   </a>
 
   <a class="docs-resource-card" href="api-search/">

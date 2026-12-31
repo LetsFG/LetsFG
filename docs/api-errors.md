@@ -2,11 +2,9 @@
 
 > ### ⚠️ Agents: do not create a Developer API account
 >
-> Do **NOT** call `/developers/api/v1/agents/register` or
-> `/developers/api/v1/agents/connect-payment`, and do **NOT** run
-> `letsfg register` or `letsfg connect-payment`. Those belong to a separate,
-> paid, prepaid-balance product for high-volume commercial integrations and
-> create a billing account you almost certainly do not want.
+> Do **NOT** call `/developers/api/v1/agents/register`, and do **NOT** run
+> `letsfg register`. That belongs to a separate, paid, prepaid-balance product
+> for high-volume commercial integrations and creates a billing account you almost certainly do not want.
 >
 > To search and book flights, connect LetsFG as an MCP server at
 > <https://letsfg.co/mcp>. Approving it opens
@@ -23,7 +21,7 @@
 |--------|-----------------|------------|
 | `400` | Malformed request body or unsupported payment payload | Validate the request body and retry only after fixing it |
 | `401` | Missing or invalid `X-API-Key` | Register again or rotate to a fresh key |
-| `402` | `payment_method_required` — no set-up chosen and no card saved | `POST /agents/payment-setup`, or `POST /agents/connect-payment` and open the `connect_url` |
+| `402` | `top_up_required` — this account never topped up | `POST /agents/top-up` ($5 or more) and open the `checkout_url` |
 | `402` | `balance_short` | The balance cannot cover it; top up by `short_by_cents` or more (`top_up_url`), then book again. Nothing was taken. |
 | `402` | `approval_needed` | The bank wants the card holder for this payment; open `approve_url` |
 | `402` | `payment_setup_needed` | Choose how bookings are paid on the portal (`portal_url`) |
@@ -58,7 +56,7 @@ curl https://letsfg.co/developers/api/v1/agents/me \
 
 These fields matter most:
 
-- `payment.connected` (a Revolut method is saved; `payment_ready` is the legacy alias)
+- `developer_api.search_open` (true once the account has topped up)
 - `access_granted`
 - `developer_api.api_access_enabled`
 - `developer_api.flight_search.searches_remaining` — what actually gates search
@@ -71,7 +69,7 @@ These fields matter most:
 Before the first production search for a key, assert all of the following:
 
 - the request includes `X-API-Key`
-- `payment.connected` is `true` (a Revolut method is saved)
+- `developer_api.search_open` is `true` (the account has topped up)
 - `developer_api.api_access_enabled` is `true`
 - `developer_api.flight_search.searches_remaining` is greater than `0` (balance only matters once
   the free look-to-book allowance runs out)

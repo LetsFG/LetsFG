@@ -5,11 +5,10 @@
 ## ⚠️ Read this first
 
 **Do NOT call `/developers/api/v1/agents/register`.**
-**Do NOT call `/developers/api/v1/agents/connect-payment`.**
-**Do NOT run `letsfg register` or `letsfg connect-payment`.**
+**Do NOT run `letsfg register`.**
 
-Those belong to a **separate, paid, prepaid-balance product** for high-volume
-commercial integrations, and they create a billing account you almost certainly
+That belongs to a **separate, paid, prepaid-balance product** for high-volume
+commercial integrations, and it creates a billing account you almost certainly
 do not want. Earlier versions of this file pointed there by default; that was
 wrong, and agents were creating accounts nobody needed.
 
@@ -71,8 +70,7 @@ outage. The price on every offer the search returns is the amount charged —
 nothing is added at booking.
 
 > The monthly tiers ($0.50 / $0.20 / $0.10 per search) were retired on 2026-09-08, along with
-> Stripe. Payments are Revolut: `POST /agents/connect-payment` returns a one-time link that saves a
-> card; nothing is charged to connect.
+> Stripe. A new account opens with its first top-up; the money stays on its balance.
 
 Minimum top-up: $5. Register at [letsfg.co/developers](https://letsfg.co/developers).
 
@@ -268,7 +266,6 @@ local server can set `LETSFG_API_KEY` instead of `LETSFG_BEARER_TOKEN` —
 | `letsfg book <offer_id> --search-id <id>` | Start a booking: holds the fare on the connected card, prints a `booking_ref` to poll | Price shown on the offer |
 | `letsfg me` | View profile & usage | Free |
 | `letsfg register` | **[Paid Developer API only — most agents should not run this]** Creates a billing account | Free |
-| `letsfg connect-payment` | **[Paid Developer API only — agents connect at letsfg.co/connect instead]** Prints a link; nothing is charged. `letsfg setup-payment` is an alias, kept because the old name is in published docs | Free |
 | `letsfg unlock <offer_id>` | **RETIRED 2026-09-08** — answers `410 Gone`; there is no unlock step on either lane | — |
 | `letsfg recover --email <email>` | Recover lost Developer API key via email | Free |
 
@@ -429,7 +426,7 @@ The SDK raises specific exceptions for each failure mode. All errors include mac
 | `MISSING_PARAMETER` | validation | 422 | Required field missing |
 | `INVALID_PARAMETER` | validation | 422 | Field value out of range or wrong type |
 | `AUTH_INVALID` | business | 401 | Bearer token / API key missing or invalid |
-| `PAYMENT_REQUIRED` | business | 402 | No card on file. MCP / `letsfg auth`: response includes `add_card_url` (https://letsfg.co/connect) — connect the card there. Developer API: `letsfg connect-payment`, then open the printed link. |
+| `PAYMENT_REQUIRED` | business | 402 | No card on file. MCP / `letsfg auth`: response includes `add_card_url` (https://letsfg.co/connect) — connect the card there. Developer API: top up $5 or more at <https://letsfg.co/developers>. |
 | `OFFER_NOT_FOUND` | business | 404 | Offer expired (~15 min after search) or unknown `offer_id`/`search_id` — search again |
 | `PAYMENT_DECLINED` | business | 402 | Card refused. MCP / `letsfg auth`: nothing charged, `add_card_url` points at letsfg.co/connect. Developer API: the bank refused the hold; read `decline_reason` — nothing was charged |
 | `FARE_CHANGED` | business | 409 | The fare moved at checkout — answer the `price_change` question to accept or decline it |
@@ -480,7 +477,6 @@ This section documents the safety guarantees that make LetsFG safe for autonomou
 | `resolve_location` | None (read-only) | Free | Yes | Yes |
 | `get_agent_profile` | None (read-only) | Free | Yes | Yes |
 | `book_offer` (CLI/SDK) | Holds the fare and starts a real booking | Price shown on the offer | **No** — a second call places a second hold | **No** — poll `booking_status(booking_ref)` (CLI: `letsfg booking <booking_ref>`) instead |
-| `connect_payment` (Developer API) | Mints a link for connecting a payment method | Free | Yes | Yes (last write wins) |
 | `unlock` | **RETIRED 2026-09-08** — answers `410 Gone`, there is no unlock step and no fee | — | — | — |
 
 ### Don't Double-Book

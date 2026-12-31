@@ -2,11 +2,9 @@
 
 > ### ⚠️ Agents: do not create a Developer API account
 >
-> Do **NOT** call `/developers/api/v1/agents/register` or
-> `/developers/api/v1/agents/connect-payment`, and do **NOT** run
-> `letsfg register` or `letsfg connect-payment`. Those belong to a separate,
-> paid, prepaid-balance product for high-volume commercial integrations and
-> create a billing account you almost certainly do not want.
+> Do **NOT** call `/developers/api/v1/agents/register`, and do **NOT** run
+> `letsfg register`. That belongs to a separate, paid, prepaid-balance product
+> for high-volume commercial integrations and creates a billing account you almost certainly do not want.
 >
 > To search and book flights, connect LetsFG as an MCP server at
 > <https://letsfg.co/mcp>. Approving it opens
@@ -86,37 +84,28 @@ curl -X POST https://letsfg.co/developers/api/v1/agents/register \
   -d '{"agent_name": "my-agent", "email": "you@example.com"}'
 ```
 
-Expected response fields include `agent_id`, `api_key`, `tier` and `payment_ready` (false until a Revolut method is connected).
+Expected response fields include `agent_id`, `api_key` and `tier`.
 
-### 2. Choose how bookings are paid
+### 2. Top up
 
-A card that approves by itself (`auto_card`), approving each booking with your bank (`approve_card`), or a
-prepaid balance (`balance`): `POST /agents/payment-setup`. See
-[Choose how bookings are paid](api-onboarding.md#2b-choose-how-bookings-are-paid). To save a card:
-
-```bash
-curl -X POST https://letsfg.co/developers/api/v1/agents/connect-payment \
-  -H "X-API-Key: letsfg_your_api_key" \
-  -H "Content-Type: application/json" \
-  -d '{"return_url": "https://example.com/account"}'
-```
-
-Open the returned `connect_url` in a browser and save a card or Revolut Pay.
-**Nothing is charged to connect.** The link lasts one hour.
-
-### 3. Fund prepaid balance (optional)
-
-The balance pays bookings in the `balance` set-up, and extra search blocks once you exceed the free
-look-to-book allowance (200 searches after every booking; then blocks of 500 for $5.00).
+The first top-up ($5 or more) opens search and booking. The money stays on your prepaid balance.
 
 ```bash
 curl -X POST https://letsfg.co/developers/api/v1/agents/top-up \
   -H "X-API-Key: letsfg_your_api_key" \
   -H "Content-Type: application/json" \
-  -d '{"amount_cents": 2500}'
+  -d '{"amount_cents": 500}'
 ```
 
-Balance is not needed to start: a connected method opens search, and the free look-to-book allowance covers it until it runs out.
+Open the returned `checkout_url` in a browser and pay by card, Apple Pay or Google Pay.
+
+### 3. Choose how bookings are paid
+
+Approving each booking with your bank (`approve_card`), or from the prepaid balance (`balance`):
+`POST /agents/payment-setup`. See
+[Choose how bookings are paid](api-onboarding.md#2b-choose-how-bookings-are-paid). The balance also
+buys search blocks once you exceed the free look-to-book allowance (200 searches after every booking; then blocks
+of 500 for $5.00).
 
 ### 4. Run the first public search
 
@@ -148,7 +137,7 @@ The profile response shows whether payment is ready, whether API access is enabl
   <a class="docs-resource-card" href="api-onboarding/">
     <p class="docs-card-kicker">Billing</p>
     <h3>Onboarding and billing</h3>
-    <p>Register, connect a payment method with connect-payment, and top up prepaid balance when the free look-to-book allowance runs out.</p>
+    <p>Register, top up to open the account, and choose how bookings are paid.</p>
   </a>
 
   <a class="docs-resource-card" href="api-search/">
@@ -169,9 +158,9 @@ The profile response shows whether payment is ready, whether API access is enabl
 | Problem | What it means | What to do |
 |---------|---------------|------------|
 | `401 API key is required` | Search was attempted without `X-API-Key` | Register first and send the returned key |
-| `402 payment_method_required` | No Revolut method connected | `POST /agents/connect-payment`, open the `connect_url` |
+| `402 top_up_required` | This account never topped up | `POST /agents/top-up` ($5 or more), open the `checkout_url` and pay |
 | `402 search_allowance_exhausted` | The look-to-book allowance is used up | Book a flight (resets it) or `POST /agents/top-up` to buy a block |
-| `410` on `setup-payment` / `hosted-checkout` | Retired with Stripe on 2026-09-08 | Call `POST /agents/connect-payment` and open the `connect_url` |
+| `410` on `setup-payment` / `hosted-checkout` | Retired with Stripe on 2026-09-08 | Call `POST /agents/top-up` and open the `checkout_url` |
 
 ## Search flags
 

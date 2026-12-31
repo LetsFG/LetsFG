@@ -99,14 +99,11 @@ Prefer the paid Developer API instead? Register there and pass an `api_key` —
 creds = LetsFG.register("my-agent", "agent@example.com")
 bt = LetsFG(api_key=creds["api_key"])  # or set LETSFG_API_KEY env var
 
-# Connect a Revolut payment method (nothing is charged to connect)
-# POST /agents/connect-payment returns a one-time link; open it in a browser.
-# setup_payment() below calls the RETIRED Stripe route and now answers 410 Gone.
+# Then top up $5 or more at https://letsfg.co/developers. The first top-up opens
+# search and booking; the money stays on your balance.
 ```
 
-> Payments moved to Revolut on 2026-09-08. `setup_payment()` and the hosted-checkout lane were
-> retired with Stripe and answer `410 Gone` naming the replacement:
-> `POST /agents/connect-payment`, then open the returned `connect_url` once in a browser.
+> `connect_payment()` and `setup_payment()` are retired and raise: an account no longer saves a card.
 
 ### Verify Your Credentials
 
@@ -332,7 +329,7 @@ try:
     booking = bt.book(offer_id=offer_id, search_id=search_id,
                       passengers=[...], contact_email="...")
 except PaymentRequiredError:
-    print("Run bt.connect_payment() and open the connect_url it returns")
+    print("Top up at https://letsfg.co/developers")
 except OfferExpiredError:
     print("Offer expired — search again and book from the fresh results")
 except LetsFGError as e:
@@ -343,7 +340,7 @@ except LetsFGError as e:
 |-----------|-----------|-------|
 | `AuthenticationError` | 401 | Missing or invalid API key (Developer API) |
 | `BearerTokenError` | 401 | Missing, expired or revoked Bearer token — run `letsfg auth` again |
-| `PaymentRequiredError` | 402 | No payment method (call `connect_payment()`, Developer API) |
+| `PaymentRequiredError` | 402 | The account never topped up, or used its free searches (Developer API) |
 | `OfferExpiredError` | 410 | Offer no longer available (Developer API) |
 | `LetsFGError` | any | Base class for all API errors |
 
@@ -466,7 +463,6 @@ letsfg locations "Berlin"
 | `me` | Show agent profile and usage stats | FREE |
 | `unlock` | **RETIRED 2026-09-08** — prints the replacement and exits non-zero. There is no unlock step | — |
 | `register` | **[Developer API only]** Register new Developer API key | FREE |
-| `connect-payment` | **[Developer API only]** Print a link for connecting a payment method. Nothing is charged. `setup-payment` is an alias | FREE |
 
 Every command supports `--json` for machine-readable output.
 
@@ -485,7 +481,7 @@ Every command supports `--json` for machine-readable output.
 
 The Developer API is a separate product with the same booking model. Search there is
 **look-to-book**: 200 searches free after every booking you make, then blocks of 500 for $5.00
-($0.01 each). Booking is `POST /flights/book` — the fare is held on a connected Revolut method and
+($0.01 each). Booking is `POST /flights/book` — the fare is held on the account's payment method and
 captured only against a real PNR, with **no booking fee and no transaction fee** on top of the
 price the search returned.
 
@@ -559,7 +555,7 @@ else:  # "attention": a person is checking it with the supplier, the hold is kep
 ### How you pay
 
 **The full price is held, and taken only once the hotel confirms.** Booking holds the offer's
-`price` on the Revolut payment method connected to your account — authorised, not charged.
+`price` on your account's payment method — authorised, not charged.
 LetsFG then books the room with the supplier and pays the supplier itself. The hold is captured
 only after the supplier has confirmed the booking; if the booking fails for any reason (the rate
 is gone, the price moved, the supplier declined, a guest detail was rejected), the hold is

@@ -301,7 +301,7 @@ branch on.
 | `422` | (schema) | No passengers, more than 9, or a field of the wrong type |
 | `400` | `currency_unsupported` | No exchange rate for the offer's currency right now; search again in USD, EUR or GBP. (BRL, CNY and other currencies cards cannot be charged in are held as the same price in USD, not refused.) |
 | `400` | `offer_not_bookable` | Pick another offer |
-| `402` | `payment_method_required` | `POST /agents/payment-setup`, or `POST /agents/connect-payment` and open the link |
+| `402` | `top_up_required` | This account never topped up: `POST /agents/top-up` ($5 or more), open `checkout_url` |
 | `402` | `balance_short` | The balance cannot cover it; top up by `short_by_cents` or more (`top_up_url`), then book again. Nothing was taken. |
 | `402` | `approval_needed` | The bank wants the card holder for this payment; open `approve_url` |
 | `402` | `payment_setup_needed` | Choose how bookings are paid on the portal (`portal_url`) |

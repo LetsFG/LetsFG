@@ -38,25 +38,19 @@ No auth required.
 }
 ```
 
-### Connect Payment
+### Top Up
 
 ```
-POST /api/v1/agents/connect-payment
+POST /api/v1/agents/top-up
 ```
 
 ```json
-{
-  "status": "connect_required",
-  "connect_url": "https://letsfg.co/connect?dev=sess_abc123",
-  "expires_in_seconds": 3600
-}
+{ "amount_cents": 500 }
 ```
 
-Open `connect_url` in a browser once and save a card or Revolut Pay. **Nothing is charged to
-connect.** A connected method is what opens search, and it is what bookings and top-ups are
-charged to. The link lasts one hour; connecting again replaces the previous method.
-
-> `POST /api/v1/agents/setup-payment` was retired on 2026-09-08 with Stripe and answers `410 Gone`.
+Open the returned `checkout_url` in a browser and pay. **The first top-up ($5 or more) opens search and
+booking**, and the money stays on the balance. Then choose how bookings are paid with
+`POST /agents/payment-setup` (`approve_card` or `balance`).
 
 ### Agent Profile
 
@@ -175,7 +169,7 @@ POST /api/v1/flights/book
 
 Answers `202` in seconds with a `booking_id`; the booking itself takes 4-11 minutes.
 
-The connected Revolut method is **held, not charged**. A LetsFG booking agent buys the ticket and
+The payment method is **held, not charged**. A LetsFG booking agent buys the ticket and
 the hold is captured **only against a real airline PNR**; a failed booking releases it. The offer
 price already includes LetsFG's margin, so there is no booking fee and no transaction fee. A
 completed booking also resets the free search allowance to 200 — including one the user completes on
@@ -262,7 +256,7 @@ replacement. There is no unlock step on either lane any more.
 | `UNSUPPORTED_ROUTE` | 422 | validation | No providers for route |
 | `AUTH_INVALID` | 401 | business | Bad API key |
 | `PAYMENT_REQUIRED` | 402 | business | No payment method |
-| `PAYMENT_DECLINED` | 402 | business | The connected Revolut method declined; `decline_reason` says why. Nothing was charged |
+| `PAYMENT_DECLINED` | 402 | business | The payment method declined; `decline_reason` says why. Nothing was charged |
 | `OFFER_EXPIRED` | 410 | business | Seats sold — search again |
 | `FARE_CHANGED` | 409 | business | The fare moved at checkout — answer the `price_change` question |
 | `ALREADY_BOOKED` | 409 | business | Duplicate (idempotency match) |

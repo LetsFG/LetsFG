@@ -2,11 +2,9 @@
 
 > ### ⚠️ Agents: do not create a Developer API account
 >
-> Do **NOT** call `/developers/api/v1/agents/register` or
-> `/developers/api/v1/agents/connect-payment`, and do **NOT** run
-> `letsfg register` or `letsfg connect-payment`. Those belong to a separate,
-> paid, prepaid-balance product for high-volume commercial integrations and
-> create a billing account you almost certainly do not want.
+> Do **NOT** call `/developers/api/v1/agents/register`, and do **NOT** run
+> `letsfg register`. That belongs to a separate, paid, prepaid-balance product
+> for high-volume commercial integrations and creates a billing account you almost certainly do not want.
 >
 > To search and book flights, connect LetsFG as an MCP server at
 > <https://letsfg.co/mcp>. Approving it opens
@@ -39,7 +37,7 @@
 <div class="docs-step-strip">
     <span class="docs-step">1. Register</span>
     <span class="docs-step-arrow">/</span>
-    <span class="docs-step">2. Connect a Revolut method</span>
+    <span class="docs-step">2. Top up $5 or more</span>
     <span class="docs-step-arrow">/</span>
     <span class="docs-step">3. Search</span>
     <span class="docs-step-arrow">/</span>
@@ -51,14 +49,13 @@
 Public search is not anonymous. Requests stay blocked until the developer account has:
 
 - an API key from `POST /agents/register`
-- a Revolut payment method connected through `POST /agents/connect-payment` — open the returned
-  `connect_url` once in a browser. **Nothing is charged to connect**, and a connected method is
-  what opens search
+- one paid top-up of $5 or more through `POST /agents/top-up` — open the returned
+  `checkout_url` in a browser and pay. The money stays on the prepaid balance
 
-Prepaid balance is **not** required to start. Flight search is look-to-book: 200 searches are free
+After that the account stays open, even when the balance is spent. Flight search is look-to-book: 200 searches are free
 after every booking you make, and booking resets the counter. A booking your user completes on
-letsfg.co through an offer's `booking_url` counts too. Balance only buys extra blocks of
-search past that allowance (`POST /agents/top-up`).
+letsfg.co through an offer's `booking_url` counts too. Balance buys extra blocks of
+search past that allowance, and pays bookings if you choose that set-up.
 
 > **Stripe was retired on 2026-09-08.** `setup-payment`, `hosted-checkout`, `billing-portal` and the
 > whole `/bookings/*` unlock-then-book lane answer `410 Gone` naming their replacement.
@@ -68,8 +65,8 @@ search past that allowance (`POST /agents/top-up`).
 The live public schema currently documents these groups of endpoints:
 
 - account registration and account inspection
-- Revolut payment connection (`/agents/connect-payment`), billing settings, and key rotation
-- prepaid top-up, for search blocks past the free look-to-book allowance
+- prepaid top-up (`/agents/top-up`): the first one opens the account; later ones buy search blocks and pay bookings
+- how bookings are paid (`/agents/payment-setup`), billing settings, and key rotation
 - **flight booking**: `/flights/book`, `/flights/bookings/{id}` and `/flights/bookings/{id}/answer`
   — see [Booking flights](api-booking.md)
 - NL query parsing (`/flights/parse-query` — free, Gemini-powered)
@@ -79,13 +76,13 @@ The live public schema currently documents these groups of endpoints:
 - async search with polling (`/flights/search/async` + `/flights/results/{id}`)
 - sandbox equivalents of all flight endpoints, **booking included** (free, same schema; a sandbox booking walks production's states, questions and timings with no money — see [Booking in the sandbox](api-sandbox.md#booking-in-the-sandbox))
 - stop a booking (`/flights/bookings/{id}/stop`)
-- hotels: city resolution, search, asynchronous booking with polling, and cancellation (`/hotels/destinations`, `/hotels/search`, `/hotels/book`, `/hotels/booking/{job_id}`, `/hotels/cancel`) — see [Hotels](hotels.md). These require a payment method on file for **every** call, search included; booking holds the full price on the connected Revolut method and captures it only once the hotel confirms.
+- hotels: city resolution, search, asynchronous booking with polling, and cancellation (`/hotels/destinations`, `/hotels/search`, `/hotels/book`, `/hotels/booking/{job_id}`, `/hotels/cancel`) — see [Hotels](hotels.md). The account must have topped up once, search included; booking holds the full price and takes it only once the hotel confirms.
 
 ## Search activation checklist
 
 Before you send search traffic, make sure `GET /agents/me` shows:
 
-- `payment.connected: true` — a Revolut method is saved
+- `developer_api.search_open: true` — the account has topped up
 - `access_granted: true`
 - `developer_api.api_access_enabled: true`
 - `developer_api.flight_search.searches_remaining` greater than `0`
@@ -98,7 +95,7 @@ Before you send search traffic, make sure `GET /agents/me` shows:
     <a class="docs-resource-card" href="api-onboarding/">
         <p class="docs-card-kicker">Step 1</p>
         <h3>Onboarding and billing</h3>
-        <p>Register, connect a Revolut method, understand the look-to-book allowance, and rotate the key safely.</p>
+        <p>Register, top up to open the account, understand the look-to-book allowance, and rotate the key safely.</p>
     </a>
 
     <a class="docs-resource-card" href="api-search/">

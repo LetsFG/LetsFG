@@ -8,12 +8,12 @@
     "url": "https://github.com/LetsFG/LetsFG",
     "source": "github"
   },
-  "version": "2026.5.79",
+  "version": "2026.5.80",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "letsfg-mcp",
-      "version": "2026.5.79",
+      "version": "2026.5.80",
       "transport": {
         "type": "stdio"
       },

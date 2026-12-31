@@ -13,7 +13,7 @@
 > See <https://letsfg.co/for-agents>.
 
 <div class="docs-callout">
-  <strong>Payments are Revolut, and every card payment goes through 3-D Secure.</strong> Register, then choose how bookings are paid: a card that approves by itself, approving each booking with your bank, or a prepaid balance (see 2b). A card is saved with <code>POST /agents/connect-payment</code>; nothing is charged to connect. The Stripe lanes were retired on 2026-09-08 and answer <code>410 Gone</code> naming their replacement.
+  <strong>The first top-up opens the account.</strong> Register, top up $5 or more, then choose how bookings are paid: approving each booking with your bank, or a prepaid balance (see 2b). The top-up is not a fee: it stays on your balance. Saving a card without paying was retired on 2026-12-31; accounts that already saved a card keep working.
 </div>
 
 ## Onboarding
@@ -36,64 +36,61 @@ curl -X POST https://letsfg.co/developers/api/v1/agents/register \
 }
 ```
 
-Save `api_key` — it is shown once. No card is needed to register.
+Save `api_key` — it is shown once. No payment is needed to register.
 
-### 2. Connect a Revolut payment method
-
-```bash
-curl -X POST https://letsfg.co/developers/api/v1/agents/connect-payment \
-  -H "X-API-Key: letsfg_your_api_key" \
-  -H "Content-Type: application/json" \
-  -d '{"return_url": "https://example.com/account"}'
-```
-
-```json
-{
-  "status": "connect_required",
-  "connect_url": "https://letsfg.co/connect?dev=sess_abc123",
-  "expires_in_seconds": 3600,
-  "message": "Open connect_url in a browser to save a Revolut payment method ..."
-}
-```
-
-Open `connect_url` in a browser — yourself, or hand it to whoever pays for this
-account. The page takes a card or Revolut Pay and saves it for merchant use with
-a zero-amount order: **nothing is charged to connect**. The link lasts one hour,
-and connecting again replaces the previous method.
-
-Saving a card is needed for `auto_card` and `approve_card`. The `balance` set-up needs no card at all.
-
-### 2b. Choose how bookings are paid
-
-Every card payment goes through 3-D Secure. Pick one of three set-ups, on the portal or with the API:
-
-| `mode` | For | What a booking does |
-|---|---|---|
-| `auto_card` | A company or virtual card that approves online payments by itself | Charged automatically through 3-D Secure, nobody present. The card is checked once with a $1 hold, released at once. If the bank ever wants the card holder, that booking answers `402 approval_needed` with an `approve_url`. |
-| `approve_card` | A normal card, or if you only want to search | Answers `202` with `state: awaiting_your_approval` and an `approve_url`. The card holder approves it with their bank and the booking starts by itself. |
-| `balance` | Automatic bookings when the card cannot approve by itself | Paid from the prepaid USD balance. Too little answers `402 balance_short` with `needed_cents` and `short_by_cents`; nothing is taken. |
-
-```bash
-curl -X POST https://letsfg.co/developers/api/v1/agents/payment-setup   -H "X-API-Key: letsfg_your_api_key"   -H "Content-Type: application/json"   -d '{"mode": "approve_card"}'
-```
-
-`GET /agents/payment-setup` reads the current set-up, your bank-transfer reference and our account details. A
-booking paid from the balance that fails goes back to the balance; a card booking that fails releases its hold.
-
-### 3. Fund prepaid balance
-
-The balance pays bookings in the `balance` set-up, and it always pays extra search blocks
-(search is free up to the look-to-book allowance below). It starts at 0. The public minimum is `500`
-cents. The answer carries `checkout_url`, a Revolut payment page (card, Apple Pay, Google Pay); the
-balance is credited once it is paid. Read it back with `GET /agents/top-up/{order_id}`. You can also
-send a bank transfer to the account details on the portal with your reference (`LFG-XXXXXXXX`); it is
-credited once it arrives. Auto-refill works only with `auto_card`.
+### 2. Top up
 
 ```bash
 curl -X POST https://letsfg.co/developers/api/v1/agents/top-up \
   -H "X-API-Key: letsfg_your_api_key" \
   -H "Content-Type: application/json" \
-  -d '{"amount_cents": 2500, "auto_refill_enabled": true, "auto_refill_amount_cents": 2500}'
+  -d '{"amount_cents": 500}'
+```
+
+```json
+{
+  "status": "checkout",
+  "amount_cents": 500,
+  "currency": "USD",
+  "checkout_url": "https://letsfg.co/connect/order?...",
+  "status_url": "https://letsfg.co/developers/api/v1/agents/top-up/..."
+}
+```
+
+Open `checkout_url` in a browser and pay by card, Apple Pay or Google Pay — yourself, or hand it to
+whoever pays for this account. Nothing is charged by the call itself. The minimum is `500` cents. The
+balance is credited as soon as the payment goes through; `status_url` says when.
+
+**The first top-up opens search and booking, for flights and hotels.** Before it they answer
+`402 top_up_required`. The account stays open after the balance is spent.
+
+### 2b. Choose how bookings are paid
+
+Every card payment goes through 3-D Secure. Pick one of two set-ups, on the portal or with the API:
+
+| `mode` | For | What a booking does |
+|---|---|---|
+| `approve_card` | Paying each booking by card, or if you only want to search | Answers `202` with `state: awaiting_your_approval` and an `approve_url`. The card holder approves it with their bank and the booking starts by itself. |
+| `balance` | Automatic bookings, with nobody present | Paid from the prepaid USD balance. Too little answers `402 balance_short` with `needed_cents` and `short_by_cents`; nothing is taken. |
+
+```bash
+curl -X POST https://letsfg.co/developers/api/v1/agents/payment-setup   -H "X-API-Key: letsfg_your_api_key"   -H "Content-Type: application/json"   -d '{"mode": "approve_card"}'
+```
+
+`GET /agents/payment-setup` reads the current set-up. A
+booking paid from the balance that fails goes back to the balance; a card booking that fails releases its hold.
+
+### 3. Fund prepaid balance
+
+The balance pays bookings in the `balance` set-up, and it always pays extra search blocks
+(search is free up to the look-to-book allowance below). Top it up again with the same call, or on the portal,
+and read a payment back with `GET /agents/top-up/{order_id}`.
+
+```bash
+curl -X POST https://letsfg.co/developers/api/v1/agents/top-up \
+  -H "X-API-Key: letsfg_your_api_key" \
+  -H "Content-Type: application/json" \
+  -d '{"amount_cents": 2500}'
 ```
 
 ### 4. Confirm the account is ready
@@ -105,7 +102,7 @@ curl https://letsfg.co/developers/api/v1/agents/me \
 
 Check these before you search:
 
-- `payment.connected` — true once a Revolut method is saved
+- `developer_api.search_open` — true once the account has topped up
 - `developer_api.api_access_enabled`
 - `developer_api.flight_search.searches_remaining`
 
@@ -161,20 +158,6 @@ hold is captured only once a real airline PNR exists. See
 
 ## Ongoing billing operations
 
-### Update auto-refill settings
-
-```bash
-curl -X POST https://letsfg.co/developers/api/v1/agents/billing-settings \
-  -H "X-API-Key: letsfg_your_api_key" \
-  -H "Content-Type: application/json" \
-  -d '{"auto_refill_enabled": true, "auto_refill_amount_cents": 2500}'
-```
-
-### Replace the connected card
-
-Call `POST /agents/connect-payment` again and open the new link. The new method
-replaces the old one.
-
 ### Rotate the API key
 
 ```bash
@@ -192,9 +175,9 @@ integration is told what to do rather than getting a bare 404:
 
 | Retired | Use instead |
 |---------|-------------|
-| `POST /agents/setup-payment` | `POST /agents/connect-payment` |
-| `POST /agents/hosted-checkout` | `POST /agents/connect-payment` |
-| `POST /agents/hosted-checkout/complete` | `POST /agents/connect-payment` |
+| `POST /agents/setup-payment` | `POST /agents/top-up` |
+| `POST /agents/hosted-checkout` | `POST /agents/top-up` |
+| `POST /agents/hosted-checkout/complete` | `POST /agents/top-up` |
 | `POST /agents/billing-portal` | `GET /agents/me` |
 | `POST /bookings/unlock` | nothing — there is no unlock step any more |
 | `POST /bookings/book` | `POST /flights/book` |
@@ -204,9 +187,9 @@ integration is told what to do rather than getting a bare 404:
 | Symptom | Usual cause | Fix |
 |---------|-------------|-----|
 | `401 API key is required` | Missing or invalid key | Register first or rotate to a fresh key |
-| `402 payment_method_required` | No set-up chosen and no card saved | `POST /agents/payment-setup`, or `POST /agents/connect-payment` and open the link |
+| `402 top_up_required` | This account never topped up | `POST /agents/top-up` ($5 or more), open the `checkout_url` and pay |
 | `402 balance_short` | The balance cannot cover the booking | Top up by `short_by_cents` or more, then book again |
 | `402 approval_needed` | The bank wants the card holder for this payment | Open `approve_url` |
 | `402 payment_setup_needed` | The old silent card charge has ended for this account | Choose a set-up on the portal |
 | `402 search_allowance_exhausted` | Used the free allowance since your last booking | Book a flight (resets it) or top up to buy a block |
-| `410` on `setup-payment` / `hosted-checkout` / `billing-portal` | Stripe lane, retired | Use `POST /agents/connect-payment` |
+| `410` on `setup-payment` / `hosted-checkout` / `billing-portal` | Stripe lane, retired | Use `POST /agents/top-up` |

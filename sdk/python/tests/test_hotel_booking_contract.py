@@ -1,7 +1,7 @@
 """
 The hotel methods send what POST /hotels/book reads, and stop polling at every final status.
 
-Since 2026-09-11 a hotel booking holds the full price on the connected Revolut method and captures
+Since 2026-09-11 a hotel booking holds the full price on the payment method and captures
 it once the supplier confirms. The SDK still sent the retired deposit contract (`expected_balance`,
 no `expected_cost`), so every book_hotel() call was refused with a 422 - and book_hotel_and_wait()
 polled an `attention` job, which is final, until it timed out.

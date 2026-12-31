@@ -212,6 +212,24 @@ const CODE_TO_CATEGORY: Record<string, ErrorCategoryType> = {
   [ErrorCode.BOOKING_FAILED]: ErrorCategory.BUSINESS,
 };
 
+export const CARD_STEP_RETIRED =
+  'Saving a card on a Developer API account was retired on 2026-12-31. ' +
+  'Top up $5 or more at https://letsfg.co/developers instead: the first top-up opens ' +
+  'search and booking, and the money stays on your balance.';
+
+/** The sentence in an API error body: `detail` is a string, an object with `message`, or a list of field errors. */
+function errorText(raw: Record<string, unknown>, fallback: string): string {
+  const { detail } = raw;
+  if (typeof detail === 'string' && detail) return detail;
+  if (Array.isArray(detail) && detail.length) {
+    return detail.map((d) => (d && typeof d === 'object'
+      ? `${((d as { loc?: unknown[] }).loc || []).join('.')}: ${(d as { msg?: string }).msg || ''}` : String(d))).join('; ');
+  }
+  const inner = (detail && typeof detail === 'object' ? detail : {}) as Record<string, unknown>;
+  const text = inner.message || raw.message || inner.error || raw.error;
+  return text ? String(text) : fallback;
+}
+
 function inferErrorCode(statusCode: number, detail: string): string {
   const d = detail.toLowerCase();
   if (statusCode === 401) return ErrorCode.AUTH_INVALID;
@@ -528,7 +546,7 @@ export class LetsFG {
    *
    * Developer API (X-API-Key): POST /flights/book. NO unlock step. searchId is
    * REQUIRED — an offer is bookable only inside the search that produced it.
-   * The connected Revolut method is HELD, not charged; a LetsFG booking agent
+   * The payment method is HELD, not charged; a LetsFG booking agent
    * buys the ticket and the hold is captured only against a real airline PNR.
    * Returns the 202 { ok, booking_id, state, held, charged: 0, poll_url } —
    * poll getBooking(bookingId) until `terminal`, or use bookAndWait().
@@ -681,7 +699,7 @@ export class LetsFG {
   // method that authorises flight booking authorises hotels.
   //
   // How a hotel is paid (since 2026-09-11): the full `price` is HELD on the
-  // connected Revolut method, LetsFG books and pays the supplier itself, and the
+  // payment method, LetsFG books and pays the supplier itself, and the
   // hold is captured only once the supplier has confirmed. A booking that fails
   // releases the hold. There is no reservation fee, no deposit and no pay link —
   // those belonged to the process retired on 2026-09-11. Every rate type is
@@ -921,40 +939,23 @@ export class LetsFG {
   }
 
   /**
-   * [Developer API] Mint a one-time link for connecting a Revolut payment method.
+   * RETIRED 2026-12-31. Throws instead of calling the server.
    *
-   * This replaced setupPayment() on 2026-09-08. Nothing is charged to connect, and
-   * card details never touch LetsFG: the returned `connect_url` opens a hosted page
-   * where the developer saves a card, Revolut Pay or Google Pay. A PERSON must open
-   * it in a browser — there is no endpoint that takes card details, so do not ask a
-   * user for a card number and do not try to automate this step.
-   *
-   * Most agents should NOT need a Developer API account at all. To authenticate for
-   * search and booking, run `letsfg auth`, which creates no billing account.
-   */
-  async connectPayment(): Promise<Record<string, unknown>> {
-    this.requireApiKey();
-    return this.post<Record<string, unknown>>('/developers/api/v1/agents/connect-payment', {});
-  }
-
-  /**
-   * RETIRED 2026-09-08 with Stripe. Throws instead of calling the server.
-   *
-   * `/agents/setup-payment` answers 410 Gone. Payment enrolment moved onto the same
-   * Revolut rail as the rest of the product: call connectPayment() and open the
-   * `connect_url` it returns.
+   * A Developer API account no longer saves a card. Its first top-up ($5 or more, at
+   * https://letsfg.co/developers) opens search and booking, and the money stays on the
+   * balance.
    *
    * Kept as a method, and throwing locally rather than making the request, for the
    * same reason as unlock() — an older caller gets one clear sentence at the line that
    * is actually wrong, not a 410 body to decode and not a TypeError somewhere else.
    */
+  async connectPayment(): Promise<Record<string, unknown>> {
+    throw new LetsFGError(CARD_STEP_RETIRED, 410);
+  }
+
+  /** RETIRED 2026-09-08. Throws like connectPayment(), which has retired too. */
   async setupPayment(_token?: string): Promise<Record<string, unknown>> {
-    throw new LetsFGError(
-      'setupPayment() was retired on 2026-09-08 with Stripe and the endpoint answers 410 Gone. ' +
-        'Call connectPayment() instead and open the connect_url it returns; nothing is charged ' +
-        'to connect. See https://letsfg.co/developers/api/docs',
-      410,
-    );
+    throw new LetsFGError(CARD_STEP_RETIRED, 410);
   }
 
   /**
@@ -990,7 +991,7 @@ export class LetsFG {
     const data = await resp.json();
     if (!resp.ok) {
       throw new LetsFGError(
-        (data as Record<string, string>).detail || `Registration failed (${resp.status})`,
+        errorText(data as Record<string, unknown>, `Registration failed (${resp.status})`),
         resp.status,
         data as Record<string, unknown>,
       );
@@ -1062,8 +1063,7 @@ export class LetsFG {
         // /api/agent-book answers in `message` (a declined card: why, then the pay-another-way and change-card lines) -
         // before 2026-10-17 a decline surfaced as "API error (402)" with the way out only in `response`.
         const raw = data as Record<string, unknown>;
-        const detail = (typeof raw.detail === 'string' && raw.detail) || (typeof raw.message === 'string' && raw.message)
-          || (raw.detail as string) || `API error (${resp.status})`;
+        const detail = errorText(raw, `API error (${resp.status})`);
         const code = (data as Record<string, string>).error_code || inferErrorCode(resp.status, detail);
         if (resp.status === 401) throw new AuthenticationError(detail, data as Record<string, unknown>);
         if (resp.status === 402) throw new PaymentRequiredError(detail, data as Record<string, unknown>);

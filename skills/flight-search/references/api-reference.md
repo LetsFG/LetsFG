@@ -2,11 +2,9 @@
 
 > ### ⚠️ Agents: do not create a Developer API account
 >
-> Do **NOT** call `/developers/api/v1/agents/register` or
-> `/developers/api/v1/agents/connect-payment`, and do **NOT** run
-> `letsfg register` or `letsfg connect-payment`. Those belong to a separate,
-> paid, prepaid-balance product for high-volume commercial integrations and
-> create a billing account you almost certainly do not want.
+> Do **NOT** call `/developers/api/v1/agents/register`, and do **NOT** run
+> `letsfg register`. That belongs to a separate, paid, prepaid-balance product
+> for high-volume commercial integrations and creates a billing account you almost certainly do not want.
 >
 > To search and book flights, connect LetsFG as an MCP server at
 > `https://letsfg.co/mcp` and approve it — the consent at
@@ -51,26 +49,19 @@ No auth required.
 }
 ```
 
-### Connect Payment
+### Top Up
 
 ```
-POST /api/v1/agents/connect-payment
+POST /api/v1/agents/top-up
 ```
 
 ```json
-{
-  "status": "connect_required",
-  "connect_url": "https://letsfg.co/connect?dev=sess_abc123",
-  "expires_in_seconds": 3600
-}
+{ "amount_cents": 500 }
 ```
 
-Open `connect_url` in a browser once and save a card or Revolut Pay. **Nothing is charged to
-connect.** Then choose how bookings are paid with `POST /agents/payment-setup` (`auto_card`,
-`approve_card` or `balance`). Agents on the MCP do not use this — their card is saved on letsfg.co at
-their first booking.
-
-> `POST /api/v1/agents/setup-payment` was retired on 2026-09-08 with Stripe and answers `410 Gone`.
+Open the returned `checkout_url` in a browser and pay. **The first top-up ($5 or more) opens search and
+booking**, and the money stays on the balance. Then choose how bookings are paid with
+`POST /agents/payment-setup` (`approve_card` or `balance`).
 
 ### Agent Profile
 
@@ -189,7 +180,7 @@ POST /api/v1/flights/book
 
 Answers `202` in seconds with a `booking_id`; the booking itself takes 4-11 minutes.
 
-The connected Revolut method is **held, not charged**. A LetsFG booking agent buys the ticket and
+The payment method is **held, not charged**. A LetsFG booking agent buys the ticket and
 the hold is captured **only against a real airline PNR**; a failed booking releases it. The offer
 price already includes LetsFG's margin, so there is no booking fee and no transaction fee.
 
@@ -229,7 +220,7 @@ The endpoints above are the paid Developer API, a separate product. Agents and a
 | `INVALID_IATA` | validation | 422 | Bad airport/city code — use resolve_location |
 | `INVALID_DATE` | validation | 422 | Date in wrong format or in the past |
 | `OFFER_EXPIRED` | business | 410 | Offer no longer available — search again |
-| `PAYMENT_REQUIRED` | business | 402 | No card on file — Developer API: `POST /agents/connect-payment`, open the link; MCP: `add_card_url` → https://letsfg.co/connect |
+| `PAYMENT_REQUIRED` | business | 402 | Developer API: `POST /agents/top-up`, pay at the `checkout_url`; MCP: `add_card_url` → https://letsfg.co/connect |
 | `FARE_CHANGED` | business | 409 | The fare moved at checkout — answer the `price_change` question |
 | `ALREADY_BOOKED` | business | 409 | Duplicate (idempotency_key matched) |
 

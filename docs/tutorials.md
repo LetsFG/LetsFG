@@ -2,11 +2,9 @@
 
 > ### ⚠️ Agents: do not create a Developer API account
 >
-> Do **NOT** call `/developers/api/v1/agents/register` or
-> `/developers/api/v1/agents/connect-payment`, and do **NOT** run
-> `letsfg register` or `letsfg connect-payment`. Those belong to a separate,
-> paid, prepaid-balance product for high-volume commercial integrations and
-> create a billing account you almost certainly do not want.
+> Do **NOT** call `/developers/api/v1/agents/register`, and do **NOT** run
+> `letsfg register`. That belongs to a separate, paid, prepaid-balance product
+> for high-volume commercial integrations and creates a billing account you almost certainly do not want.
 >
 > To search and book flights, connect LetsFG as an MCP server at
 > <https://letsfg.co/mcp>. Approving it opens
@@ -174,7 +172,7 @@ class TravelAssistant:
         Written against the REST endpoints directly so every step is visible: the start, the
         poll and the question. The SDK wraps the same calls in book() and book_and_wait().
 
-        The fare is HELD on the connected Revolut method, never taken up front, and captured only
+        The fare is HELD on the payment method, never taken up front, and captured only
         once a real airline PNR exists - so a fare that moved cannot become a charge for a ticket
         you did not get. The offer price already includes LetsFG's margin: no booking fee, no
         transaction fee.
@@ -419,7 +417,6 @@ Once configured, the AI agent gets access to these tools:
 | `book_flight` | Start the booking: fare held on the connected card, a LetsFG agent buys the ticket, hold captured only against a real PNR. Returns `booking_ref` |
 | `get_flight_booking` | Poll a booking every 20–30 s until `completed` / `failed` / `needs_attention` (4–11 min) |
 | `get_agent_profile` | Check agent capabilities and limits |
-| `connect_payment` | **[Developer API only]** Mint a one-time link to connect a payment method to the paid account (nothing charged) |
 
 ### Agent Best Practices
 

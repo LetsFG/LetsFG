@@ -2,11 +2,9 @@
 
 > ### ⚠️ Agents: do not create a Developer API account
 >
-> Do **NOT** call `/developers/api/v1/agents/register` or
-> `/developers/api/v1/agents/connect-payment`, and do **NOT** run
-> `letsfg register` or `letsfg connect-payment`. Those belong to a separate,
-> paid, prepaid-balance product for high-volume commercial integrations and
-> create a billing account you almost certainly do not want.
+> Do **NOT** call `/developers/api/v1/agents/register`, and do **NOT** run
+> `letsfg register`. That belongs to a separate, paid, prepaid-balance product
+> for high-volume commercial integrations and creates a billing account you almost certainly do not want.
 >
 > To search and book flights, connect LetsFG as an MCP server at
 > `https://letsfg.co/mcp` and approve it — the consent at
@@ -43,8 +41,7 @@ pip install letsfg
 letsfg register --name my-agent --email you@example.com
 # Save the trav_xxx key
 
-# Connect a payment method (nothing is charged)
-letsfg connect-payment   # prints a link to open in a browser
+# Then top up $5 or more at https://letsfg.co/developers: it opens search and booking
 ```
 
 Or via cURL:

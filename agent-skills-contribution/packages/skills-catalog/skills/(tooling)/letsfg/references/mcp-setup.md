@@ -9,8 +9,7 @@ pip install letsfg
 letsfg register --name my-agent --email you@example.com
 # Save the trav_xxx key
 
-# Connect a payment method (nothing is charged; there is no unlock step)
-letsfg connect-payment   # prints a link to open in a browser
+# Then top up $5 or more at https://letsfg.co/developers: it opens search and booking
 ```
 
 Or via cURL:
@@ -165,7 +164,6 @@ export LETSFG_API_KEY=trav_your_api_key
 | Tool | Description |
 |------|-------------|
 | `authenticate` | Returns the current connect instructions (`add_card_url`, `how`) — a person adds a card at letsfg.co/connect, nothing charged |
-| `connect_payment` | **[Developer API only]** Mint a one-time link to connect a payment method (nothing charged). `setup_payment` was retired with Stripe on 2026-09-08 |
 | `get_agent_profile` | Account info and usage stats |
 | `load_resources` | Load the in-server usage guide |
 

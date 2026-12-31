@@ -7,11 +7,9 @@ description: "LetsFG — Agent-native flight and hotel search and booking API. E
 
 > ### ⚠️ Agents: do not create a Developer API account
 >
-> Do **NOT** call `/developers/api/v1/agents/register` or
-> `/developers/api/v1/agents/connect-payment`, and do **NOT** run
-> `letsfg register` or `letsfg connect-payment`. Those belong to a separate,
-> paid, prepaid-balance product for high-volume commercial integrations and
-> create a billing account you almost certainly do not want.
+> Do **NOT** call `/developers/api/v1/agents/register`, and do **NOT** run
+> `letsfg register`. That belongs to a separate, paid, prepaid-balance product
+> for high-volume commercial integrations and creates a billing account you almost certainly do not want.
 >
 > To search and book flights and hotels, connect LetsFG as an MCP server at
 > `https://letsfg.co/mcp` and approve it — the consent at
@@ -106,9 +104,9 @@ Book an offer.
   - Never call it twice for the same trip while one is in progress.
   - Guide: [docs/mcp.md](docs/mcp.md).
 - **Developer API:** `POST /api/v1/flights/book`. The same flow with no unlock step: the fare is held
-  on the connected Revolut method, a LetsFG booking agent buys the ticket, and the hold is captured
+  on your card or reserved from your balance, a LetsFG booking agent buys the ticket, and the hold is captured
   only against a real airline PNR. No booking fee, no transaction fee.
-  - **Prerequisite:** a Revolut method connected with `POST /api/v1/agents/connect-payment` (nothing is charged to connect).
+  - **Prerequisite:** one paid top-up of $5 or more (`POST /api/v1/agents/top-up`); the money stays on the balance.
   - **Input:** search_id, offer_id, passengers (given_name, family_name, born_on, gender, email, phone_number, nationality, ...), contact_email, idempotency_key
   - **Output:** `202` with `booking_id`, `held`, `charged: 0` and `poll_url`. Poll `GET /api/v1/flights/bookings/{booking_id}` until `terminal`: `completed` (`pnr`, `charged_amount`) | `failed` (hold released, nothing charged) | `needs_attention`.
 - **CRITICAL (both paths):** Use real passenger names (must match passport/ID) and real email (airline sends e-ticket there).
@@ -175,16 +173,6 @@ Register a new AI agent.
 - **Input:** agent_name, email
 - **Output:** api_key (permanent credential)
 
-### connect_payment
-**Developer API only.** `POST /api/v1/agents/connect-payment` returns a one-time `connect_url`; a
-person opens it in a browser and saves a card or Revolut Pay. Agents on the MCP do not call
-this — connecting at <https://letsfg.co/connect> needs no card, and the card is asked
-for at their first booking.
-- **Cost:** FREE — nothing is charged to connect
-- **Output:** `connect_url` (valid for one hour)
-- **Note:** `setup_payment` (`POST /agents/setup-payment`) was retired with Stripe on 2026-09-08
-  and answers `410 Gone`.
-
 ### get_agent_profile
 Get current agent's profile, usage stats, and payment status.
 - **Cost:** FREE
@@ -223,7 +211,7 @@ X-API-Key: letsfg_...
 
 Get your key by calling `POST /api/v1/agents/register` with agent_name and email. The key is permanent — save it once.
 
-Then connect a payment method with `POST /api/v1/agents/connect-payment` and open the returned `connect_url` once (nothing is charged).
+Then top up $5 or more with `POST /api/v1/agents/top-up` and pay at the returned `checkout_url`: the first top-up opens search and booking, and the money stays on your balance.
 
 ## Complete Workflow
 
@@ -238,18 +226,18 @@ Hotels:  search_hotels  → get_hotel_results  → book_hotel  → (guest approv
 
 ```
 1. POST /api/v1/agents/register          → Get API key (once)
-2. POST /api/v1/agents/connect-payment   → Open the connect_url once to save a card (nothing charged)
+2. POST /api/v1/agents/top-up            → Pay $5 or more at the checkout_url (opens the account, stays on the balance)
 3. POST /api/v1/flights/search           → Search flights (look-to-book: 200 free after every booking)
 4. POST /api/v1/flights/book             → Hold the fare, dispatch the booking agent → booking_id (202)
 5. GET  /api/v1/flights/bookings/{id}    → Poll until terminal → completed (PNR) | failed (hold released) | needs_attention
 ```
 
-### Hotel Booking (MCP or Developer API key — the same card authorises both)
+### Hotel Booking (MCP or Developer API key)
 
 ```
-1. Card on file (to book; search needs none) → MCP: asked for at the first booking; Developer API: POST /api/v1/agents/connect-payment
+1. MCP: a card is asked for at the first booking; Developer API: top up once (POST /api/v1/agents/top-up)
 2. POST /api/v1/hotels/destinations        → Place name → city_id
-3. POST /api/v1/hotels/search              → Bookable rates (card required; 1,000 free after every hotel booking)
+3. POST /api/v1/hotels/search              → Bookable rates (1,000 free after every hotel booking)
 4. POST /api/v1/hotels/book                → Holds the price; returns booking_job_id — NOT a booking
 5. GET  /api/v1/hotels/booking/{job_id}    → Poll ~20s until succeeded / failed / attention
                                              → confirmation + total_price + currency
@@ -285,8 +273,8 @@ letsfg book ws_off_xxx --search-id ws_xxx \
 letsfg search GDN BER 2026-03-03 --json
 ```
 
-Developer API instead? `letsfg register` + `letsfg connect-payment` once (open the link it
-prints), then `letsfg search ... --api-key letsfg_...` and
+Developer API instead? `letsfg register`, then top up $5 or more once at
+<https://letsfg.co/developers>, then `letsfg search ... --api-key letsfg_...` and
 `letsfg book off_xxx --search-id <search_id> --api-key letsfg_... --passenger '{...}' --email ...`.
 No unlock step.
 
@@ -372,7 +360,6 @@ The local server also accepts `LETSFG_API_KEY` instead, for the Developer API.
 | `book_flight` | Start a booking. MCP: the traveller approves by e-mail, then the fare is held on their card; returns `booking_ref`. Developer API key: the same call, no unlock step | Price shown on the offer, no separate LetsFG fee |
 | `get_flight_booking` | Poll a booking every 20–30 s: `awaiting_approval` → `booking_in_progress` → `completed` (PNR) / `failed` (hold released) / `needs_attention` | FREE |
 | `unlock_flight_offer` | **RETIRED 2026-09-08** — answers `410 Gone`. Call `book_flight` directly | — |
-| `connect_payment` | **[Developer API only]** Mint a one-time link to connect a card to the paid account (nothing charged). MCP agents connect at letsfg.co/connect instead | FREE |
 | `resolve_hotel_city` | Place name → supplier city id for `search_hotels` | FREE |
 | `search_hotels` | Bookable hotel rates, refundable and non-refundable | FREE (1,000 per hotel booking) |
 | `book_hotel` | Start a hotel booking: the price is held, captured once the hotel confirms. Returns `booking_job_id` | The price on the offer |
@@ -409,7 +396,7 @@ The local server also accepts `LETSFG_API_KEY` instead, for the Developer API.
 | Exception | HTTP Code | When |
 |-----------|-----------|------|
 | `AuthenticationError` | 401 | Invalid or missing API key |
-| `PaymentRequiredError` | 402 | No payment method connected, or the search allowance is used up |
+| `PaymentRequiredError` | 402 | The account never topped up, or the search allowance is used up |
 | `OfferExpiredError` | 410 | Offer no longer available |
 | `LetsFGError` | 422 | Invalid request parameters |
 | `LetsFGError` | 429 | Too many requests (retry with backoff) |
@@ -437,10 +424,10 @@ try:
     bt = LetsFG(api_key="letsfg_...")
     flights = bt.search("LHR", "JFK", "2026-04-15")
 except AuthenticationError:
-    # API key invalid or expired — re-register, then connect a payment method on the new key
+    # API key invalid or expired — re-register, then top up the new account
     creds = LetsFG.register("my-agent", "agent@example.com")
     bt = LetsFG(api_key=creds["api_key"])
-    print("Open once to connect a card:", bt.connect_payment()["connect_url"])  # nothing is charged
+    print("Top up $5 or more at https://letsfg.co/developers to open the account")
 ```
 
 ### Rate Limit and Timeout Handling

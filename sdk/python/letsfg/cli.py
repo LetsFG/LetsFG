@@ -123,7 +123,6 @@ def _warn_developer_api_command(cmd: str):
         console.print(f"[yellow]Note:[/yellow] {msg}")
     else:
         print(f"Note: {msg}", file=sys.stderr)
-    raise typer.Exit(1)
 
 
 def _json_out(data):
@@ -576,7 +575,7 @@ def auth(
     airline confirms. The access token lasts about an hour and refreshes itself
     from the stored refresh token.
 
-    Unrelated to `letsfg register` / `letsfg connect-payment`, which belong to the
+    Unrelated to `letsfg register`, which belongs to the
     separate paid Developer API.
 
     If the command stopped waiting before you approved, the browser ends on a
@@ -946,7 +945,8 @@ def register(
         print(f"     PowerShell:  $env:LETSFG_API_KEY = ''")
         print(f"     Bash/Zsh:    unset LETSFG_API_KEY")
 
-    print(f"\n    Next: letsfg search GDN BCN 2026-07-15\n")
+    print(f"\n    Next: top up $5 or more at https://letsfg.co/developers - it opens search and booking.")
+    print(f"    The money stays on your balance.\n")
 
 
 # ── Recover ────────────────────────────────────────────────────────────────
@@ -1032,49 +1032,14 @@ def recover(
         print(f"\n  {result.get('message', 'Unknown response')}\n")
 
 
-# ── Setup Payment ──────────────────────────────────────────────────────────
+# ── Retired: saving a card on a Developer API account ─────────────────────
 
-@app.command("connect-payment")
-def connect_payment(
-    token: str = typer.Option("", "--token", "-t", hidden=True, help="Retired Stripe token — ignored"),
-    output_json: bool = typer.Option(False, "--json", "-j", help="Output raw JSON"),
-    api_key: Optional[str] = typer.Option(None, "--api-key", "-k", envvar="LETSFG_API_KEY"),
-    base_url: Optional[str] = typer.Option(None, "--base-url", envvar="LETSFG_BASE_URL"),
-):
-    """[Developer API only] Get a link to connect a payment method to a PAID developer account.
-
-    Most agents do NOT need this. `letsfg auth` already puts a payment method on
-    file for search and booking, without a billing account.
-
-    Replaced `letsfg setup-payment` on 2026-09-08; that name still works and lands here.
-    Nothing is charged to connect, and card details never touch LetsFG — the printed link
-    opens a hosted page where you save a card, Revolut Pay or Google Pay.
-    """
-    _warn_developer_api_command("letsfg connect-payment")
-    if token:
-        print("\n  Note: --token was part of the Stripe enrolment, retired 2026-09-08. Ignoring it.")
-    bt = _get_client(api_key, base_url)
-    try:
-        result = bt.connect_payment()
-    except LetsFGError as e:
-        _err(f"{e.message}")
-
-    if output_json:
-        _json_out(result)
-        return
-
-    url = result.get("connect_url", "")
-    if url:
-        print(f"\n  Open this in a browser to connect a payment method:\n")
-        print(f"    {url}\n")
-        print(f"    Nothing is charged. Re-run `letsfg me` afterwards to confirm it landed.\n")
-    else:
-        _err(f"Could not mint a connect link: {result.get('message', result.get('status', 'unknown'))}")
-
-
-# `letsfg setup-payment` kept as an alias rather than deleted: it is in published
-# READMEs and in people's scripts, and a "command not found" tells them nothing.
-app.command("setup-payment", hidden=True)(connect_payment)
+@app.command("connect-payment", hidden=True, context_settings={"allow_extra_args": True, "ignore_unknown_options": True})
+@app.command("setup-payment", hidden=True, context_settings={"allow_extra_args": True, "ignore_unknown_options": True})
+def _retired_card_command():
+    """Retired 2026-12-31. Kept out of the help; old scripts get one sentence instead of "no such command"."""
+    from letsfg.client import CARD_STEP_RETIRED
+    _err(CARD_STEP_RETIRED)
 
 
 # ── Profile ───────────────────────────────────────────────────────────────
