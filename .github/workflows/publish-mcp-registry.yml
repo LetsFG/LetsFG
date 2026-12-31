@@ -1,0 +1,35 @@
+# Publishes server.json to the official MCP registry. Run it by hand AFTER the npm
+# version named in server.json is live. No stored token: the registry accepts this
+# repository's own GitHub identity (OIDC).
+name: Publish to MCP Registry
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      id-token: write
+      contents: read
+    env:
+      VERSION: v1.8.63
+      SHA256: f941fe70294f400d98705b584c889d68172409eca22b392cc1e0a59eaf2ae043
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Download and verify mcp-publisher
+        run: |
+          set -euo pipefail
+          curl -fsSL -o p.tar.gz "https://github.com/modelcontextprotocol/registry/releases/download/${VERSION}/mcp-publisher_linux_amd64.tar.gz"
+          echo "${SHA256}  p.tar.gz" | sha256sum -c -
+          tar xzf p.tar.gz mcp-publisher
+      - run: ./mcp-publisher wait-for-npm --timeout=10m server.json
+      - run: ./mcp-publisher login github-oidc
+      - run: ./mcp-publisher publish
